@@ -1,0 +1,360 @@
+{
+  "factions": [
+    {
+      "id": "workers",
+      "role": "labor",
+      "name": "产业工人",
+      "shortName": "工人",
+      "description": "鲁尔、萨克森与柏林的产业工人，组织严密的工会运动的基础。社会民主党的传统选民，但左翼的独立社民党与共产党正在争夺他们。",
+      "populationShare": 40,
+      "initial": {
+        "support": 50,
+        "influence": 60,
+        "organization": 70,
+        "radicalism": 50
+      },
+      "baseSupport": 57,
+      "baseRadicalism": 35,
+      "baseOrganization": 70,
+      "baseInfluence": 60,
+      "interests": [
+        "就业与工资",
+        "八小时工作制与工厂代表会",
+        "可负担的面包价格",
+        "惩办反革命军官"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.unemployment",
+          "weight": -2.0,
+          "ref": 6,
+          "min": -25,
+          "max": 6,
+          "label": "失业"
+        },
+        {
+          "var": "derived.realWage",
+          "weight": 0.5,
+          "ref": 100,
+          "min": -20,
+          "max": 12,
+          "label": "实际工资"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 0.3,
+          "ref": 92,
+          "min": -15,
+          "max": 4,
+          "label": "粮食供应"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.15,
+          "ref": 45,
+          "min": -6,
+          "max": 6,
+          "label": "民主权利"
+        }
+      ]
+    },
+    {
+      "id": "farmers",
+      "role": "agrarian",
+      "name": "农民",
+      "shortName": "农民",
+      "description": "从易北河以东的容克庄园佃户到巴伐利亚的自耕农。他们供养着城市，却痛恨战时延续下来的粮食统制，许多人背负着战前的抵押债务。",
+      "populationShare": 26,
+      "initial": {
+        "support": 45,
+        "influence": 45,
+        "organization": 40,
+        "radicalism": 30
+      },
+      "baseSupport": 46,
+      "baseRadicalism": 25,
+      "baseOrganization": 40,
+      "baseInfluence": 45,
+      "interests": [
+        "自由的粮食价格",
+        "减轻抵押债务",
+        "土地",
+        "地方自治"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.inflation",
+          "weight": 0.8,
+          "ref": 2,
+          "min": -3,
+          "max": 5,
+          "label": "通胀与农业债务"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -1.0,
+          "ref": 15,
+          "min": -25,
+          "max": 0,
+          "label": "纸币沦为废纸"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.15,
+          "ref": 50,
+          "min": -6,
+          "max": 4,
+          "label": "乡村秩序"
+        }
+      ]
+    },
+    {
+      "id": "industrialists",
+      "role": "capital",
+      "name": "工商资本家",
+      "shortName": "资本家",
+      "description": "鲁尔煤钢巨头、电气与化工企业家、银行家。人数极少，却掌握着投资、就业与报纸。他们决定资本留在国内还是流向荷兰与瑞士。",
+      "populationShare": 3,
+      "initial": {
+        "support": 45,
+        "influence": 75,
+        "organization": 65,
+        "radicalism": 25
+      },
+      "baseSupport": 52,
+      "baseRadicalism": 20,
+      "baseOrganization": 65,
+      "baseInfluence": 75,
+      "interests": [
+        "低税负与私有财产",
+        "压制罢工",
+        "出口市场",
+        "稳定的营商环境"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.strikeIntensity",
+          "weight": -0.4,
+          "ref": 10,
+          "min": -20,
+          "max": 4,
+          "label": "罢工"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 50,
+          "min": -10,
+          "max": 6,
+          "label": "社会秩序"
+        },
+        {
+          "var": "derived.realWage",
+          "weight": -0.25,
+          "ref": 100,
+          "min": -8,
+          "max": 6,
+          "label": "劳动成本"
+        },
+        {
+          "var": "state.industrialOutput",
+          "weight": 0.3,
+          "ref": 50,
+          "min": -10,
+          "max": 10,
+          "label": "订单与产出"
+        },
+        {
+          "var": "state.inflation",
+          "weight": 0.5,
+          "ref": 1,
+          "min": -2,
+          "max": 3,
+          "label": "马克汇率与出口"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -0.6,
+          "ref": 12,
+          "min": -20,
+          "max": 0,
+          "label": "恶性通胀扰乱经营"
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "role": "middle",
+      "name": "城市中产阶级",
+      "shortName": "中产",
+      "description": "小商人、手工业者、职员、教师与自由职业者。他们把积蓄买成了战争公债，最害怕的是通货膨胀吞噬一生的储蓄，也最容易在绝望中转向激进的民族主义政党。",
+      "populationShare": 20,
+      "initial": {
+        "support": 52,
+        "influence": 50,
+        "organization": 35,
+        "radicalism": 28
+      },
+      "baseSupport": 60,
+      "baseRadicalism": 22,
+      "baseOrganization": 35,
+      "baseInfluence": 50,
+      "interests": [
+        "稳定的货币与储蓄",
+        "法律与秩序",
+        "适度的税负",
+        "民族尊严"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.inflation",
+          "weight": -2.0,
+          "ref": 1.5,
+          "min": -35,
+          "max": 3,
+          "label": "储蓄与物价"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 50,
+          "min": -10,
+          "max": 6,
+          "label": "社会秩序"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": -0.6,
+          "ref": 6,
+          "min": -8,
+          "max": 3,
+          "label": "经济前景"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 0.2,
+          "ref": 92,
+          "min": -8,
+          "max": 3,
+          "label": "生活物资"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.1,
+          "ref": 45,
+          "min": -4,
+          "max": 4,
+          "label": "法治"
+        }
+      ]
+    },
+    {
+      "id": "officers",
+      "role": "military",
+      "name": "军官集团",
+      "shortName": "军官",
+      "description": "旧帝国陆军的职业军官与自由军团首领。他们认为军队'从未在战场上被击败'，把签署停战的文官视为'十一月罪人'，但他们仍是政府唯一可依靠的武装力量。",
+      "populationShare": 1,
+      "initial": {
+        "support": 35,
+        "influence": 70,
+        "organization": 75,
+        "radicalism": 55
+      },
+      "baseSupport": 38,
+      "baseRadicalism": 40,
+      "baseOrganization": 75,
+      "baseInfluence": 70,
+      "interests": [
+        "保存军队与军官团",
+        "军费",
+        "推翻凡尔赛和约",
+        "国家权威与秩序"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.2,
+          "ref": 50,
+          "min": -8,
+          "max": 6,
+          "label": "国内秩序"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": -0.15,
+          "ref": 45,
+          "min": -8,
+          "max": 8,
+          "label": "对议会政治的蔑视"
+        },
+        {
+          "var": "lever.spending.military",
+          "weight": 0.1,
+          "ref": 0,
+          "min": -15,
+          "max": 8,
+          "label": "军费水平"
+        }
+      ]
+    },
+    {
+      "id": "bureaucrats",
+      "role": "bureaucracy",
+      "name": "公务员与传统官僚",
+      "shortName": "官僚",
+      "description": "普鲁士传统的职业文官、法官与教授。他们维持着国家机器的运转，却大多怀念帝制。他们的合作决定了政府的命令能否被执行，税款能否被征收。",
+      "populationShare": 10,
+      "initial": {
+        "support": 45,
+        "influence": 60,
+        "organization": 55,
+        "radicalism": 25
+      },
+      "baseSupport": 49,
+      "baseRadicalism": 20,
+      "baseOrganization": 55,
+      "baseInfluence": 60,
+      "interests": [
+        "固定薪俸的实际价值",
+        "职位保障",
+        "国家权威",
+        "专业治理而非政党分肥"
+      ],
+      "sensitivities": [
+        {
+          "var": "state.inflation",
+          "weight": -1.2,
+          "ref": 2,
+          "min": -25,
+          "max": 2,
+          "label": "薪俸购买力"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.3,
+          "ref": 50,
+          "min": -10,
+          "max": 6,
+          "label": "社会秩序"
+        },
+        {
+          "var": "state.adminCapacity",
+          "weight": 0.1,
+          "ref": 50,
+          "min": -5,
+          "max": 5,
+          "label": "国家机器运转"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": -0.08,
+          "ref": 45,
+          "min": -4,
+          "max": 4,
+          "label": "对新体制的疑虑"
+        }
+      ]
+    }
+  ]
+}

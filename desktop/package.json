@@ -1,0 +1,20 @@
+{
+  "name": "dawn-of-the-republic",
+  "productName": "共和国的黎明·内阁版",
+  "version": "0.3.0",
+  "description": "共和国的黎明：三剧本历史政治模拟（桌面版外壳）",
+  "private": true,
+  "main": "main.js",
+  "config": {
+    "electronVersion": "45.7.0"
+  },
+  "scripts": {
+    "build:mac": "node build.cjs darwin arm64",
+    "build:mac-x64": "node build.cjs darwin x64",
+    "build:win": "node build.cjs win32 x64",
+    "icon": "node make-icon.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1"
+  }
+}

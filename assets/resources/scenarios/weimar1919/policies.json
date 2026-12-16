@@ -1,0 +1,410 @@
+{
+  "policies": [
+    {
+      "id": "public_works",
+      "name": "公共工程建设",
+      "brief": ["吸纳失业者，带动工业订单", "赤字若靠印钞弥补，物价会加速上涨"],
+      "category": "economy",
+      "description": "由国家出资修建运河、铁路支线、电站与住宅，吸纳复员士兵和失业工人。",
+      "pcCost": 3,
+      "upfrontCost": 30,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.publicWorks": 60, "jobs": -1.0, "demand": 0.01 },
+      "conditional": [
+        {
+          "condition": { "var": "state.unemployment", "gt": 10 },
+          "effects": [ { "target": "state.stability", "add": 0.4 } ],
+          "label": "公共工程缓解大规模失业"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [ { "target": "state.potentialOutput", "add": 3 }, { "target": "state.recovery", "add": 0.05 } ],
+          "label": "新建铁路与运河投入使用",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": { "workers": 7, "middle": 2, "industrialists": 3, "bureaucrats": 1 },
+      "sideEffects": ["每月约6000万金马克支出，直接扩大赤字", "若赤字最终靠印钞弥补，将推高通胀", "撤销后直接就业效果随即消失"],
+      "summary": {
+        "immediate": ["支付3000万金马克前期投入", "工人与工商界表示欢迎"],
+        "ongoing": ["每月支出约6000万金马克", "直接创造就业，失业率逐步下降", "政府需求带动工业产能利用率"],
+        "longTerm": ["持续实施12个月后基础设施落成，提升生产潜力"]
+      },
+      "news": { "headline": "政府启动大规模公共工程", "body": "内阁宣布拨款修建运河、铁路支线与工人住宅，劳工部预计将吸纳大批失业者。财政部长承认，这将使本已紧张的预算雪上加霜。" }
+    },
+    {
+      "id": "income_tax_up",
+      "name": "提高个人所得税",
+      "brief": ["提高所得税收入", "消费可能走弱，高通胀会侵蚀税收"],
+      "category": "fiscal",
+      "description": "统一全国所得税并提高累进税率，由中央政府直接征收——这是战后财政重建的核心。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": { "incomeTaxRate": 0.04, "demand": -0.01 },
+      "immediate": [ { "target": "state.legitimacy", "add": -1 } ],
+      "conditional": [
+        {
+          "condition": { "var": "derived.deficitRatio", "gt": 0.3 },
+          "effects": [ { "target": "state.currencyCredibility", "add": 0.5 } ],
+          "label": "财政整顿提升市场信心"
+        }
+      ],
+      "factionReactions": { "middle": -8, "workers": -3, "bureaucrats": -4, "farmers": -2 },
+      "sideEffects": ["中产阶级与公务员不满", "略微抑制居民消费", "高通胀时税款在征收滞后期内贬值，效果打折"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "合法性略降"],
+        "ongoing": ["所得税率提高4个百分点，增加财政收入", "收入多少取决于就业、实际工资与行政征收能力"],
+        "longTerm": ["赤字较大时，有助于逐步恢复货币信用"]
+      }
+    },
+    {
+      "id": "corporate_tax_up",
+      "name": "提高企业税",
+      "brief": ["增加企业税收入", "投资放缓，企业可能转移资本"],
+      "category": "fiscal",
+      "description": "对战时暴利与企业利润课以重税，要求资本承担战后重建的责任。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "exclusive": ["corporate_tax_cut"],
+      "levers": { "corporateTaxRate": 0.06, "investment": -0.4, "potentialGrowth": -0.04 },
+      "conditional": [
+        {
+          "condition": { "var": "faction.industrialists.support", "lt": 30 },
+          "effects": [ { "target": "state.industrialOutput", "add": -0.3 } ],
+          "label": "资本外逃"
+        }
+      ],
+      "factionReactions": { "industrialists": -12, "workers": 5, "middle": 1 },
+      "sideEffects": ["投资信心下降，生产潜力增长放缓", "资本家支持度过低时会出现资本外逃"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "工商界强烈反对"],
+        "ongoing": ["企业税率提高6个百分点", "投资意愿下降"],
+        "longTerm": ["长期实施会拖慢产能恢复"]
+      }
+    },
+    {
+      "id": "corporate_tax_cut",
+      "name": "降低企业税",
+      "brief": ["鼓励投资，扩大生产潜力", "财政收入短期下降"],
+      "category": "fiscal",
+      "description": "降低企业利润税并允许加速折旧，以吸引资本留在国内投资。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "exclusive": ["corporate_tax_up"],
+      "levers": { "corporateTaxRate": -0.04, "investment": 0.5, "potentialGrowth": 0.05 },
+      "delayed": [
+        {
+          "delay": 6,
+          "effects": [ { "target": "state.industrialOutput", "add": 1.5 } ],
+          "label": "减税后的新增投资开始投产",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": { "industrialists": 10, "workers": -5, "middle": 1 },
+      "sideEffects": ["短期内财政收入减少", "工人认为政府偏袒资本"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "资本家欢迎，工人不满"],
+        "ongoing": ["企业税率降低4个百分点，收入减少", "投资信心与生产潜力提高"],
+        "longTerm": ["6个月后新增投资投产，工业产出提升"]
+      }
+    },
+    {
+      "id": "unemployment_relief",
+      "name": "失业救济",
+      "brief": ["支撑消费，缓和社会不满", "失业人数越多，救济开支越高"],
+      "category": "social",
+      "description": "建立全国统一的失业救济，按失业人数发放生活补助。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.reliefPerPoint": 6, "stability": 3, "legitimacy": 2 },
+      "conditional": [
+        {
+          "condition": { "var": "state.unemployment", "gt": 10 },
+          "effects": [ { "target": "faction.workers.radicalism", "add": -0.5 } ],
+          "label": "救济缓和失业者的激进情绪"
+        }
+      ],
+      "factionReactions": { "workers": 8, "middle": 1, "industrialists": -2 },
+      "sideEffects": ["支出随失业率自动扩大：失业率每升高1个百分点，每月多支出600万金马克", "工商界担心财政负担"],
+      "summary": {
+        "immediate": ["工人表示欢迎"],
+        "ongoing": ["每月支出 = 600万 × 失业率", "提高社会稳定与政府合法性", "居民消费略有支撑"],
+        "longTerm": ["失业严重时持续降低工人激进程度"]
+      }
+    },
+    {
+      "id": "food_price_control",
+      "name": "粮食价格管制",
+      "brief": ["增加城市口粮，缓解涨价", "农民可能囤粮，抵消管制效果"],
+      "category": "agriculture",
+      "description": "维持战时的粮食统制：规定面包、土豆与牛奶的最高价格，由国家补贴差价。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.foodSubsidy": 40, "priceControl": 1, "food": 6, "inflation": -0.4 },
+      "conditional": [
+        {
+          "condition": { "var": "faction.farmers.support", "lt": 35 },
+          "effects": [ { "target": "state.foodSupply", "add": -1 } ],
+          "label": "黑市交易猖獗"
+        }
+      ],
+      "factionReactions": { "workers": 6, "middle": 4, "farmers": -14 },
+      "sideEffects": ["农民支持度大幅下降", "农民越不满，囤粮惜售越严重，可能抵消管制效果", "每月补贴约4000万金马克"],
+      "summary": {
+        "immediate": ["立即生效，城市居民欢迎，农民愤怒"],
+        "ongoing": ["城市粮食可得性提高，直接压低物价", "农民支持度低于55时开始囤粮惜售"],
+        "longTerm": ["农民支持度低于35时黑市泛滥，粮食供应反而下降"]
+      }
+    },
+    {
+      "id": "military_cut",
+      "name": "军费削减",
+      "brief": ["减轻国库负担，改善外交关系", "军官激进化，政变风险上升"],
+      "category": "order",
+      "description": "遣散自由军团，按和约要求压缩军队规模，削减军事预算。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.military": -60, "intl": 0.6, "radicalism.officers": 12 },
+      "immediate": [ { "target": "faction.officers.radicalism", "add": 6 } ],
+      "factionReactions": { "officers": -16, "bureaucrats": -2, "workers": 3, "middle": 2 },
+      "sideEffects": ["军官集团支持度大幅下降、激进化，政变风险上升", "被遣散的士兵可能加入非法武装"],
+      "summary": {
+        "immediate": ["军官团激进程度上升"],
+        "ongoing": ["每月节省约6000万金马克军费", "协约国对德国履约的观感改善"],
+        "longTerm": ["军官集团持续不满，需要警惕'军官反对改革'与政变"]
+      }
+    },
+    {
+      "id": "monetary_expansion",
+      "name": "扩大货币发行",
+      "brief": ["为国库提供现金，刺激投资", "纸币信用下降，物价上涨侵蚀工资"],
+      "category": "monetary",
+      "description": "要求中央银行向政府和企业提供廉价信贷，以印钞代替加税。",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 2,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "exclusive": ["austerity"],
+      "levers": { "moneyCredit": 150, "investment": 0.4, "demand": 0.02, "credibility": -1.2 },
+      "delayed": [
+        {
+          "delay": 6,
+          "effects": [ { "target": "state.expectedInflation", "add": 1.5 } ],
+          "label": "公众开始预期持续贬值",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": { "industrialists": 6, "farmers": 4, "middle": -7, "bureaucrats": -3, "workers": -1 },
+      "sideEffects": ["每月向国库注入1.5亿金马克新货币", "货币信用持续下降，通胀上升", "通胀预期一旦形成，公众抛售纸币，同样的印钞量会带来更高通胀", "中产阶级储蓄与公务员薪俸被侵蚀"],
+      "summary": {
+        "immediate": ["几乎不需要政治资本——这正是它的诱惑所在"],
+        "ongoing": ["国库每月获得1.5亿金马克", "廉价信贷刺激投资与需求", "货币增发推高通胀，侵蚀实际工资"],
+        "longTerm": ["6个月后通胀预期上升，可能演变为恶性通胀"]
+      }
+    },
+    {
+      "id": "land_reform",
+      "name": "土地改革",
+      "brief": ["缓和农村矛盾", "初期粮产下降，需持续支付补偿"],
+      "category": "agriculture",
+      "description": "有偿征收易北河以东大庄园的部分土地，分配给佃农、农业工人与退伍士兵。",
+      "pcCost": 4,
+      "upfrontCost": 60,
+      "delay": 3,
+      "revocable": false,
+      "minDuration": 0,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": { "radicalism.farmers": -8 },
+      "immediate": [
+        { "type": "modifier", "id": "land_reform_disruption", "target": "lever.food", "add": -5, "duration": 6, "label": "土地重新分配造成的生产混乱" },
+        { "type": "modifier", "id": "land_reform_compensation", "target": "lever.spending.landReform", "add": 25, "duration": 18, "label": "向原土地所有者支付补偿" }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [ { "type": "modifier", "id": "land_reform_yield", "target": "lever.food", "add": 7, "duration": 60, "label": "自耕农生产积极性提高" } ],
+          "label": "土地改革成果显现",
+          "requiresActive": false
+        }
+      ],
+      "factionReactions": { "farmers": 10, "officers": -8, "bureaucrats": -5, "industrialists": -2, "workers": 2 },
+      "sideEffects": ["容克地主出身的军官与高级官僚强烈反对", "最初6个月粮食生产下降", "18个月内每月支付2500万金马克补偿", "实施后不可撤销"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "支付6000万金马克前期费用", "未来6个月粮食生产受扰动"],
+        "ongoing": ["农民激进程度下降", "18个月补偿支出"],
+        "longTerm": ["12个月后粮食供应长期提高"]
+      }
+    },
+    {
+      "id": "labor_protection",
+      "name": "劳动者权益保护",
+      "brief": ["让工资跟上物价，减少罢工", "企业用工成本上升"],
+      "category": "social",
+      "description": "以法律确立八小时工作制、工厂代表会与集体工资协议。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "levers": { "strikeDampening": 0.35, "wageIndexation": 0.12, "potentialGrowth": -0.03, "organization.workers": 10 },
+      "immediate": [ { "target": "faction.workers.radicalism", "add": -5 } ],
+      "factionReactions": { "workers": 12, "industrialists": -9, "middle": 1 },
+      "sideEffects": ["企业劳动成本上升，生产潜力增长略为放缓", "工会组织能力增强——这在未来既可能稳定也可能动员罢工"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "工人激进程度下降"],
+        "ongoing": ["劳资协商制度使罢工减少约三分之一", "工资随物价调整更快，实际工资更有保障"],
+        "longTerm": ["工会组织能力逐步增强"]
+      }
+    },
+    {
+      "id": "industry_support",
+      "name": "扶持工业生产",
+      "brief": ["提振投资，扩大生产潜力", "农业部门可能感到受冷落"],
+      "category": "economy",
+      "description": "向煤炭、钢铁与化工企业提供原料补贴和低息贷款，加速军工转产。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.subsidies": 45, "potentialGrowth": 0.10, "investment": 0.3 },
+      "delayed": [
+        {
+          "delay": 10,
+          "effects": [ { "target": "state.potentialOutput", "add": 2 } ],
+          "label": "新生产线建成",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": { "industrialists": 8, "workers": 2, "farmers": -2 },
+      "sideEffects": ["每月补贴4500万金马克", "农民认为政府偏袒城市工业"],
+      "summary": {
+        "immediate": ["工商界欢迎"],
+        "ongoing": ["每月补贴4500万金马克", "生产潜力增长加快，投资信心提高"],
+        "longTerm": ["10个月后新生产线建成，生产潜力进一步提高"]
+      }
+    },
+    {
+      "id": "diplomatic_negotiation",
+      "name": "外交谈判",
+      "brief": ["改善进出口条件，增加粮源", "民族主义者可能指责政府让步"],
+      "category": "diplomacy",
+      "description": "推行'履约政策'：派出常设代表团与协约国谈判，以合作换取赔款减免与贸易恢复。",
+      "conditions": { "var": "flag.versailles", "eq": 1, "label": "已签署和约" },
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "spending.diplomacy": 8, "intl": 1.6 },
+      "conditional": [
+        {
+          "condition": { "all": [ { "var": "state.internationalRelations", "gt": 20 }, { "var": "state.reparations", "gt": 0 } ] },
+          "effects": [ { "target": "state.reparations", "mul": 0.99 } ],
+          "label": "国际谅解逐步降低赔款压力"
+        }
+      ],
+      "factionReactions": { "officers": -5, "middle": 1, "industrialists": 2 },
+      "sideEffects": ["民族主义者谴责'履约政策'是向敌人屈服"],
+      "summary": {
+        "immediate": ["须先签署和约"],
+        "ongoing": ["国际关系每月改善", "粮食进口与出口条件随之改善"],
+        "longTerm": ["国际关系良好时赔款负担逐步降低，赔款谈判更易成功"]
+      }
+    },
+    {
+      "id": "austerity",
+      "name": "财政紧缩与货币稳定",
+      "brief": ["恢复货币信用，节省开支", "需求收缩，失业增加"],
+      "category": "monetary",
+      "description": "精简公务员队伍、削减补贴，并承诺不再要求中央银行为赤字融资。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "exclusive": ["monetary_expansion"],
+      "levers": { "spending.admin": -45, "spending.social": -15, "credibility": 1.5, "demand": -0.03, "jobs": 0.6 },
+      "immediate": [ { "target": "state.expectedInflation", "add": -0.5 } ],
+      "factionReactions": { "bureaucrats": -9, "workers": -6, "middle": 6, "industrialists": 4 },
+      "sideEffects": ["每月节省约6000万金马克", "需求收缩，失业上升", "公务员与工人不满"],
+      "summary": {
+        "immediate": ["需要议会多数批准", "通胀预期下降"],
+        "ongoing": ["财政支出减少，货币信用每月回升", "总需求收缩，失业率上升"],
+        "longTerm": ["为货币改革创造条件"]
+      }
+    },
+    {
+      "id": "emergency_powers",
+      "name": "紧急状态法令",
+      "brief": ["暂时缓解街头动荡", "削弱民主制度与政府合法性"],
+      "category": "order",
+      "description": "宣布紧急状态：授权军队维持秩序，限制集会与出版自由，禁止政治罢工。",
+      "conditions": { "var": "state.stability", "lt": 50, "label": "社会稳定度低于50" },
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 2,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": { "stability": 9, "strikes": -10, "norms": -0.8, "legitimacy": -2 },
+      "immediate": [ { "target": "state.democraticNorms", "add": -3 }, { "target": "flag.decrees", "add": 1 } ],
+      "factionReactions": { "officers": 8, "bureaucrats": 3, "workers": -10, "middle": 1 },
+      "sideEffects": ["民主制度每月受到侵蚀", "工人强烈反对", "长期依赖紧急状态会导向威权结局"],
+      "summary": {
+        "immediate": ["社会稳定度低于50时才能宣布", "民主制度巩固度下降"],
+        "ongoing": ["社会稳定度目标提高，罢工受到压制", "民主制度每月受到侵蚀，合法性下降"],
+        "longTerm": ["军官与官僚的权力增长"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1694 @@
+{
+  "events": [
+    {
+      "id": "spartacist_uprising",
+      "title": "柏林一月起义",
+      "category": "秩序",
+      "description": "斯巴达克同盟与独立社会民主党左翼占领了柏林报社区与火车站，号召推翻临时政府、建立苏维埃共和国。武装工人在街头设置路障，总理府外聚集着数万示威者。国防部长建议立即调动由前帝国军官组成的自由军团。",
+      "historical": "1919年1月5日至12日，起义被自由军团血腥镇压，卡尔·李卜克内西与罗莎·卢森堡遇害。",
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 0,
+      "repeatable": false,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "freikorps",
+          "text": "调动自由军团镇压",
+          "hint": "迅速恢复秩序；军官集团坐大，工人将长久记住这一天。",
+          "effects": [
+            { "target": "state.stability", "add": 12 },
+            { "target": "faction.officers.support", "add": 10 },
+            { "target": "faction.officers.influence", "add": 6 },
+            { "target": "faction.workers.support", "add": -10 },
+            { "target": "faction.workers.radicalism", "add": 12 },
+            { "target": "state.democraticNorms", "add": -5 },
+            { "type": "opinion", "faction": "workers", "value": -8, "duration": 18, "label": "血腥镇压的记忆" },
+            { "target": "flag.freikorps", "set": 1 }
+          ],
+          "news": { "headline": "自由军团平定柏林骚乱", "body": "经过一周巷战，政府军收复了报社区。据报道，起义领导人在被捕后遇害。工人区的愤怒难以平息，而军官们则在庆功宴上举杯。", "priority": 90 }
+        },
+        {
+          "id": "negotiate",
+          "text": "与独立社民党谈判，承诺讨论社会化",
+          "pcCost": 2,
+          "hint": "避免流血，但秩序恢复缓慢，资本家与军官不满。",
+          "effects": [
+            { "target": "state.stability", "add": -6 },
+            { "target": "faction.workers.support", "add": 6 },
+            { "target": "faction.workers.radicalism", "add": -6 },
+            { "target": "faction.officers.support", "add": -6 },
+            { "target": "faction.industrialists.support", "add": -6 },
+            { "type": "modifier", "id": "jan_strikes", "target": "lever.strikes", "add": 8, "duration": 2, "label": "罢工余波" }
+          ],
+          "news": { "headline": "政府与起义者达成停火", "body": "经过彻夜谈判，起义者撤出报社区，政府承诺成立社会化委员会。工业界警告这将'打开没收财产的大门'。", "priority": 90 }
+        },
+        {
+          "id": "republican_guard",
+          "text": "组建忠于共和国的保安部队",
+          "fiscalCost": 50,
+          "hint": "花钱建立不依赖旧军官的武装力量，效果温和。",
+          "effects": [
+            { "target": "state.stability", "add": 6 },
+            { "target": "faction.workers.support", "add": -3 },
+            { "target": "faction.officers.support", "add": -3 },
+            { "target": "state.adminCapacity", "add": 2 },
+            { "target": "state.democraticNorms", "add": 2 }
+          ],
+          "news": { "headline": "共和国保安部队恢复首都秩序", "body": "由社会民主党志愿者与警察组成的保安部队控制了柏林市中心。起义虽被平息，零星枪声仍不时响起。", "priority": 90 }
+        }
+      ]
+    },
+    {
+      "id": "versailles_treaty",
+      "title": "凡尔赛和约",
+      "category": "外交",
+      "description": "协约国在凡尔赛递交了和约条款：割让阿尔萨斯-洛林与东部大片领土，陆军限制在十万人，承认发动战争的责任，赔款总额日后确定。协约国给出最后期限：拒绝签字将恢复战争状态，海上封锁也将继续。国民议会群情激愤。",
+      "historical": "1919年6月28日，德国代表在凡尔赛镜厅签署和约。",
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 0,
+      "repeatable": false,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "sign",
+          "text": "签署和约",
+          "hint": "解除封锁、改善国际关系；民族主义者将称你为'十一月罪人'。",
+          "effects": [
+            { "target": "flag.versailles", "set": 1 },
+            { "target": "flag.blockade", "set": 0 },
+            { "target": "state.internationalRelations", "add": 25 },
+            { "target": "state.legitimacy", "add": -6 },
+            { "target": "faction.officers.radicalism", "add": 8 },
+            { "type": "opinion", "faction": "officers", "value": -12, "duration": 24, "label": "签署屈辱和约" },
+            { "type": "opinion", "faction": "middle", "value": -5, "duration": 12, "label": "签署屈辱和约" },
+            { "type": "modifier", "id": "blockade_lifted", "target": "lever.food", "add": 4, "duration": 3, "label": "封锁解除，首批粮船抵达" }
+          ],
+          "news": { "headline": "和约在凡尔赛签署", "body": "德国代表在镜厅签字。协约国宣布解除海上封锁，首批运粮船已从鹿特丹启航。右翼报纸以黑框刊印头版，称之为'民族的耻辱日'。", "priority": 95 }
+        },
+        {
+          "id": "sign_protest",
+          "text": "签署，同时发表正式抗议声明",
+          "pcCost": 2,
+          "hint": "履行义务的同时保全颜面，国内反弹较小，协约国略感不快。",
+          "effects": [
+            { "target": "flag.versailles", "set": 1 },
+            { "target": "flag.blockade", "set": 0 },
+            { "target": "state.internationalRelations", "add": 18 },
+            { "target": "state.legitimacy", "add": -3 },
+            { "target": "faction.officers.radicalism", "add": 4 },
+            { "type": "opinion", "faction": "officers", "value": -7, "duration": 24, "label": "签署屈辱和约" },
+            { "type": "opinion", "faction": "middle", "value": -2, "duration": 12, "label": "签署屈辱和约" },
+            { "type": "modifier", "id": "blockade_lifted", "target": "lever.food", "add": 4, "duration": 3, "label": "封锁解除，首批粮船抵达" }
+          ],
+          "news": { "headline": "政府在抗议声中签署和约", "body": "总理在国民议会宣读抗议声明，称德国'屈服于暴力，而非屈服于正义'。随后代表团在凡尔赛签字，封锁随即解除。", "priority": 95 }
+        },
+        {
+          "id": "refuse",
+          "text": "拒绝签字",
+          "hint": "赢得民族主义者的欢呼；协约国将发出最后通牒，封锁继续。",
+          "effects": [
+            { "target": "state.internationalRelations", "add": -15 },
+            { "target": "faction.officers.support", "add": 10 },
+            { "target": "faction.middle.support", "add": 4 },
+            { "target": "state.legitimacy", "add": 3 },
+            { "type": "schedule", "event": "versailles_ultimatum", "delay": 1 }
+          ],
+          "news": { "headline": "政府拒绝签署和约", "body": "内阁宣布'宁可断手，不签此约'。协约国军队在莱茵河沿岸集结，封锁仍在继续。", "priority": 95 }
+        }
+      ]
+    },
+    {
+      "id": "versailles_ultimatum",
+      "title": "协约国最后通牒",
+      "category": "外交",
+      "description": "协约国发出最后通牒：若德国不在48小时内签署和约，协约国军队将越过莱茵河向内地推进。国防军统帅部私下承认，军队已无力进行有效抵抗。",
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 0,
+      "repeatable": false,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "sign",
+          "text": "在最后关头签署",
+          "hint": "避免占领；被迫签字使政府威信更加受损。",
+          "effects": [
+            { "target": "flag.versailles", "set": 1 },
+            { "target": "flag.blockade", "set": 0 },
+            { "target": "state.internationalRelations", "add": 15 },
+            { "target": "state.legitimacy", "add": -10 },
+            { "target": "state.stability", "add": -4 },
+            { "target": "faction.officers.radicalism", "add": 10 },
+            { "type": "opinion", "faction": "officers", "value": -15, "duration": 24, "label": "被迫签署屈辱和约" },
+            { "type": "modifier", "id": "blockade_lifted", "target": "lever.food", "add": 3, "duration": 3, "label": "封锁解除" }
+          ],
+          "news": { "headline": "最后通牒期满前数小时，政府签约", "body": "国民议会以微弱多数授权签约。协约国撤回进军命令，但德国在国际上的信誉已大受损害。", "priority": 95 }
+        },
+        {
+          "id": "resist",
+          "text": "号召全民武装抵抗",
+          "hint": "警告：协约国军队将占领德国，这将直接结束你的执政。",
+          "effects": [ { "type": "gameOver", "ending": "allied_occupation" } ]
+        }
+      ]
+    },
+    {
+      "id": "constitution_assembly",
+      "title": "魏玛宪法",
+      "category": "政治",
+      "description": "国民议会在魏玛完成了宪法草案。最后的争议集中在总统权力：是否赋予民选总统在紧急状态下颁布法令、动用军队、暂停基本权利的广泛权力（第48条）？联邦派则要求给予各州更大的自治权。",
+      "historical": "1919年8月11日，魏玛宪法生效，第48条赋予总统广泛的紧急权力。",
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 0,
+      "repeatable": false,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "parliamentary",
+          "text": "议会主导，严格限制紧急权力",
+          "hint": "民主制度更加巩固；日后以紧急法令绕过议会的代价更高。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": 10 },
+            { "target": "state.legitimacy", "add": 4 },
+            { "target": "faction.officers.support", "add": -5 },
+            { "target": "faction.bureaucrats.support", "add": -3 },
+            { "target": "flag.constitution", "set": 1 }
+          ],
+          "news": { "headline": "国民议会通过共和国宪法", "body": "新宪法确立了议会制政府、普选权与公民基本权利。总统的紧急权力受到国会的严格约束。", "priority": 85 }
+        },
+        {
+          "id": "presidential",
+          "text": "保留广泛的总统紧急权力",
+          "hint": "危机时更易采取非常手段（紧急法令少花1点政治资本）；民主根基较弱。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": 3 },
+            { "target": "faction.officers.support", "add": 5 },
+            { "target": "faction.bureaucrats.support", "add": 4 },
+            { "target": "flag.constitution", "set": 1 },
+            { "target": "flag.article48_broad", "set": 1 }
+          ],
+          "news": { "headline": "新宪法赋予总统紧急权力", "body": "宪法第48条规定，在公共安全受到威胁时，总统可颁布法令并动用武装力量。批评者担心这为独裁留下后门。", "priority": 85 }
+        },
+        {
+          "id": "federal",
+          "text": "强化联邦制，扩大各州自治",
+          "hint": "地方满意、民主分权；中央政府执行力下降。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": 5 },
+            { "target": "state.legitimacy", "add": 3 },
+            { "target": "state.adminCapacity", "add": -3 },
+            { "target": "faction.farmers.support", "add": 3 },
+            { "target": "flag.constitution", "set": 1 },
+            { "target": "flag.federal", "set": 1 }
+          ],
+          "news": { "headline": "宪法确立联邦体制", "body": "新宪法保留了各州的广泛权力，巴伐利亚与普鲁士将保有各自的警察与教育体系。", "priority": 85 }
+        }
+      ]
+    },
+    {
+      "id": "reichstag_election",
+      "title": "国会选举",
+      "category": "政治",
+      "description": "共和国举行国会选举。各党在街头张贴标语、举行集会。执政联盟目前占有{parliament}的席位。选举结果将取决于各阶层民众对政府的支持——工人与农民人数最多，他们的选票分量也最重。",
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 3,
+      "repeatable": true,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "social",
+          "text": "以工人权益与社会保障为竞选主轴",
+          "hint": "争取工人选票，中产阶级略有疏远。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 4 },
+            { "target": "faction.middle.support", "add": -1 },
+            { "type": "election" }
+          ],
+          "news": { "headline": "选举揭晓：执政联盟获得{parliament}席位", "body": "执政党以社会保障为主轴展开竞选。计票结果显示，执政联盟在新国会中占有{parliament}的席位。", "priority": 90 }
+        },
+        {
+          "id": "order",
+          "text": "以秩序与财政稳健为竞选主轴",
+          "hint": "争取中产阶级与工商界选票，工人略有不满。",
+          "effects": [
+            { "target": "faction.middle.support", "add": 4 },
+            { "target": "faction.industrialists.support", "add": 3 },
+            { "target": "faction.workers.support", "add": -2 },
+            { "type": "election" }
+          ],
+          "news": { "headline": "选举揭晓：执政联盟获得{parliament}席位", "body": "执政党承诺稳定物价、恢复秩序。计票结果显示，执政联盟在新国会中占有{parliament}的席位。", "priority": 90 }
+        },
+        {
+          "id": "national",
+          "text": "以民族复兴与修改和约为竞选主轴",
+          "hint": "迎合民族情绪，赢得军官与中产好感；协约国不悦。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 4 },
+            { "target": "faction.middle.support", "add": 2 },
+            { "target": "state.internationalRelations", "add": -5 },
+            { "type": "election", "bias": 2 }
+          ],
+          "news": { "headline": "选举揭晓：执政联盟获得{parliament}席位", "body": "竞选中充斥着'修改和约'的口号。计票结果显示，执政联盟在新国会中占有{parliament}的席位。", "priority": 90 }
+        },
+        {
+          "id": "postpone",
+          "text": "以紧急法令推迟选举",
+          "pcCost": 3,
+          "hint": "避开不利的选举，但严重损害民主与合法性，6个月后仍须选举。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": -8 },
+            { "target": "state.legitimacy", "add": -8 },
+            { "target": "state.stability", "add": -3 },
+            { "target": "flag.decrees", "add": 1 },
+            { "target": "flag.election_postponed", "add": 1 },
+            { "type": "schedule", "event": "reichstag_election", "delay": 6 }
+          ],
+          "news": { "headline": "政府以紧急法令推迟大选", "body": "总统签署法令将国会选举推迟半年。反对党称之为'对宪法的公然践踏'，多地爆发抗议。", "priority": 90 }
+        }
+      ]
+    },
+    {
+      "id": "winter_food_shortage",
+      "title": "冬季粮食短缺",
+      "category": "社会",
+      "description": "严冬降临，城市粮食库存告急。粮食供应指数已降至{food}（100为充足）。柏林、汉堡与鲁尔区的面包配给一再削减，主妇们天不亮就在面包店前排起长队，儿童营养不良的报告不断送到内阁。",
+      "trigger": { "all": [ { "var": "month", "in": [11, 12, 1, 2, 3] }, { "var": "state.foodSupply", "lt": 85 } ] },
+      "earliestTurn": 1,
+      "weight": 30,
+      "weightModifiers": [ { "condition": { "var": "state.foodSupply", "lt": 70 }, "mul": 2 } ],
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "import",
+          "text": "动用外汇紧急进口粮食",
+          "fiscalCost": 120,
+          "hint": "三个月内显著改善供应，但消耗国库与外汇。",
+          "effects": [
+            { "type": "modifier", "id": "emergency_food_import", "target": "lever.food", "add": 12, "duration": 3, "label": "紧急粮食进口" },
+            { "target": "faction.workers.support", "add": 3 },
+            { "target": "faction.middle.support", "add": 2 },
+            { "target": "state.currencyCredibility", "add": -2 }
+          ],
+          "news": { "headline": "政府紧急进口粮食", "body": "首批荷兰与丹麦粮船已抵达汉堡港。财政部为此动用了宝贵的外汇储备。", "priority": 70 }
+        },
+        {
+          "id": "requisition",
+          "text": "派征购队强制收购农民存粮",
+          "pcCost": 1,
+          "hint": "短期增加供应，农民愤怒并激进化。",
+          "effects": [
+            { "type": "modifier", "id": "food_requisition", "target": "lever.food", "add": 8, "duration": 2, "label": "强制征购" },
+            { "target": "faction.farmers.support", "add": -10 },
+            { "target": "faction.farmers.radicalism", "add": 6 },
+            { "target": "state.adminCapacity", "add": -1 }
+          ],
+          "news": { "headline": "征购队下乡收粮", "body": "在宪兵护送下，粮食征购队进入勃兰登堡与萨克森乡村。农民协会抗议'城市对乡村的掠夺'。", "priority": 65 }
+        },
+        {
+          "id": "ration",
+          "text": "削减配给，号召共克时艰",
+          "hint": "不花一分钱，但民众将直接承受饥饿，可能引发抗议。",
+          "effects": [
+            { "target": "state.stability", "add": -5 },
+            { "target": "faction.workers.support", "add": -5 },
+            { "target": "faction.middle.support", "add": -3 },
+            { "target": "state.legitimacy", "add": -2 },
+            { "type": "schedule", "event": "unemployment_protest", "delay": 1, "chance": 0.4 }
+          ],
+          "news": { "headline": "面包配给再度削减", "body": "粮食部宣布下调每周面包配给。部长呼吁国民'以战时的坚韧度过这个冬天'，工人区则出现了抢粮事件。", "priority": 65 }
+        }
+      ]
+    },
+    {
+      "id": "workers_wage_demand",
+      "title": "工人要求提高工资",
+      "category": "劳工",
+      "description": "物价持续上涨，工人的实际工资已降至{realWage}（1919年初=100）。全德工会联合会要求全面提高工资，并实行工资与物价挂钩。雇主联合会警告：加薪将迫使工厂裁员。",
+      "trigger": { "any": [ { "var": "derived.realWage", "lt": 93 }, { "all": [ { "var": "state.inflation", "gt": 5 }, { "var": "faction.workers.organization", "gt": 50 } ] } ] },
+      "earliestTurn": 3,
+      "weight": 20,
+      "weightModifiers": [ { "condition": { "var": "derived.realWage", "lt": 85 }, "mul": 2 } ],
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "support",
+          "text": "支持工会，促成全面加薪",
+          "hint": "工资上涨8%；企业成本上升，可能引发裁员与新一轮物价上涨。",
+          "effects": [
+            { "target": "state.wageIndex", "mul": 1.08 },
+            { "target": "faction.workers.support", "add": 8 },
+            { "target": "faction.workers.radicalism", "add": -4 },
+            { "target": "faction.industrialists.support", "add": -8 },
+            { "target": "flag.wage_pressure", "add": 1 },
+            { "type": "modifier", "id": "wage_push", "target": "lever.inflation", "add": 0.8, "duration": 2, "label": "加薪推动物价" },
+            { "type": "schedule", "event": "mass_layoffs", "delay": 2, "chance": 0.5 }
+          ],
+          "news": { "headline": "劳资双方签订加薪协议", "body": "在政府斡旋下，金属与化工行业工资上调8%。雇主联合会表示，成本上升将不可避免地转嫁到价格上。", "priority": 70 }
+        },
+        {
+          "id": "mediate",
+          "text": "政府居中调停，促成部分加薪",
+          "pcCost": 1,
+          "hint": "工资上涨4%，双方都不完全满意。",
+          "effects": [
+            { "target": "state.wageIndex", "mul": 1.04 },
+            { "target": "faction.workers.support", "add": 3 },
+            { "target": "faction.industrialists.support", "add": -3 }
+          ],
+          "news": { "headline": "政府仲裁劳资纠纷", "body": "劳工部仲裁庭裁定工资上调4%。工会称这'远远不够'，雇主则抱怨政府干预。", "priority": 60 }
+        },
+        {
+          "id": "refuse",
+          "text": "拒绝干预，维护劳资自治",
+          "hint": "企业满意；工人愤怒，可能爆发铁路等大罢工。",
+          "effects": [
+            { "target": "faction.workers.support", "add": -6 },
+            { "target": "faction.workers.radicalism", "add": 6 },
+            { "target": "faction.industrialists.support", "add": 3 },
+            { "type": "schedule", "event": "railway_strike", "delay": 1, "chance": 0.5 }
+          ],
+          "news": { "headline": "政府拒绝介入工资谈判", "body": "劳工部长表示'工资应由劳资双方自行商定'。工会领袖警告，政府将为此付出代价。", "priority": 60 }
+        }
+      ]
+    },
+    {
+      "id": "treasury_shortfall",
+      "title": "国库资金不足",
+      "category": "财政",
+      "priority": "crisis",
+      "description": "财政部报告：国库余额仅剩{treasury}，每月赤字约{deficit}，按目前速度仅能支撑{runway}。下月的公务员薪俸与战争抚恤金发放面临困难。国债市场反应冷淡。",
+      "trigger": { "all": [ { "var": "state.treasury", "lt": 250 }, { "var": "derived.deficit", "gt": 50 } ] },
+      "earliestTurn": 2,
+      "weight": 10,
+      "cooldown": 5,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "print",
+          "text": "请求中央银行贴现国库券（印钞）",
+          "hint": "下月国库获得2亿金马克新货币，立即缓解困难，但推高通胀、损害货币信用。",
+          "effects": [
+            { "type": "modifier", "id": "emergency_printing", "target": "lever.moneyCredit", "add": 200, "duration": 1, "label": "紧急贴现国库券" },
+            { "target": "state.currencyCredibility", "add": -4 },
+            { "target": "faction.middle.support", "add": -3 }
+          ],
+          "news": { "headline": "中央银行再度为政府融资", "body": "央行同意贴现新的国库券。经济学家警告，流通中的纸币数量已远超经济所需。", "priority": 70 }
+        },
+        {
+          "id": "bonds",
+          "text": "发行爱国公债",
+          "pcCost": 1,
+          "conditions": { "var": "state.currencyCredibility", "gt": 30, "label": "货币信用高于30" },
+          "hint": "筹得1.5亿金马克，增加债务但不增加货币供应。",
+          "effects": [
+            { "target": "state.treasury", "add": 150 },
+            { "target": "state.debt", "add": 150 },
+            { "target": "faction.middle.support", "add": -2 },
+            { "target": "state.currencyCredibility", "add": 1 }
+          ],
+          "news": { "headline": "政府发行爱国公债", "body": "财政部呼吁国民认购新公债'支援共和国渡过难关'。银行与保险公司被要求按比例认购。", "priority": 60 }
+        },
+        {
+          "id": "cut",
+          "text": "紧急削减开支",
+          "hint": "未来4个月削减行政与抚恤开支；公务员、工人、军官都会不满。",
+          "effects": [
+            { "type": "modifier", "id": "emergency_cut_admin", "target": "lever.spending.admin", "add": -40, "duration": 4, "label": "紧急削减行政开支" },
+            { "type": "modifier", "id": "emergency_cut_pension", "target": "lever.spending.pensions", "add": -30, "duration": 4, "label": "紧急削减抚恤金" },
+            { "target": "faction.bureaucrats.support", "add": -6 },
+            { "target": "faction.workers.support", "add": -3 },
+            { "target": "faction.officers.support", "add": -3 },
+            { "target": "state.stability", "add": -3 }
+          ],
+          "news": { "headline": "内阁宣布紧急削减开支", "body": "各部预算一律削减，战争伤残抚恤金延期调整。退伍军人协会组织了抗议集会。", "priority": 65 }
+        },
+        {
+          "id": "defer",
+          "text": "推迟发放公务员薪俸",
+          "hint": "本月少支出8000万金马克；官僚体系士气受挫，行政能力下降。",
+          "effects": [
+            { "type": "modifier", "id": "salary_deferral", "target": "lever.spending.admin", "add": -80, "duration": 1, "label": "推迟发放薪俸" },
+            { "target": "faction.bureaucrats.support", "add": -10 },
+            { "target": "state.adminCapacity", "add": -4 }
+          ],
+          "news": { "headline": "公务员薪俸延迟发放", "body": "财政部通知各部，本月薪俸将推迟发放。公务员协会表示'忍耐是有限度的'。", "priority": 60 }
+        }
+      ]
+    },
+    {
+      "id": "mass_layoffs",
+      "title": "工厂大规模裁员",
+      "category": "经济",
+      "description": "莱茵-威斯特法伦的钢铁与煤炭企业宣布大规模裁员。企业主联合会声称，劳动成本上升与订单萎缩使他们别无选择。数万名工人将在月底失去工作，当前失业率为{unemployment}。",
+      "trigger": { "any": [ { "var": "faction.industrialists.support", "lt": 38 }, { "var": "flag.wage_pressure", "gte": 1 }, { "var": "delta.industrialOutput", "lt": -1.0 } ] },
+      "earliestTurn": 3,
+      "weight": 14,
+      "weightModifiers": [ { "condition": { "var": "flag.wage_pressure", "gte": 1 }, "mul": 2 } ],
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "loans",
+          "text": "提供紧急贷款，换取企业保留岗位",
+          "fiscalCost": 80,
+          "hint": "花钱保住工作岗位，劳资双方都能接受。",
+          "effects": [
+            { "target": "faction.industrialists.support", "add": 4 },
+            { "target": "faction.workers.support", "add": 3 },
+            { "type": "modifier", "id": "job_retention", "target": "lever.jobs", "add": -1.0, "duration": 4, "label": "保岗贷款" },
+            { "target": "flag.wage_pressure", "set": 0 }
+          ],
+          "news": { "headline": "政府贷款挽救工作岗位", "body": "多家钢铁企业在获得国家贷款后撤回了裁员计划。", "priority": 60 }
+        },
+        {
+          "id": "restrict",
+          "text": "立法限制解雇",
+          "pcCost": 2,
+          "hint": "工人满意；企业投资意愿下降。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 6 },
+            { "target": "faction.industrialists.support", "add": -8 },
+            { "type": "modifier", "id": "dismissal_law_inv", "target": "lever.investment", "add": -0.5, "duration": 6, "label": "解雇限制令" },
+            { "type": "modifier", "id": "dismissal_law_jobs", "target": "lever.jobs", "add": -0.5, "duration": 6, "label": "解雇限制令" },
+            { "target": "flag.wage_pressure", "set": 0 }
+          ],
+          "news": { "headline": "政府颁布解雇限制令", "body": "新法令规定，大规模裁员须经劳工部批准。雇主联合会称此举'将使资本望而却步'。", "priority": 60 }
+        },
+        {
+          "id": "accept",
+          "text": "接受市场调整",
+          "hint": "失业率立即上升，工人激进化，可能引发失业者示威。",
+          "effects": [
+            { "target": "state.unemployment", "add": 1.5 },
+            { "target": "faction.workers.support", "add": -6 },
+            { "target": "faction.workers.radicalism", "add": 5 },
+            { "target": "faction.industrialists.support", "add": 3 },
+            { "target": "flag.wage_pressure", "set": 0 },
+            { "type": "schedule", "event": "unemployment_protest", "delay": 2, "chance": 0.4 }
+          ],
+          "news": { "headline": "鲁尔区数万工人失业", "body": "钢铁与煤炭企业的裁员计划正式实施。劳工介绍所门前排起长队。", "priority": 70 }
+        }
+      ]
+    },
+    {
+      "id": "officers_oppose_reform",
+      "title": "军官反对政府改革",
+      "category": "军队",
+      "description": "国防军总参谋部致信内阁，反对裁军与改组军队的计划。军官团中流传着'背后一刀'的说法：军队从未在战场上失败，是国内的政客出卖了他们。几支自由军团拒绝执行解散命令。",
+      "trigger": { "any": [ { "var": "faction.officers.support", "lt": 32 }, { "var": "policy.military_cut.active", "eq": 1 } ] },
+      "earliestTurn": 4,
+      "weight": 14,
+      "weightModifiers": [ { "condition": { "var": "faction.officers.radicalism", "gt": 60 }, "mul": 1.8 } ],
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "insist",
+          "text": "坚持改革，撤换抗命军官",
+          "pcCost": 2,
+          "hint": "削弱军官集团影响力；被撤换者可能铤而走险。",
+          "effects": [
+            { "target": "faction.officers.support", "add": -8 },
+            { "target": "faction.officers.influence", "add": -8 },
+            { "target": "faction.officers.radicalism", "add": 6 },
+            { "target": "state.democraticNorms", "add": 3 },
+            { "target": "state.legitimacy", "add": 2 },
+            { "type": "schedule", "event": "military_coup", "delay": 2, "chance": 0.3 }
+          ],
+          "news": { "headline": "国防部撤换多名抗命将领", "body": "政府罢免了拒绝执行裁军命令的将领。军官团中弥漫着愤怒情绪。", "priority": 70 }
+        },
+        {
+          "id": "compromise",
+          "text": "妥协：暂停裁军，安抚军官团",
+          "hint": "军官满意，政变风险下降；如正在削减军费，该政策将被撤销。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 10 },
+            { "target": "faction.officers.radicalism", "add": -6 },
+            { "type": "revokePolicy", "policy": "military_cut" },
+            { "target": "faction.workers.support", "add": -3 },
+            { "target": "state.internationalRelations", "add": -5 },
+            { "target": "state.democraticNorms", "add": -2 }
+          ],
+          "news": { "headline": "政府放缓裁军步伐", "body": "国防部宣布'重新评估'裁军时间表。协约国军事监督委员会对此表示关切。", "priority": 60 }
+        },
+        {
+          "id": "reorganize",
+          "text": "将自由军团改编为边防部队",
+          "fiscalCost": 60,
+          "hint": "花钱把不安定的武装纳入体制，协约国不满。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 5 },
+            { "target": "faction.officers.radicalism", "add": -4 },
+            { "target": "state.internationalRelations", "add": -6 },
+            { "type": "modifier", "id": "border_troops", "target": "lever.spending.military", "add": 20, "duration": 12, "label": "边防部队开支" }
+          ],
+          "news": { "headline": "自由军团改编为边防部队", "body": "数个自由军团被并入东部边防体系。协约国指责德国'变相保留军队'。", "priority": 55 }
+        }
+      ]
+    },
+    {
+      "id": "military_coup",
+      "title": "军事政变",
+      "category": "军队",
+      "priority": "crisis",
+      "description": "凌晨，一支海军陆战旅打着黑白红旧帝国旗开进柏林，占领了政府区。政变领袖宣布成立新政府，并要求解散国会。国防军统帅部拒绝向政变部队开火——'国防军不打国防军'。内阁必须在几小时内作出决定。",
+      "historical": "1920年3月的卡普政变因全国总罢工而在四天内失败。",
+      "trigger": { "var": "derived.coupRisk", "gt": 65 },
+      "earliestTurn": 8,
+      "weight": 10,
+      "cooldown": 12,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "general_strike",
+          "text": "号召全国总罢工",
+          "conditions": { "var": "faction.workers.support", "gte": 40, "label": "工人支持度不低于40" },
+          "hint": "约八成把握挫败政变（取决于工人的响应）。失败则军人掌权。",
+          "effects": [
+            {
+              "type": "chance",
+              "chance": 0.8,
+              "effects": [
+                { "target": "faction.officers.support", "add": -15 },
+                { "target": "faction.officers.influence", "add": -15 },
+                { "target": "faction.officers.radicalism", "add": -10 },
+                { "target": "faction.workers.organization", "add": 8 },
+                { "target": "faction.workers.support", "add": 6 },
+                { "target": "state.legitimacy", "add": 6 },
+                { "target": "state.democraticNorms", "add": 4 },
+                { "target": "state.stability", "add": -8 },
+                { "type": "modifier", "id": "coup_general_strike", "target": "lever.strikes", "add": 25, "duration": 1, "label": "反政变总罢工" },
+                { "type": "news", "headline": "总罢工挫败政变", "body": "全国陷入停顿：铁路、电厂、自来水厂全部停工。政变者在四天后逃离柏林，合法政府回到首都。", "priority": 95 }
+              ],
+              "otherwise": [ { "type": "gameOver", "ending": "coup_dictatorship" } ]
+            }
+          ]
+        },
+        {
+          "id": "negotiate",
+          "text": "与政变者谈判，答应部分要求",
+          "hint": "保住政府，但民主制度与合法性遭受重创。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 15 },
+            { "target": "faction.officers.radicalism", "add": -10 },
+            { "target": "state.democraticNorms", "add": -12 },
+            { "target": "state.legitimacy", "add": -10 },
+            { "target": "faction.workers.support", "add": -10 },
+            { "target": "flag.coup_concession", "set": 1 },
+            { "type": "revokePolicy", "policy": "military_cut" }
+          ],
+          "news": { "headline": "政府与政变者达成妥协", "body": "政变部队撤出柏林，作为交换，政府承诺特赦参与者并改组内阁。共和派报纸称之为'向刺刀投降'。", "priority": 95 }
+        },
+        {
+          "id": "resist",
+          "text": "依靠警察与忠诚部队抵抗",
+          "fiscalCost": 50,
+          "hint": "约五成把握。失败则军人掌权。",
+          "effects": [
+            {
+              "type": "chance",
+              "chance": 0.5,
+              "effects": [
+                { "target": "faction.officers.support", "add": -10 },
+                { "target": "faction.officers.influence", "add": -10 },
+                { "target": "state.stability", "add": -10 },
+                { "target": "state.democraticNorms", "add": 2 },
+                { "type": "news", "headline": "忠诚部队平定政变", "body": "经过激烈交火，政变部队投降。首都多处建筑在战斗中受损。", "priority": 95 }
+              ],
+              "otherwise": [ { "type": "gameOver", "ending": "coup_dictatorship" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veterans_resettlement",
+      "title": "战后退伍人员安置",
+      "category": "社会",
+      "description": "数百万复员士兵涌回城市，许多人既无工作也无住所。退伍军人协会要求政府提供安置、抚恤与土地。部分无处可去的退伍兵已加入自由军团或街头武装。",
+      "trigger": { "var": "state.demobilization", "gt": 1.0 },
+      "earliestTurn": 2,
+      "latestTurn": 14,
+      "weight": 25,
+      "cooldown": 0,
+      "repeatable": false,
+      "options": [
+        {
+          "id": "fund",
+          "text": "设立安置基金与职业培训",
+          "fiscalCost": 100,
+          "hint": "迅速消化复员压力，未来半年抚恤开支增加。",
+          "effects": [
+            { "target": "state.demobilization", "mul": 0.5 },
+            { "target": "faction.workers.support", "add": 3 },
+            { "target": "faction.officers.support", "add": 3 },
+            { "target": "state.stability", "add": 3 },
+            { "type": "modifier", "id": "veteran_fund", "target": "lever.spending.pensions", "add": 20, "duration": 6, "label": "退伍安置基金" }
+          ],
+          "news": { "headline": "政府设立退伍军人安置基金", "body": "劳工部开设职业培训班，并向雇用退伍兵的企业提供补贴。", "priority": 60 }
+        },
+        {
+          "id": "settle",
+          "text": "开垦东部荒地，安置退伍农户",
+          "pcCost": 2,
+          "hint": "部分退伍兵转为农户，长期略增粮食产量。",
+          "effects": [
+            { "target": "state.demobilization", "mul": 0.7 },
+            { "target": "faction.farmers.support", "add": 2 },
+            { "target": "faction.officers.support", "add": 4 },
+            { "type": "modifier", "id": "veteran_settlers", "target": "lever.food", "add": 2, "duration": 12, "label": "退伍农户垦荒" }
+          ],
+          "news": { "headline": "退伍士兵前往东部垦荒", "body": "首批退伍家庭在波美拉尼亚领到了土地。", "priority": 55 }
+        },
+        {
+          "id": "local",
+          "text": "交由各地市政府自行处理",
+          "hint": "不花钱，复员压力缓慢消化，退伍兵心怀不满。",
+          "effects": [
+            { "target": "state.demobilization", "mul": 0.95 },
+            { "target": "faction.officers.support", "add": -4 },
+            { "target": "faction.officers.radicalism", "add": 4 },
+            { "target": "state.stability", "add": -3 },
+            { "target": "faction.workers.support", "add": -2 }
+          ],
+          "news": { "headline": "退伍军人抗议'被祖国遗弃'", "body": "数千名退伍士兵在市政厅前集会，许多人仍穿着破旧的军装。", "priority": 60 }
+        }
+      ]
+    },
+    {
+      "id": "reparations_negotiation",
+      "title": "国际赔款谈判",
+      "category": "外交",
+      "description": "协约国赔款委员会召集会议，讨论德国的支付能力与赔款安排。当前每月赔款负担为{reparations}，国际关系为{intl}。法国坚持全额支付，英国则担心德国经济崩溃会拖垮欧洲贸易。",
+      "trigger": { "all": [ { "var": "flag.versailles", "eq": 1 }, { "var": "state.reparations", "gt": 0 } ] },
+      "earliestTurn": 14,
+      "weight": 16,
+      "weightModifiers": [ { "condition": { "var": "policy.diplomatic_negotiation", "eq": 1 }, "mul": 2 } ],
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "fulfil",
+          "text": "履约：按时支付，争取信任",
+          "hint": "国际关系明显改善；民族主义者不满。",
+          "effects": [
+            { "target": "state.internationalRelations", "add": 12 },
+            { "target": "faction.officers.support", "add": -5 },
+            { "target": "faction.middle.support", "add": -2 }
+          ],
+          "news": { "headline": "政府重申履约承诺", "body": "外交部长在巴黎表示，德国将尽一切努力履行赔款义务，以证明'德国的诚意'。", "priority": 65 }
+        },
+        {
+          "id": "moratorium",
+          "text": "强调支付能力，要求延期",
+          "pcCost": 2,
+          "hint": "国际关系良好（高于0）时可能成功削减赔款；否则收效甚微。",
+          "effects": [
+            {
+              "type": "if",
+              "condition": { "var": "state.internationalRelations", "gt": 0 },
+              "effects": [
+                { "target": "state.reparations", "mul": 0.8 },
+                { "target": "state.internationalRelations", "add": 3 },
+                { "type": "news", "headline": "协约国同意部分延期", "body": "赔款委员会批准了德国的延期请求，未来数月的现金支付将减少五分之一。", "priority": 75 }
+              ],
+              "otherwise": [
+                { "target": "state.reparations", "mul": 0.95 },
+                { "target": "state.internationalRelations", "add": -5 },
+                { "type": "news", "headline": "延期请求遭冷遇", "body": "法国代表拒绝讨论延期，称德国'故意制造破产'。", "priority": 70 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "default",
+          "text": "宣布无力支付，暂停付款",
+          "hint": "赔款减半，国内叫好；协约国震怒，多次违约可能招致鲁尔占领。",
+          "effects": [
+            { "target": "state.reparations", "mul": 0.5 },
+            { "target": "flag.reparations_default", "add": 1 },
+            { "target": "state.internationalRelations", "add": -20 },
+            { "target": "faction.officers.support", "add": 5 },
+            { "target": "faction.middle.support", "add": 3 }
+          ],
+          "news": { "headline": "德国暂停赔款支付", "body": "政府通知赔款委员会，德国'在现有条件下无力支付'。巴黎报纸要求出兵鲁尔。", "priority": 80 }
+        }
+      ]
+    },
+    {
+      "id": "london_ultimatum",
+      "title": "伦敦支付方案",
+      "category": "外交",
+      "description": "协约国在伦敦公布了最终的赔款方案：总额1320亿金马克，每年支付20亿金马克并附加出口额的26%。若德国在六天内不接受，协约国将占领鲁尔区。",
+      "historical": "1921年5月，德国在伦敦最后通牒的压力下接受了支付方案。",
+      "trigger": { "var": "flag.versailles", "eq": 1 },
+      "earliestTurn": 1,
+      "weight": 10,
+      "cooldown": 0,
+      "repeatable": false,
+      "chainOnly": true,
+      "options": [
+        {
+          "id": "accept",
+          "text": "接受方案",
+          "hint": "每月赔款约1.7亿金马克；国际关系改善，民族主义者愤怒。",
+          "effects": [
+            { "target": "state.reparations", "set": 170 },
+            { "target": "state.internationalRelations", "add": 10 },
+            { "target": "state.legitimacy", "add": -5 },
+            { "type": "opinion", "faction": "officers", "value": -8, "duration": 12, "label": "接受伦敦方案" },
+            { "target": "faction.middle.support", "add": -4 }
+          ],
+          "news": { "headline": "国会接受伦敦支付方案", "body": "在占领威胁下，国会批准了赔款方案。每月须向协约国支付约{reparations}。", "priority": 90 }
+        },
+        {
+          "id": "accept_loan",
+          "text": "接受方案，同时请求国际贷款",
+          "pcCost": 2,
+          "conditions": { "var": "state.internationalRelations", "gt": -10, "label": "国际关系高于-10" },
+          "hint": "接受赔款，并在一年内每月获得额外的外国贷款能力。",
+          "effects": [
+            { "target": "state.reparations", "set": 170 },
+            { "target": "state.internationalRelations", "add": 12 },
+            { "target": "state.legitimacy", "add": -4 },
+            { "type": "modifier", "id": "london_loans", "target": "lever.foreignLoans", "add": 60, "duration": 12, "label": "国际银行贷款" },
+            { "type": "opinion", "faction": "officers", "value": -8, "duration": 12, "label": "接受伦敦方案" }
+          ],
+          "news": { "headline": "政府接受赔款方案并获得国际信贷", "body": "伦敦与纽约的银行同意向德国提供短期信贷，以帮助其履行首期付款。", "priority": 90 }
+        },
+        {
+          "id": "reject",
+          "text": "拒绝方案",
+          "hint": "民族主义者欢呼；协约国将进军鲁尔。",
+          "effects": [
+            { "target": "state.reparations", "set": 120 },
+            { "target": "state.internationalRelations", "add": -25 },
+            { "target": "faction.officers.support", "add": 6 },
+            { "target": "faction.middle.support", "add": 3 },
+            { "target": "flag.reparations_default", "add": 1 },
+            { "type": "schedule", "event": "ruhr_occupation", "delay": 2 }
+          ],
+          "news": { "headline": "德国拒绝伦敦方案", "body": "政府宣布拒绝'无法履行的方案'。协约国开始没收莱茵兰的关税收入，法军在边境集结。", "priority": 90 }
+        }
+      ]
+    },
+    {
+      "id": "ruhr_occupation",
+      "title": "鲁尔占领",
+      "category": "外交",
+      "description": "法国与比利时军队以德国拖欠赔款为由开进鲁尔工业区，接管煤矿、铁路与钢铁厂。鲁尔区生产着全国约八成的煤炭与钢铁。全国群情激愤，要求政府作出强硬回应。",
+      "historical": "1923年1月，法比军队占领鲁尔，德国政府号召消极抵抗并以印钞支付停工工人的工资，加速了恶性通货膨胀。",
+      "trigger": { "var": "flag.reparations_default", "gte": 1 },
+      "earliestTurn": 24,
+      "weight": 40,
+      "weightModifiers": [ { "condition": { "var": "flag.reparations_default", "lt": 2 }, "mul": 0 } ],
+      "cooldown": 0,
+      "repeatable": false,
+      "options": [
+        {
+          "id": "passive",
+          "text": "号召消极抵抗，由政府支付停工工人工资",
+          "hint": "举国团结，合法性上升；8个月内每月须支出2.5亿金马克，生产大幅下降。",
+          "effects": [
+            { "type": "modifier", "id": "passive_resistance_cost", "target": "lever.spending.other", "add": 250, "duration": 8, "label": "资助消极抵抗" },
+            { "type": "modifier", "id": "passive_resistance_demand", "target": "lever.demand", "add": -0.12, "duration": 8, "label": "鲁尔停产" },
+            { "target": "state.potentialOutput", "add": -8 },
+            { "target": "state.internationalRelations", "add": -10 },
+            { "target": "faction.officers.support", "add": 8 },
+            { "target": "faction.middle.support", "add": 6 },
+            { "target": "faction.workers.support", "add": 4 },
+            { "target": "state.legitimacy", "add": 6 },
+            { "target": "flag.passive_resistance", "set": 1 }
+          ],
+          "news": { "headline": "政府号召消极抵抗", "body": "鲁尔区的矿工与铁路工人拒绝为占领者工作，政府承诺支付他们的工资。财政部长私下承认，这笔钱只能靠印刷机。", "priority": 95 }
+        },
+        {
+          "id": "negotiate",
+          "text": "谈判并恢复赔款支付",
+          "hint": "占领期缩短，经济损失较小；被视为屈服。",
+          "effects": [
+            { "target": "state.reparations", "set": 180 },
+            { "target": "state.internationalRelations", "add": 15 },
+            { "target": "state.potentialOutput", "add": -3 },
+            { "type": "modifier", "id": "ruhr_short", "target": "lever.demand", "add": -0.04, "duration": 4, "label": "鲁尔局部停产" },
+            { "target": "faction.officers.support", "add": -10 },
+            { "target": "faction.middle.support", "add": -6 },
+            { "target": "state.legitimacy", "add": -6 }
+          ],
+          "news": { "headline": "政府同意恢复赔款，换取撤军谈判", "body": "内阁决定避免对抗。民族主义报纸称之为'第二个凡尔赛'。", "priority": 95 }
+        },
+        {
+          "id": "sabotage",
+          "text": "以秘密武装破坏占领",
+          "pcCost": 2,
+          "hint": "军官欢迎；国际孤立，暴力升级。",
+          "effects": [
+            { "target": "state.internationalRelations", "add": -30 },
+            { "target": "faction.officers.support", "add": 12 },
+            { "target": "faction.officers.radicalism", "add": 8 },
+            { "target": "state.stability", "add": -8 },
+            { "target": "state.democraticNorms", "add": -4 },
+            { "type": "modifier", "id": "ruhr_sabotage", "target": "lever.demand", "add": -0.08, "duration": 6, "label": "鲁尔冲突" },
+            { "target": "state.potentialOutput", "add": -5 }
+          ],
+          "news": { "headline": "鲁尔区爆发破坏活动", "body": "铁路桥梁与运煤列车接连被炸。法军实施报复性逮捕与处决。", "priority": 95 }
+        }
+      ]
+    },
+    {
+      "id": "currency_reform",
+      "title": "货币改革方案",
+      "category": "货币",
+      "description": "物价每月上涨{inflationMonthly}，民众用手推车装着钞票购买面包。中央银行与财政部提交了一份货币改革方案：发行以土地与工业资产为抵押的新货币，同时严格限制政府借款。专家警告：若财政赤字不能大幅压缩，新货币也将重蹈覆辙。",
+      "historical": "1923年11月，地产抵押马克（Rentenmark）发行，配合严厉的财政紧缩，恶性通胀在数周内结束。",
+      "trigger": { "any": [ { "var": "state.inflation", "gt": 15 }, { "var": "state.currencyCredibility", "lt": 15 } ] },
+      "earliestTurn": 12,
+      "weight": 30,
+      "cooldown": 4,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "reform",
+          "text": "实施货币改革",
+          "pcCost": 3,
+          "conditions": { "var": "state.adminCapacity", "gte": 30, "label": "行政执行能力不低于30" },
+          "hint": "赤字低于收入的四分之一时可以成功；否则改革将流产。",
+          "effects": [
+            {
+              "type": "if",
+              "condition": { "var": "derived.deficitRatio", "lt": 0.25 },
+              "effects": [
+                { "target": "state.inflation", "set": 0.5 },
+                { "target": "state.expectedInflation", "set": 0.5 },
+                { "target": "state.currencyCredibility", "set": 72 },
+                { "target": "flag.currency_reform", "set": 1 },
+                { "type": "modifier", "id": "reform_discipline", "target": "lever.credibility", "add": 2, "duration": 6, "label": "新货币的发行纪律" },
+                { "target": "faction.middle.support", "add": 8 },
+                { "target": "faction.bureaucrats.support", "add": 6 },
+                { "target": "state.legitimacy", "add": 6 },
+                { "type": "news", "headline": "新货币发行，物价奇迹般稳定", "body": "一万亿纸马克兑换一新马克。商店重新以稳定的价格标价，人们排队把旧钞换成新钞。", "priority": 95 }
+              ],
+              "otherwise": [
+                { "target": "state.currencyCredibility", "add": 8 },
+                { "target": "state.expectedInflation", "mul": 0.8 },
+                { "target": "state.legitimacy", "add": -4 },
+                { "type": "news", "headline": "货币改革流产", "body": "新货币发行不到一个月便开始贬值。市场认定政府无力平衡预算。", "priority": 90 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "international",
+          "text": "引入国际财政监督，换取稳定贷款",
+          "pcCost": 2,
+          "conditions": { "var": "state.internationalRelations", "gt": 0, "label": "国际关系高于0" },
+          "hint": "依靠外国贷款与监督稳定货币，不受赤字限制；主权受损。",
+          "effects": [
+            { "target": "state.inflation", "set": 1.0 },
+            { "target": "state.expectedInflation", "set": 1.0 },
+            { "target": "state.currencyCredibility", "set": 65 },
+            { "target": "flag.currency_reform", "set": 1 },
+            { "type": "modifier", "id": "intl_stabilization_loans", "target": "lever.foreignLoans", "add": 120, "duration": 12, "label": "国际稳定贷款" },
+            { "target": "state.internationalRelations", "add": 5 },
+            { "target": "faction.officers.support", "add": -6 },
+            { "target": "faction.middle.support", "add": 4 },
+            { "type": "news", "headline": "国际专家委员会监督货币稳定", "body": "以美国银行家为首的委员会将监督德国财政，并提供大笔稳定贷款。", "priority": 95 }
+          ]
+        },
+        {
+          "id": "wait",
+          "text": "暂缓改革，继续观察",
+          "hint": "不付出任何代价——只是通胀仍在继续。",
+          "effects": [ { "target": "state.stability", "add": -2 } ]
+        }
+      ]
+    },
+    {
+      "id": "farmers_resist_controls",
+      "title": "农民拒绝接受价格管制",
+      "category": "农业",
+      "description": "巴伐利亚与东普鲁士的农民拒绝按官定价格交售粮食。农民协会宣称，官价甚至无法覆盖肥料与种子的成本，许多农户宁愿把粮食喂猪或卖给黑市。城市粮食供应指数为{food}。",
+      "trigger": { "all": [ { "var": "policy.food_price_control", "eq": 1 }, { "var": "faction.farmers.support", "lt": 45 } ] },
+      "earliestTurn": 2,
+      "weight": 20,
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "raise_price",
+          "text": "提高官定收购价",
+          "fiscalCost": 50,
+          "hint": "农民满意，粮食收购恢复；补贴开支增加。",
+          "effects": [
+            { "target": "faction.farmers.support", "add": 8 },
+            { "type": "modifier", "id": "higher_grain_price_cost", "target": "lever.spending.foodSubsidy", "add": 25, "duration": 6, "label": "提高收购价" },
+            { "type": "modifier", "id": "higher_grain_price_food", "target": "lever.food", "add": 3, "duration": 6, "label": "农民恢复交售" }
+          ],
+          "news": { "headline": "政府上调粮食收购价", "body": "农业部宣布提高小麦与黑麦的官定收购价。农民协会称这是'迟来的正义'。", "priority": 55 }
+        },
+        {
+          "id": "force",
+          "text": "派遣征购队强制收购",
+          "pcCost": 1,
+          "hint": "短期保障供应；农民激进化，乡村冲突加剧。",
+          "effects": [
+            { "type": "modifier", "id": "forced_grain", "target": "lever.food", "add": 5, "duration": 2, "label": "强制征购" },
+            { "target": "faction.farmers.support", "add": -10 },
+            { "target": "faction.farmers.radicalism", "add": 8 },
+            { "target": "state.democraticNorms", "add": -2 },
+            { "target": "state.stability", "add": -2 }
+          ],
+          "news": { "headline": "征购队与农民发生冲突", "body": "在下巴伐利亚，农民用干草叉驱赶了征购队。宪兵逮捕了数十人。", "priority": 60 }
+        },
+        {
+          "id": "abolish",
+          "text": "取消价格管制",
+          "hint": "农民欢迎；粮价放开后物价上涨，城市居民不满。",
+          "effects": [
+            { "type": "revokePolicy", "policy": "food_price_control" },
+            { "target": "faction.farmers.support", "add": 6 },
+            { "target": "faction.workers.support", "add": -5 },
+            { "target": "faction.middle.support", "add": -3 },
+            { "type": "modifier", "id": "decontrol_prices", "target": "lever.inflation", "add": 1.5, "duration": 2, "label": "粮价放开后上涨" }
+          ],
+          "news": { "headline": "粮食统制宣告结束", "body": "政府取消了战时延续下来的粮价管制。面包价格应声上涨。", "priority": 65 }
+        }
+      ]
+    },
+    {
+      "id": "parliament_budget_revolt",
+      "title": "议会反对政府预算",
+      "category": "政治",
+      "description": "国会预算委员会否决了政府提交的预算草案。反对派指责政府每月赤字高达{deficit}，联盟内部的民主党人也要求削减开支。没有获批的预算，政府只能依靠临时拨款运作。",
+      "trigger": { "all": [ { "var": "state.parliamentSupport", "lt": 62 }, { "var": "derived.deficitRatio", "gt": 0.3 } ] },
+      "earliestTurn": 6,
+      "weight": 14,
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "accept_cuts",
+          "text": "接受削减，平衡预算",
+          "hint": "半年内削减行政与军费开支，议会关系改善，货币信用回升。",
+          "effects": [
+            { "type": "modifier", "id": "budget_cut_admin", "target": "lever.spending.admin", "add": -30, "duration": 6, "label": "议会削减预算" },
+            { "type": "modifier", "id": "budget_cut_mil", "target": "lever.spending.military", "add": -20, "duration": 6, "label": "议会削减预算" },
+            { "target": "state.parliamentSupport", "add": 4 },
+            { "target": "faction.bureaucrats.support", "add": -4 },
+            { "target": "faction.officers.support", "add": -4 },
+            { "target": "state.currencyCredibility", "add": 3 }
+          ],
+          "news": { "headline": "政府与国会就预算达成妥协", "body": "政府同意削减行政与军事开支，预算案在国会获得通过。", "priority": 60 }
+        },
+        {
+          "id": "decree",
+          "text": "以紧急法令颁布预算",
+          "pcCost": 2,
+          "hint": "保持原有开支，但民主制度与合法性受损。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": -6 },
+            { "target": "state.legitimacy", "add": -4 },
+            { "target": "flag.decrees", "add": 1 },
+            { "target": "state.parliamentSupport", "add": -4 }
+          ],
+          "news": { "headline": "预算以紧急法令颁布", "body": "总统援引紧急权力颁布了预算。宪法学者警告，议会的预算权正在被架空。", "priority": 65 }
+        },
+        {
+          "id": "confidence",
+          "text": "提出信任投票",
+          "hint": "约55%把握巩固多数；失败则联盟受挫，可能提前大选。",
+          "effects": [
+            {
+              "type": "chance",
+              "chance": 0.55,
+              "effects": [
+                { "target": "state.parliamentSupport", "add": 6 },
+                { "target": "state.legitimacy", "add": 3 },
+                { "type": "news", "headline": "政府赢得信任投票", "body": "国会以多数票通过对政府的信任案，预算案随即获得批准。", "priority": 65 }
+              ],
+              "otherwise": [
+                { "target": "state.parliamentSupport", "add": -10 },
+                { "type": "schedule", "event": "reichstag_election", "delay": 1 },
+                { "type": "news", "headline": "政府在信任投票中失利", "body": "数名联盟议员倒戈。总统宣布解散国会，下月举行大选。", "priority": 75 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currency_crisis",
+      "title": "货币信用危机",
+      "category": "货币",
+      "priority": "crisis",
+      "description": "外汇市场上马克暴跌，银行门前排起挤兑长队。公众开始拒收纸币，商店改用美元与荷兰盾标价。货币信用指数已降至{credibility}，本月物价上涨{inflationMonthly}。",
+      "trigger": { "any": [ { "var": "state.currencyCredibility", "lt": 30 }, { "var": "state.inflation", "gt": 12 } ] },
+      "earliestTurn": 6,
+      "weight": 10,
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "gold",
+          "text": "动用黄金储备干预汇市",
+          "fiscalCost": 150,
+          "hint": "暂时稳住汇率与预期。",
+          "effects": [
+            { "target": "state.currencyCredibility", "add": 12 },
+            { "target": "state.expectedInflation", "mul": 0.85 },
+            { "target": "faction.middle.support", "add": 3 }
+          ],
+          "news": { "headline": "中央银行动用黄金稳定马克", "body": "央行在柏林与阿姆斯特丹市场大量买入马克，汇率暂时企稳。", "priority": 75 }
+        },
+        {
+          "id": "tighten",
+          "text": "提高贴现率，收紧信贷",
+          "pcCost": 2,
+          "hint": "恢复信用，但企业融资困难，失业上升。",
+          "effects": [
+            { "target": "state.currencyCredibility", "add": 8 },
+            { "target": "state.expectedInflation", "mul": 0.9 },
+            { "type": "modifier", "id": "tight_credit_demand", "target": "lever.demand", "add": -0.05, "duration": 4, "label": "信贷紧缩" },
+            { "type": "modifier", "id": "tight_credit_inv", "target": "lever.investment", "add": -0.5, "duration": 4, "label": "信贷紧缩" },
+            { "target": "faction.industrialists.support", "add": -6 },
+            { "target": "state.unemployment", "add": 0.8 }
+          ],
+          "news": { "headline": "央行大幅提高贴现率", "body": "贴现率创下历史新高。工业界抱怨'信贷断流'。", "priority": 70 }
+        },
+        {
+          "id": "print_more",
+          "text": "指责投机者，继续加印钞票",
+          "hint": "两个月内国库获得大量新货币；信用进一步崩溃。",
+          "effects": [
+            { "type": "modifier", "id": "crisis_printing", "target": "lever.moneyCredit", "add": 150, "duration": 2, "label": "危机中加印钞票" },
+            { "target": "state.currencyCredibility", "add": -8 },
+            { "target": "faction.middle.support", "add": -6 },
+            { "target": "faction.industrialists.support", "add": 2 }
+          ],
+          "news": { "headline": "政府谴责外汇投机", "body": "财政部长将马克暴跌归咎于'国际投机者'，央行的印刷机日夜运转。", "priority": 75 }
+        },
+        {
+          "id": "nothing",
+          "text": "静观其变",
+          "hint": "不采取行动，市场恐慌继续蔓延。",
+          "effects": [
+            { "target": "state.currencyCredibility", "add": -4 },
+            { "target": "faction.middle.support", "add": -3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business_tax_demand",
+      "title": "企业要求降低税率",
+      "category": "经济",
+      "description": "德国工业联合会发表公开信，称高额税负与劳动成本使德国企业在国际竞争中处于劣势，要求降低企业税，否则会员企业将把资本转移到荷兰与瑞士。",
+      "trigger": { "any": [ { "var": "policy.corporate_tax_up.active", "eq": 1 }, { "var": "faction.industrialists.support", "lt": 42 } ] },
+      "earliestTurn": 4,
+      "weight": 12,
+      "weightModifiers": [ { "condition": { "var": "policy.corporate_tax_up.active", "eq": 1 }, "mul": 2 } ],
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "promise",
+          "text": "承诺研究减税方案",
+          "pcCost": 1,
+          "hint": "安抚工商界半年；工人不满。",
+          "effects": [
+            { "target": "faction.industrialists.support", "add": 7 },
+            { "target": "faction.workers.support", "add": -3 },
+            { "type": "opinion", "faction": "industrialists", "value": 5, "duration": 6, "label": "政府承诺减税" }
+          ],
+          "news": { "headline": "政府承诺研究减税", "body": "财政部长与工业界代表会谈后表示，将'认真研究'减轻企业负担的方案。", "priority": 50 }
+        },
+        {
+          "id": "refuse",
+          "text": "拒绝，要求企业承担重建责任",
+          "hint": "工人赞赏；可能出现资本外流。",
+          "effects": [
+            { "target": "faction.industrialists.support", "add": -6 },
+            { "target": "faction.workers.support", "add": 4 },
+            {
+              "type": "chance",
+              "chance": 0.4,
+              "effects": [ { "type": "modifier", "id": "capital_flight", "target": "lever.investment", "add": -0.6, "duration": 6, "label": "资本外流" } ]
+            }
+          ],
+          "news": { "headline": "政府拒绝工业界减税要求", "body": "总理表示，'在战争中获利最多的人，理应在重建中承担最多'。", "priority": 55 }
+        },
+        {
+          "id": "export_subsidy",
+          "text": "以补贴换投资：资助出口企业",
+          "fiscalCost": 60,
+          "hint": "出口改善，工商界满意。",
+          "effects": [
+            { "target": "faction.industrialists.support", "add": 5 },
+            { "type": "modifier", "id": "export_subsidy", "target": "lever.export", "add": 0.02, "duration": 6, "label": "出口补贴" }
+          ],
+          "news": { "headline": "政府推出出口补贴计划", "body": "经济部将向机械与化工出口企业提供补贴与信贷担保。", "priority": 50 }
+        }
+      ]
+    },
+    {
+      "id": "railway_strike",
+      "title": "全国铁路罢工",
+      "category": "劳工",
+      "description": "全国铁路工人宣布总罢工，要求提高工资与改善工作条件。货运全面停滞，煤炭无法运往工厂，城市食品供应受到威胁。当前罢工强度为{strikes}。",
+      "trigger": { "all": [ { "var": "faction.workers.radicalism", "gt": 45 }, { "any": [ { "var": "derived.realWage", "lt": 95 }, { "var": "state.strikeIntensity", "gt": 25 } ] } ] },
+      "earliestTurn": 4,
+      "weight": 12,
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "concede",
+          "text": "满足铁路工人要求",
+          "fiscalCost": 60,
+          "hint": "迅速复工；国有铁路工资开支增加。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 5 },
+            { "type": "modifier", "id": "rail_wages", "target": "lever.spending.other", "add": 15, "duration": 6, "label": "铁路工人加薪" },
+            { "target": "faction.industrialists.support", "add": -2 },
+            { "target": "state.wageIndex", "mul": 1.02 }
+          ],
+          "news": { "headline": "铁路罢工结束，工人获得加薪", "body": "交通部与铁路工会签订新的工资协议，列车恢复运行。", "priority": 70 }
+        },
+        {
+          "id": "militarize",
+          "text": "宣布铁路军事化管理",
+          "pcCost": 2,
+          "hint": "强制复工；工人激进化，民主受损。",
+          "effects": [
+            { "target": "faction.workers.support", "add": -10 },
+            { "target": "faction.workers.radicalism", "add": 8 },
+            { "target": "faction.officers.support", "add": 4 },
+            { "target": "state.democraticNorms", "add": -4 },
+            { "target": "state.stability", "add": 2 }
+          ],
+          "news": { "headline": "政府宣布铁路军事化", "body": "铁路员工被征召为'技术紧急服务人员'，拒绝上班者将受到军法处置。", "priority": 75 }
+        },
+        {
+          "id": "wait",
+          "text": "等待罢工自行瓦解",
+          "hint": "不花钱，但两个月内生产与粮食运输受到严重影响。",
+          "effects": [
+            { "type": "modifier", "id": "rail_strike", "target": "lever.strikes", "add": 30, "duration": 2, "label": "铁路罢工" },
+            { "type": "modifier", "id": "rail_strike_food", "target": "lever.food", "add": -6, "duration": 2, "label": "铁路罢工阻断运输" },
+            { "type": "modifier", "id": "rail_strike_demand", "target": "lever.demand", "add": -0.05, "duration": 2, "label": "铁路罢工" },
+            { "target": "faction.workers.support", "add": -3 },
+            { "target": "state.stability", "add": -4 }
+          ],
+          "news": { "headline": "铁路罢工进入第二周", "body": "全国货运停摆，鲁尔的煤堆积如山，城市的煤炭与土豆却告罄。", "priority": 75 }
+        }
+      ]
+    },
+    {
+      "id": "coalition_conflict",
+      "title": "执政联盟内部冲突",
+      "category": "政治",
+      "description": "执政联盟内部爆发激烈争吵。社会民主党要求扩大社会政策并对富人征税，中央党与民主党则主张财政稳健并保护私有财产。联盟伙伴威胁退出内阁，当前联盟占有{parliament}的议席。",
+      "trigger": { "all": [ { "var": "state.parliamentSupport", "lt": 70 }, { "any": [ { "var": "state.legitimacy", "lt": 48 }, { "var": "derived.deficitRatio", "gt": 0.4 } ] } ] },
+      "earliestTurn": 6,
+      "weight": 12,
+      "cooldown": 8,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "left",
+          "text": "向左倾斜，满足社民党要求",
+          "hint": "工人满意；中产与资本家不满，右翼伙伴部分退出。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 6 },
+            { "target": "faction.middle.support", "add": -4 },
+            { "target": "faction.industrialists.support", "add": -4 },
+            { "target": "state.parliamentSupport", "add": -3 }
+          ],
+          "news": { "headline": "内阁向左转", "body": "总理接受了社会民主党的条件。民主党部长宣布辞职。", "priority": 60 }
+        },
+        {
+          "id": "right",
+          "text": "向右倾斜，满足中间派要求",
+          "hint": "中产与资本家满意；工人失望并激进化。",
+          "effects": [
+            { "target": "faction.middle.support", "add": 4 },
+            { "target": "faction.industrialists.support", "add": 4 },
+            { "target": "faction.workers.support", "add": -6 },
+            { "target": "faction.workers.radicalism", "add": 3 },
+            { "target": "state.parliamentSupport", "add": -2 }
+          ],
+          "news": { "headline": "内阁向中间派让步", "body": "政府搁置了社会化法案。工会领袖称这是'对工人阶级的背叛'。", "priority": 60 }
+        },
+        {
+          "id": "reshuffle",
+          "text": "改组内阁，吸纳新的联盟伙伴",
+          "pcCost": 3,
+          "hint": "扩大议会多数，但新伙伴带来的派系安排削弱行政效率。",
+          "effects": [
+            { "target": "state.parliamentSupport", "add": 8 },
+            { "target": "state.legitimacy", "add": 2 },
+            { "target": "state.adminCapacity", "add": -2 }
+          ],
+          "news": { "headline": "新内阁宣誓就职", "body": "德意志人民党首次加入政府，执政联盟在国会中的多数得以扩大。", "priority": 65 }
+        },
+        {
+          "id": "election",
+          "text": "解散国会，提前大选",
+          "hint": "让选民决定——结果取决于民众对政府的支持。",
+          "effects": [
+            { "target": "state.stability", "add": -3 },
+            { "type": "schedule", "event": "reichstag_election", "delay": 1 }
+          ],
+          "news": { "headline": "总统解散国会", "body": "联盟谈判破裂，总统宣布下月提前举行大选。", "priority": 70 }
+        }
+      ]
+    },
+    {
+      "id": "unemployment_protest",
+      "title": "失业者示威",
+      "category": "社会",
+      "description": "数万名失业工人在柏林卢斯特花园集会，高举'要面包，要工作'的标语。共产党人在人群中散发传单，警方与示威者发生冲突。当前失业率为{unemployment}。",
+      "trigger": { "any": [ { "all": [ { "var": "state.unemployment", "gt": 9 }, { "var": "policy.unemployment_relief.active", "eq": 0 } ] }, { "var": "state.foodSupply", "lt": 70 } ] },
+      "earliestTurn": 2,
+      "weight": 15,
+      "cooldown": 6,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "receive",
+          "text": "接见代表，承诺扩大救济",
+          "pcCost": 1,
+          "hint": "4个月内社会救济开支增加，示威者平静下来。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 4 },
+            { "target": "faction.workers.radicalism", "add": -3 },
+            { "type": "modifier", "id": "protest_relief", "target": "lever.spending.social", "add": 20, "duration": 4, "label": "临时救济" },
+            { "target": "state.stability", "add": 2 }
+          ],
+          "news": { "headline": "总理接见失业者代表", "body": "政府承诺增加临时救济金。示威者在傍晚和平散去。", "priority": 60 }
+        },
+        {
+          "id": "disperse",
+          "text": "出动警察驱散集会",
+          "hint": "迅速清场；工人愤怒，激进派趁机扩大影响。",
+          "effects": [
+            { "target": "faction.workers.support", "add": -6 },
+            { "target": "faction.workers.radicalism", "add": 6 },
+            { "target": "state.stability", "add": -2 },
+            { "target": "state.democraticNorms", "add": -2 },
+            { "target": "faction.officers.support", "add": 2 }
+          ],
+          "news": { "headline": "警察驱散失业者集会", "body": "骑警冲入人群，多人受伤。共产党号召举行新的抗议。", "priority": 65 }
+        },
+        {
+          "id": "works",
+          "text": "宣布公共工程将创造岗位",
+          "conditions": { "var": "policy.public_works.active", "eq": 1, "label": "公共工程正在实施" },
+          "hint": "用已经推行的公共工程回应示威者。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 5 },
+            { "target": "state.legitimacy", "add": 2 }
+          ],
+          "news": { "headline": "劳工部长：公共工程将吸纳失业者", "body": "劳工部长向示威者介绍了运河与住宅建设计划，并当场登记求职者。", "priority": 55 }
+        }
+      ]
+    },
+    {
+      "id": "political_assassination",
+      "title": "政治暗杀",
+      "category": "秩序",
+      "description": "右翼秘密组织的成员在光天化日之下刺杀了一位内阁部长。凶手声称要惩罚'十一月罪人'。全国震惊，数十万人走上街头悼念遇害者、抗议右翼恐怖，而部分法官对此类凶手的轻判早已广为人知。",
+      "historical": "1921年8月，前财政部长埃茨贝格尔遇刺；1922年6月，外交部长拉特瑙遇刺。",
+      "trigger": { "all": [ { "var": "derived.powerRadicalism", "gt": 44 }, { "var": "faction.officers.radicalism", "gt": 50 } ] },
+      "earliestTurn": 10,
+      "weight": 12,
+      "cooldown": 12,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "protection_law",
+          "text": "颁布《共和国保护法》，取缔极端组织",
+          "pcCost": 2,
+          "hint": "打击右翼恐怖，凝聚共和派；限制部分结社自由。",
+          "effects": [
+            { "target": "state.democraticNorms", "add": -1 },
+            { "target": "state.legitimacy", "add": 6 },
+            { "target": "faction.officers.support", "add": -6 },
+            { "target": "faction.officers.radicalism", "add": -6 },
+            { "target": "faction.workers.support", "add": 5 },
+            { "target": "faction.middle.support", "add": 3 },
+            { "type": "modifier", "id": "republic_protection", "target": "lever.stability", "add": 5, "duration": 6, "label": "共和国保护法" }
+          ],
+          "news": { "headline": "国会通过《共和国保护法》", "body": "新法设立国事法院，取缔从事暗杀的秘密团体。数十万人在柏林举行反恐怖游行。", "priority": 85 }
+        },
+        {
+          "id": "low_profile",
+          "text": "加强安保，低调处理",
+          "hint": "避免激化与右翼的矛盾；共和派失望。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 2 },
+            { "target": "faction.workers.support", "add": -4 },
+            { "target": "state.legitimacy", "add": -3 }
+          ],
+          "news": { "headline": "政府加强部长安保", "body": "内政部宣布为内阁成员配备警卫。凶手的幕后组织仍未查明。", "priority": 70 }
+        },
+        {
+          "id": "purge",
+          "text": "清洗军队与司法中的反共和分子",
+          "pcCost": 3,
+          "hint": "大幅削弱军官集团；官僚系统动荡，可能激起政变。",
+          "effects": [
+            { "target": "faction.officers.support", "add": -12 },
+            { "target": "faction.officers.influence", "add": -10 },
+            { "target": "faction.officers.radicalism", "add": -8 },
+            { "target": "faction.bureaucrats.support", "add": -6 },
+            { "target": "state.adminCapacity", "add": -4 },
+            { "target": "state.democraticNorms", "add": 2 },
+            { "type": "schedule", "event": "military_coup", "delay": 2, "chance": 0.25 }
+          ],
+          "news": { "headline": "政府清洗反共和的军官与法官", "body": "数百名军官与法官被解职或调任。保守派报纸称之为'雅各宾式的恐怖'。", "priority": 85 }
+        }
+      ]
+    },
+    {
+      "id": "separatism",
+      "title": "地方分离主义",
+      "category": "政治",
+      "description": "巴伐利亚的右翼州政府拒绝执行中央政府的命令，莱茵兰则出现了得到法国支持的分离主义运动。地方当局公开质疑柏林的权威。",
+      "trigger": { "all": [ { "var": "state.stability", "lt": 40 }, { "var": "state.legitimacy", "lt": 45 } ] },
+      "earliestTurn": 8,
+      "weight": 12,
+      "cooldown": 10,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "army",
+          "text": "派国防军执行中央权威",
+          "pcCost": 2,
+          "conditions": { "var": "faction.officers.support", "gte": 40, "label": "军官支持度不低于40" },
+          "hint": "恢复中央权威；依赖军队，民主受损。",
+          "effects": [
+            { "target": "state.stability", "add": 5 },
+            { "target": "state.adminCapacity", "add": 3 },
+            { "target": "state.democraticNorms", "add": -3 },
+            { "target": "faction.officers.support", "add": 3 },
+            { "target": "faction.farmers.support", "add": -4 }
+          ],
+          "news": { "headline": "国防军进驻反叛州", "body": "中央政府任命了帝国专员接管州政府。分离主义者的集会被禁止。", "priority": 75 }
+        },
+        {
+          "id": "autonomy",
+          "text": "谈判，给予更多地方自治",
+          "hint": "缓和冲突；中央执行力下降。",
+          "effects": [
+            { "target": "state.legitimacy", "add": -3 },
+            { "target": "state.adminCapacity", "add": -4 },
+            { "target": "faction.farmers.support", "add": 4 },
+            { "target": "faction.middle.support", "add": 2 },
+            { "target": "state.stability", "add": 2 }
+          ],
+          "news": { "headline": "中央与各州达成新的权力协议", "body": "各州获得更大的财政与警察自主权。批评者担心国家正在'走向邦联'。", "priority": 70 }
+        },
+        {
+          "id": "emergency",
+          "text": "宣布全国紧急状态",
+          "pcCost": 2,
+          "hint": "四个月内稳定度目标显著提高；民主受损。",
+          "effects": [
+            { "type": "modifier", "id": "national_emergency", "target": "lever.stability", "add": 8, "duration": 4, "label": "全国紧急状态" },
+            { "target": "state.democraticNorms", "add": -5 },
+            { "target": "flag.decrees", "add": 1 },
+            { "target": "faction.officers.support", "add": 4 },
+            { "target": "faction.workers.support", "add": -4 }
+          ],
+          "news": { "headline": "总统宣布全国紧急状态", "body": "依据宪法紧急条款，行政权移交国防部长。新闻审查随即实施。", "priority": 80 }
+        }
+      ]
+    },
+    {
+      "id": "foreign_loan_offer",
+      "title": "外国贷款提议",
+      "category": "外交",
+      "description": "美国银行团表示愿意向德国提供贷款，用于稳定货币与恢复生产，条件是德国接受国际财政监督，并承诺遵守赔款计划。当前国际关系为{intl}。",
+      "trigger": { "all": [ { "var": "state.internationalRelations", "gt": 15 }, { "var": "state.currencyCredibility", "gt": 25 } ] },
+      "earliestTurn": 18,
+      "weight": 10,
+      "cooldown": 12,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "accept",
+          "text": "接受贷款与国际监督",
+          "hint": "国库获得4亿金马克，货币信用提高，一年内发债能力增加；民族主义者不满。",
+          "effects": [
+            { "target": "state.treasury", "add": 400 },
+            { "target": "state.debt", "add": 400 },
+            { "target": "state.currencyCredibility", "add": 8 },
+            { "target": "state.internationalRelations", "add": 6 },
+            { "target": "faction.officers.support", "add": -6 },
+            { "target": "faction.middle.support", "add": -2 },
+            { "target": "state.legitimacy", "add": -2 },
+            { "type": "modifier", "id": "us_loans", "target": "lever.foreignLoans", "add": 40, "duration": 12, "label": "美国银行信贷" }
+          ],
+          "news": { "headline": "德国获得美国贷款", "body": "纽约银行团的首笔贷款已到账。国际专家将进驻柏林监督财政。", "priority": 75 }
+        },
+        {
+          "id": "commercial",
+          "text": "只接受商业贷款，拒绝监督",
+          "pcCost": 1,
+          "hint": "金额较小，没有附加条件。",
+          "effects": [
+            { "target": "state.treasury", "add": 150 },
+            { "target": "state.debt", "add": 150 },
+            { "target": "state.internationalRelations", "add": 2 }
+          ],
+          "news": { "headline": "政府获得一笔商业贷款", "body": "数家美国银行提供了无附加条件的短期贷款。", "priority": 55 }
+        },
+        {
+          "id": "decline",
+          "text": "婉拒",
+          "hint": "保全主权的颜面。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 2 },
+            { "target": "faction.middle.support", "add": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industrial_boom",
+      "title": "工业投资热潮",
+      "category": "经济",
+      "description": "订单回升，鲁尔与萨克森的工厂重新开工。工业巨头宣布投资新的高炉与电站，交易所股价上扬。工业生产指数已达{output}。",
+      "trigger": { "all": [ { "var": "faction.industrialists.support", "gt": 52 }, { "var": "state.stability", "gt": 45 }, { "var": "state.inflation", "lt": 8 } ] },
+      "earliestTurn": 8,
+      "weight": 10,
+      "cooldown": 10,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "laissez",
+          "text": "顺势而为，不加干预",
+          "hint": "投资热潮持续半年。",
+          "effects": [
+            { "type": "modifier", "id": "boom_investment", "target": "lever.investment", "add": 0.6, "duration": 6, "label": "投资热潮" },
+            { "target": "faction.industrialists.support", "add": 3 }
+          ],
+          "news": { "headline": "工业投资创战后新高", "body": "交易所指数连续上涨，各大企业纷纷宣布扩建计划。", "priority": 60 }
+        },
+        {
+          "id": "share",
+          "text": "要求企业分享利润，提高工资",
+          "hint": "工人受益，投资热度减半。",
+          "effects": [
+            { "target": "state.wageIndex", "mul": 1.04 },
+            { "target": "faction.workers.support", "add": 5 },
+            { "target": "faction.industrialists.support", "add": -4 },
+            { "type": "modifier", "id": "boom_investment_half", "target": "lever.investment", "add": 0.3, "duration": 6, "label": "投资热潮" }
+          ],
+          "news": { "headline": "政府呼吁'繁荣惠及工人'", "body": "在政府斡旋下，多个行业签订了新的工资协议。", "priority": 55 }
+        },
+        {
+          "id": "windfall",
+          "text": "征收临时利润税",
+          "pcCost": 1,
+          "hint": "国库获得1.2亿金马克，投资热度受挫。",
+          "effects": [
+            { "target": "state.treasury", "add": 120 },
+            { "target": "faction.industrialists.support", "add": -8 },
+            { "target": "faction.workers.support", "add": 3 },
+            { "type": "modifier", "id": "windfall_tax", "target": "lever.investment", "add": -0.2, "duration": 4, "label": "临时利润税" }
+          ],
+          "news": { "headline": "国会通过临时利润税", "body": "对超额利润征收的一次性税款将用于弥补财政赤字。", "priority": 55 }
+        }
+      ]
+    },
+    {
+      "id": "autumn_harvest",
+      "title": "秋季收成",
+      "category": "农业",
+      "description": "秋收季节到来，农业部汇报今年的收成情况。城市粮食供应指数为{food}。农民协会关心收购价格，城市居民关心面包价格，而冬天即将来临。",
+      "trigger": { "var": "month", "in": [9, 10] },
+      "earliestTurn": 8,
+      "weight": 22,
+      "cooldown": 9,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "reserve",
+          "text": "按市场价收购储备粮",
+          "fiscalCost": 70,
+          "hint": "为冬季储备粮食，农民满意。",
+          "effects": [
+            { "type": "modifier", "id": "grain_reserve", "target": "lever.food", "add": 5, "duration": 6, "label": "国家储备粮" },
+            { "target": "faction.farmers.support", "add": 5 }
+          ],
+          "news": { "headline": "国家收购冬季储备粮", "body": "粮食管理局以市场价收购了大批小麦与土豆，以备冬季之需。", "priority": 50 }
+        },
+        {
+          "id": "tariff",
+          "text": "降低农产品进口关税",
+          "hint": "进口粮食增加，城市受益，农民不满。",
+          "effects": [
+            { "type": "modifier", "id": "low_tariff", "target": "lever.food", "add": 3, "duration": 6, "label": "低关税进口" },
+            { "target": "faction.farmers.support", "add": -6 },
+            { "target": "faction.workers.support", "add": 3 },
+            { "target": "faction.middle.support", "add": 2 },
+            { "target": "state.internationalRelations", "add": 2 }
+          ],
+          "news": { "headline": "政府下调粮食进口关税", "body": "进口小麦的关税降低一半。农民协会称这是'对德国农业的背叛'。", "priority": 50 }
+        },
+        {
+          "id": "status_quo",
+          "text": "维持现状，听天由命",
+          "hint": "收成好坏取决于天气。",
+          "effects": [
+            {
+              "type": "chance",
+              "chance": 0.5,
+              "effects": [ { "type": "modifier", "id": "harvest_luck", "target": "lever.food", "add": 3, "duration": 4, "label": "丰收" } ],
+              "otherwise": [ { "type": "modifier", "id": "harvest_luck", "target": "lever.food", "add": -3, "duration": 4, "label": "歉收" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rapallo_treaty",
+      "title": "与苏俄的秘密接触",
+      "category": "外交",
+      "description": "苏俄代表在国际经济会议期间秘密接触德国外交官，提议两国互相放弃战争赔偿、恢复外交关系并开展经济合作。这将打破德国的外交孤立，但会激怒英法。",
+      "historical": "1922年4月，德苏签订拉帕洛条约。",
+      "trigger": { "var": "state.internationalRelations", "lt": 30 },
+      "earliestTurn": 36,
+      "weight": 8,
+      "cooldown": 0,
+      "repeatable": false,
+      "options": [
+        {
+          "id": "sign",
+          "text": "签署条约",
+          "hint": "两年内出口改善；西方关系恶化。",
+          "effects": [
+            { "target": "state.internationalRelations", "add": -8 },
+            { "type": "modifier", "id": "rapallo_trade", "target": "lever.export", "add": 0.02, "duration": 24, "label": "对苏贸易" },
+            { "target": "faction.officers.support", "add": 6 },
+            { "target": "faction.workers.support", "add": 2 },
+            { "target": "faction.middle.support", "add": -2 },
+            { "target": "flag.rapallo", "set": 1 }
+          ],
+          "news": { "headline": "德苏签订友好条约", "body": "两国互相放弃战争赔偿并恢复外交关系。伦敦与巴黎对这一'背后的交易'表示震惊。", "priority": 75 }
+        },
+        {
+          "id": "refuse",
+          "text": "拒绝，坚持西方路线",
+          "hint": "协约国赞赏。",
+          "effects": [
+            { "target": "state.internationalRelations", "add": 5 },
+            { "target": "faction.officers.support", "add": -2 }
+          ],
+          "news": { "headline": "德国拒绝苏俄提议", "body": "外交部表示，德国的未来在于与西方的和解。", "priority": 50 }
+        },
+        {
+          "id": "secret",
+          "text": "公开拒绝，秘密开展军事合作",
+          "pcCost": 2,
+          "hint": "军官集团满意；一旦泄露将损害国际关系。",
+          "effects": [
+            { "target": "faction.officers.support", "add": 8 },
+            { "target": "faction.officers.radicalism", "add": -4 },
+            {
+              "type": "chance",
+              "chance": 0.3,
+              "effects": [
+                { "target": "state.internationalRelations", "add": -10 },
+                { "type": "news", "headline": "德苏秘密军事合作曝光", "body": "外国报纸披露，德国军官在苏俄境内秘密训练。协约国要求解释。", "priority": 80 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red_uprising",
+      "title": "鲁尔工人武装起义",
+      "category": "秩序",
+      "priority": "crisis",
+      "description": "鲁尔区的激进工人组成了武装的'红军'，占领了多座城市的市政厅与警察局，宣称要将革命进行到底。地方政府已经失去控制，国防军请求授权进剿。",
+      "historical": "1920年3月卡普政变失败后，鲁尔红军起义被国防军与自由军团镇压。",
+      "trigger": { "all": [ { "var": "faction.workers.radicalism", "gt": 65 }, { "var": "faction.workers.support", "lt": 35 } ] },
+      "earliestTurn": 6,
+      "weight": 10,
+      "cooldown": 12,
+      "repeatable": true,
+      "options": [
+        {
+          "id": "suppress",
+          "text": "派国防军与自由军团平叛",
+          "hint": "恢复秩序；工人组织被打散，长期怨恨。",
+          "effects": [
+            { "target": "state.stability", "add": 8 },
+            { "target": "faction.workers.support", "add": -10 },
+            { "target": "faction.workers.organization", "add": -10 },
+            { "target": "faction.workers.radicalism", "add": -5 },
+            { "target": "faction.officers.support", "add": 8 },
+            { "target": "state.democraticNorms", "add": -4 },
+            { "type": "opinion", "faction": "workers", "value": -8, "duration": 12, "label": "鲁尔镇压" }
+          ],
+          "news": { "headline": "国防军收复鲁尔", "body": "经过两周战斗，红军被击溃。据报道，数百人在战斗后被草率处决。", "priority": 90 }
+        },
+        {
+          "id": "negotiate",
+          "text": "谈判：承诺社会化并惩办反动军官",
+          "pcCost": 2,
+          "hint": "和平解决；军官与资本家强烈不满。",
+          "effects": [
+            { "target": "faction.workers.support", "add": 8 },
+            { "target": "faction.workers.radicalism", "add": -10 },
+            { "target": "faction.officers.support", "add": -8 },
+            { "target": "faction.industrialists.support", "add": -6 },
+            { "target": "state.stability", "add": 3 }
+          ],
+          "news": { "headline": "政府与鲁尔工人达成协议", "body": "根据《比勒费尔德协议》，起义者交出武器，政府承诺推进社会化并追究政变参与者。", "priority": 90 }
+        },
+        {
+          "id": "blockade",
+          "text": "封锁地区，等待起义瓦解",
+          "hint": "避免直接冲突；工业区停产数月。",
+          "effects": [
+            { "target": "state.stability", "add": -8 },
+            { "type": "modifier", "id": "ruhr_blockade", "target": "lever.demand", "add": -0.04, "duration": 3, "label": "鲁尔封锁" },
+            { "target": "state.potentialOutput", "add": -1 }
+          ],
+          "news": { "headline": "鲁尔区被封锁", "body": "政府军在鲁尔周边设立警戒线，切断补给。区内工厂全部停工。", "priority": 85 }
+        }
+      ]
+    }
+  ]
+}

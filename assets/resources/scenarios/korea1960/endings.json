@@ -1,0 +1,592 @@
+{
+  "endings": [
+    {
+      "id": "stable_democracy",
+      "name": "巩固的第二共和国",
+      "tone": "good",
+      "description": "四月革命带来的民主撑了下来，并在宪法之下扎了根。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "lt": 1
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 56
+          },
+          {
+            "var": "state.stability",
+            "gte": 48
+          },
+          {
+            "var": "state.legitimacy",
+            "gte": 48
+          },
+          {
+            "var": "state.parliamentSupport",
+            "gte": 50
+          },
+          {
+            "var": "state.inflation",
+            "lt": 3
+          },
+          {
+            "var": "derived.coupRisk",
+            "lt": 45
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 45,
+          "max": 80,
+          "label": "民主制度"
+        },
+        {
+          "var": "state.stability",
+          "weight": 2,
+          "min": 40,
+          "max": 75,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 40,
+          "max": 75,
+          "label": "政府合法性"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 40,
+          "max": 65,
+          "label": "国会基础"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 15,
+          "max": 5,
+          "label": "就业"
+        },
+        {
+          "var": "derived.coupRisk",
+          "weight": 1,
+          "min": 60,
+          "max": 10,
+          "label": "军队服从文官"
+        }
+      ],
+      "epilogue": "{date}，第二共和国仍由国会选出的内阁执政。军队留在兵营，警察不再替执政党拉票；学生依旧上街，但示威之后是国会里的辩论，而不是枪声。国家仍然贫穷，财政仍离不开美援，可这个国家已经证明：贫穷并不妨碍人民用选票更换政府。历史上，第二共和国只存在了九个月；韩国要到1987年六月民主运动之后，才重新走上自由选举之路。"
+    },
+    {
+      "id": "prosperous_divided",
+      "name": "增长中的分裂",
+      "tone": "mixed",
+      "description": "工厂开始运转，政治却四分五裂。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "lt": 1
+          },
+          {
+            "var": "state.industrialOutput",
+            "gte": 112
+          },
+          {
+            "var": "state.unemployment",
+            "lt": 10
+          },
+          {
+            "any": [
+              {
+                "var": "state.stability",
+                "lt": 50
+              },
+              {
+                "var": "state.parliamentSupport",
+                "lt": 50
+              },
+              {
+                "var": "state.legitimacy",
+                "lt": 45
+              }
+            ]
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.industrialOutput",
+          "weight": 3,
+          "min": 100,
+          "max": 140,
+          "label": "工业生产"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 14,
+          "max": 6,
+          "label": "就业"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1.5,
+          "min": 60,
+          "max": 30,
+          "label": "社会分裂"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 60,
+          "max": 40,
+          "label": "国会碎片化"
+        },
+        {
+          "var": "derived.powerRadicalism",
+          "weight": 1,
+          "min": 30,
+          "max": 55,
+          "label": "派系激进化"
+        }
+      ],
+      "epilogue": "{date}，工业生产指数达到{output}，失业率降到{unemployment}。汉城的工地与工厂日夜开工，出口订单逐月增加。然而繁荣没有带来团结：执政党内斗不休，国会里拼凑不出稳定的多数，学生与劳工仍不时走上街头。人们开始担心，一旦经济转冷，这个共和国还能否撑住。历史上，韩国的高速增长是在军人政权下开始的，经济起飞与民主化相隔了二十多年。"
+    },
+    {
+      "id": "farmers_republic",
+      "name": "农村的共和国",
+      "tone": "good",
+      "description": "政府站在了占人口六成的农民一边。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "lt": 1
+          },
+          {
+            "var": "faction.farmers.support",
+            "gte": 58
+          },
+          {
+            "var": "faction.workers.support",
+            "gte": 48
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 48
+          },
+          {
+            "var": "state.foodSupply",
+            "gte": 80
+          },
+          {
+            "any": [
+              {
+                "var": "policy.farm_debt_relief.active",
+                "eq": 1
+              },
+              {
+                "var": "policy.rice_price_support.active",
+                "eq": 1
+              }
+            ]
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.farmers.support",
+          "weight": 2,
+          "min": 45,
+          "max": 80,
+          "label": "农民支持"
+        },
+        {
+          "var": "faction.workers.support",
+          "weight": 1.5,
+          "min": 40,
+          "max": 75,
+          "label": "劳工支持"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 1,
+          "min": 80,
+          "max": 105,
+          "label": "粮食供应"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 45,
+          "max": 75,
+          "label": "民主制度"
+        },
+        {
+          "var": "policy.farm_debt_relief",
+          "weight": 1,
+          "min": 0,
+          "max": 1,
+          "label": "高利债整理"
+        },
+        {
+          "var": "state.industrialOutput",
+          "weight": 0.5,
+          "min": 135,
+          "max": 100,
+          "label": "增长有限"
+        }
+      ],
+      "epilogue": "{date}，农村的高利贷得到整理，米价有了保障，春荒时节的断粮户明显减少。农民与城市劳工成了共和国最坚定的支持者，执政党在乡村的选票稳如磐石。工业增长并不快，企业家抱怨政府“重农轻工”，可多数人觉得自己被照顾到了。历史上，高利债整理是在1961年政变之后才推行的；此后的工业化长期依靠压低粮价，农村付出了很大的代价。"
+    },
+    {
+      "id": "conservative_government",
+      "name": "保守的安定",
+      "tone": "mixed",
+      "description": "靠美国与官僚维持的秩序，民主原地踏步。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "lt": 1
+          },
+          {
+            "var": "state.internationalRelations",
+            "gte": 40
+          },
+          {
+            "var": "faction.bureaucrats.support",
+            "gte": 48
+          },
+          {
+            "var": "faction.military.support",
+            "gte": 45
+          },
+          {
+            "var": "state.stability",
+            "gte": 42
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 30
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.internationalRelations",
+          "weight": 1.5,
+          "min": 20,
+          "max": 70,
+          "label": "美国的支持"
+        },
+        {
+          "var": "faction.military.support",
+          "weight": 1.5,
+          "min": 40,
+          "max": 75,
+          "label": "军队支持"
+        },
+        {
+          "var": "faction.bureaucrats.support",
+          "weight": 1,
+          "min": 40,
+          "max": 75,
+          "label": "官僚支持"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 40,
+          "max": 75,
+          "label": "社会秩序"
+        },
+        {
+          "var": "faction.students.support",
+          "weight": 1,
+          "min": 60,
+          "max": 30,
+          "label": "学生的疏离"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 65,
+          "max": 40,
+          "label": "民主停滞"
+        }
+      ],
+      "epilogue": "{date}，内阁靠美国的支持、旧官僚体系与军方的默许维持着秩序。清算旧政权的承诺被搁置，警察重新回到街头，示威少了，报纸也谨慎了。共和国的形式保住了，四月革命的许多诺言却没有兑现；学生们说，这不过是换了一批人的旧政权。历史上，美国在1961年5月最终接受了政变的既成事实，以反共与经济开发为由承认了军政府。"
+    },
+    {
+      "id": "authoritarian",
+      "name": "文人威权",
+      "tone": "bad",
+      "description": "特别法、示威规制与推迟的选举，取代了四月革命的承诺。",
+      "requires": {
+        "any": [
+          {
+            "var": "flag.election_postponed",
+            "gte": 1
+          },
+          {
+            "var": "state.democraticNorms",
+            "lt": 35
+          },
+          {
+            "var": "flag.decrees",
+            "gte": 4
+          },
+          {
+            "all": [
+              {
+                "var": "policy.demonstration_law.active",
+                "eq": 1
+              },
+              {
+                "var": "flag.anti_communist_law",
+                "gte": 1
+              },
+              {
+                "var": "state.democraticNorms",
+                "lt": 48
+              }
+            ]
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "flag.election_postponed",
+          "weight": 3,
+          "min": 0,
+          "max": 1,
+          "label": "推迟表决与选举"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 55,
+          "max": 15,
+          "label": "民主被侵蚀"
+        },
+        {
+          "var": "policy.demonstration_law",
+          "weight": 1,
+          "min": 0,
+          "max": 1,
+          "label": "集会示威规制"
+        },
+        {
+          "var": "flag.anti_communist_law",
+          "weight": 1,
+          "min": 0,
+          "max": 1,
+          "label": "反共临时特别法"
+        },
+        {
+          "var": "flag.special_laws",
+          "weight": 0.5,
+          "min": 0,
+          "max": 1,
+          "label": "溯及既往的特别法"
+        },
+        {
+          "var": "flag.decrees",
+          "weight": 1,
+          "min": 0,
+          "max": 6,
+          "label": "绕过国会的紧急命令"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "强制下的秩序"
+        }
+      ],
+      "epilogue": "{date}，内阁依靠特别法与紧急命令执政。集会须经警察批准，“容共”的罪名可以加在任何批评者头上，选举一再推迟。许多人说，这是不让军人上台所必须付出的代价——直到他们发现，这些权力再也收不回来了。历史上，“两大恶法”在1961年春遭到学生与市民的强烈反对而搁浅；真正的威权统治，是由政变上台的军人建立的。"
+    },
+    {
+      "id": "fiscal_collapse",
+      "name": "经济崩溃",
+      "tone": "bad",
+      "description": "粮荒与物价失控，国家财政陷入瘫痪。",
+      "requires": {
+        "any": [
+          {
+            "var": "state.foodSupply",
+            "lt": 58
+          },
+          {
+            "var": "state.inflation",
+            "gt": 6
+          },
+          {
+            "var": "state.currencyCredibility",
+            "lt": 12
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.inflation",
+          "weight": 2,
+          "min": 2,
+          "max": 15,
+          "label": "物价失控"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 2,
+          "min": 85,
+          "max": 45,
+          "label": "粮荒"
+        },
+        {
+          "var": "state.currencyCredibility",
+          "weight": 1,
+          "min": 40,
+          "max": 0,
+          "label": "圜的信用丧失"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 50,
+          "max": 10,
+          "label": "政府威信"
+        }
+      ],
+      "epilogue": "{date}，物价指数涨到{priceIndex}，城市米店门前排起长队，农村的断粮户成群涌向城市。银行垫款填不上预算的窟窿，美国援助使团冻结了新的拨款；公务员领不到薪水，军饷也开始拖欠。一个靠援助维持的国家，失去了维持下去的能力。历史上，1960—1961年批发物价年涨幅约一成多，春荒年年困扰农村，但经济并没有崩溃。"
+    },
+    {
+      "id": "government_collapse",
+      "name": "内阁倒台",
+      "tone": "bad",
+      "description": "内阁失去了国会与民众的信任，被迫总辞。",
+      "requires": {
+        "any": [
+          {
+            "var": "state.legitimacy",
+            "lt": 25
+          },
+          {
+            "var": "state.parliamentSupport",
+            "lt": 38
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 40,
+          "max": 5,
+          "label": "合法性丧失"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 50,
+          "max": 20,
+          "label": "国会孤立"
+        },
+        {
+          "var": "flag.dp_split",
+          "weight": 0.5,
+          "min": 0,
+          "max": 1,
+          "label": "执政党分裂"
+        }
+      ],
+      "epilogue": "{date}，民议院通过了对内阁的不信任案。总理在国务会议上宣布总辞时，执政党的两派已在各自盘算下一届内阁的人选。新内阁由谁组成尚不清楚，唯一确定的是，你的施政路线已经被翻过了一页。历史上，民主党在1960年秋分裂为新旧两派，内阁只凭微弱多数维持，直到被政变推翻。"
+    },
+    {
+      "id": "turmoil",
+      "name": "第二次革命",
+      "tone": "bad",
+      "description": "街头失去控制，共和国陷入无休止的动荡。",
+      "requires": {
+        "var": "state.stability",
+        "lt": 28
+      },
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 3,
+          "min": 40,
+          "max": 5,
+          "label": "社会失序"
+        },
+        {
+          "var": "faction.students.radicalism",
+          "weight": 1,
+          "min": 40,
+          "max": 80,
+          "label": "学生激进化"
+        },
+        {
+          "var": "derived.powerRadicalism",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "派系激进化"
+        },
+        {
+          "var": "state.strikeIntensity",
+          "weight": 0.5,
+          "min": 10,
+          "max": 50,
+          "label": "罢工"
+        }
+      ],
+      "epilogue": "{date}，示威从汉城蔓延到釜山、大邱与光州：学生要求“完成革命”，失业者冲击政府机关，警察已无力维持秩序。政府的命令出了中央厅便无人理会，各方都在等待有人出来“收拾局面”。历史上，四月革命后一年内全国发生了约两千次示威，政变者正是以“社会混乱”为借口发动了政变。"
+    },
+    {
+      "id": "muddling_through",
+      "name": "风雨飘摇的共和国",
+      "tone": "mixed",
+      "description": "共和国活了下来，但每一个问题都只是被推迟了。",
+      "requires": {
+        "var": "flag.election_postponed",
+        "lt": 1
+      },
+      "scoreScale": 0.55,
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "政府合法性"
+        }
+      ],
+      "epilogue": "{date}，第二共和国依然存在。没有发生政变，也没有发生第二次革命——但贫困、失业、旧政权的清算与军中的不满都没有真正解决，执政党也拼凑不出稳定的多数。下一次危机来临时，这个国家能否经受得住，谁也说不准。历史上，这个政府没能撑过九个月：1961年5月16日的政变结束了第二共和国。"
+    },
+    {
+      "id": "coup_dictatorship",
+      "name": "军人政权",
+      "tone": "bad",
+      "description": "军事政变成功，军人接管了国家。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，一批少壮派军官率部渡过汉江，占领了广播电台与政府机关。军事革命委员会宣布全国戒严，解散国会与地方议会，禁止一切政治活动，内阁被迫总辞。此后十八年，这个国家经历了高速的工业化与出口增长，也经历了戒严、新闻审查、对异见者的逮捕与酷刑。历史上，1961年5月16日，朴正熙少将率约3600名官兵发动政变，他执政至1979年遇刺身亡；直到1987年，自由选举才重新回来。"
+    }
+  ]
+}

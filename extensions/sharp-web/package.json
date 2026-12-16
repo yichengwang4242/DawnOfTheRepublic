@@ -1,0 +1,13 @@
+{
+  "package_version": 2,
+  "version": "1.0.0",
+  "name": "sharp-web",
+  "title": "网页版高清渲染",
+  "description": "网页构建完成后，把引擎的像素密度上限从 2 改为 3，让 3 倍屏手机上的文字清晰。",
+  "author": "Dawn of the Republic",
+  "editor": ">=3.8.0",
+  "main": "./main.js",
+  "contributions": {
+    "builder": "./builder.js"
+  }
+}

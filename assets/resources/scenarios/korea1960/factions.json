@@ -1,0 +1,420 @@
+{
+  "factions": [
+    {
+      "id": "farmers",
+      "role": "agrarian",
+      "name": "农民",
+      "shortName": "农民",
+      "description": "全国六成人口是小农。土地改革后大多成了自耕农，却背着利息惊人的高利贷：秋收后贱卖稻米还债，春天再借粮度日。他们是执政党选票的基础，也是春荒时最先挨饿的人。",
+      "populationShare": 58,
+      "initial": {
+        "support": 52,
+        "influence": 35,
+        "organization": 25,
+        "radicalism": 25
+      },
+      "baseSupport": 57,
+      "baseRadicalism": 27,
+      "baseOrganization": 25,
+      "baseInfluence": 35,
+      "interests": [
+        "渡过春荒",
+        "摆脱高利贷",
+        "公道的米价",
+        "化肥与水利"
+      ],
+      "note": "粮食供应 {food}：农民交售余粮的意愿决定城市口粮，也决定春荒的轻重。",
+      "noteRadical": "乡村怨气正在积聚（粮食供应 {food}）：抗粮、请愿与离乡潮可能蔓延到城市。",
+      "sensitivities": [
+        {
+          "var": "state.foodSupply",
+          "weight": 0.35,
+          "ref": 88,
+          "min": -12,
+          "max": 4,
+          "label": "口粮与春荒"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -1.2,
+          "ref": 1.5,
+          "min": -12,
+          "max": 2,
+          "label": "化肥与日用品价格"
+        },
+        {
+          "var": "policy.pl480_imports",
+          "weight": -5,
+          "ref": 0,
+          "min": -5,
+          "max": 0,
+          "label": "剩余农产品压低粮价"
+        },
+        {
+          "var": "policy.farm_debt_relief",
+          "weight": 6,
+          "ref": 1,
+          "min": -6,
+          "max": 0,
+          "label": "高利贷负担"
+        },
+        {
+          "var": "flag.local_autonomy",
+          "weight": 2,
+          "ref": 0,
+          "min": 0,
+          "max": 2,
+          "label": "地方自治选举"
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "role": "labor",
+      "name": "城市劳工",
+      "shortName": "劳工",
+      "description": "工厂工人、码头搬运工、失业者与城市贫民。四月革命后工会纷纷成立，连中小学教员也组织了工会。城市里每五个劳动力，就有一个找不到像样的工作。",
+      "populationShare": 14,
+      "initial": {
+        "support": 45,
+        "influence": 30,
+        "organization": 40,
+        "radicalism": 42
+      },
+      "baseSupport": 49,
+      "baseRadicalism": 38,
+      "baseOrganization": 40,
+      "baseInfluence": 30,
+      "interests": [
+        "工作与工资",
+        "工会的合法地位",
+        "便宜的大米",
+        "救济失业者"
+      ],
+      "note": "罢工强度 {strike} / 100：劳资纠纷直接压低工业产出与税收。",
+      "noteRadical": "工人与失业者正在走上街头（罢工强度 {strike} / 100），革新政党在工厂与贫民区赢得听众。",
+      "sensitivities": [
+        {
+          "var": "state.unemployment",
+          "weight": -1.2,
+          "ref": 8,
+          "min": -15,
+          "max": 5,
+          "label": "失业与半失业"
+        },
+        {
+          "var": "derived.realWage",
+          "weight": 0.4,
+          "ref": 100,
+          "min": -15,
+          "max": 8,
+          "label": "实际工资"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 0.3,
+          "ref": 88,
+          "min": -10,
+          "max": 3,
+          "label": "米价与口粮"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.12,
+          "ref": 50,
+          "min": -5,
+          "max": 4,
+          "label": "结社与言论自由"
+        },
+        {
+          "var": "flag.teachers_union",
+          "weight": 3,
+          "ref": 0,
+          "min": 0,
+          "max": 3,
+          "label": "工会获得合法地位"
+        }
+      ]
+    },
+    {
+      "id": "students",
+      "role": "middle",
+      "name": "学生与市民",
+      "shortName": "学生",
+      "description": "大学生、中学生、教师与城市小市民——四月革命的主力。他们要求惩办开枪者与贪官、清算靠特权发家的企业；毕业即失业的大学生越来越多，一部分人开始喊出南北统一的口号。",
+      "populationShare": 22,
+      "initial": {
+        "support": 56,
+        "influence": 65,
+        "organization": 60,
+        "radicalism": 45
+      },
+      "baseSupport": 63,
+      "baseRadicalism": 50,
+      "baseOrganization": 60,
+      "baseInfluence": 65,
+      "interests": [
+        "清算旧政权",
+        "民主与言论自由",
+        "毕业生的出路",
+        "民族自主与统一"
+      ],
+      "note": "四月革命的主力：他们的态度左右舆论与城市选票（当前国会支持 {parliament}）。",
+      "noteRadical": "学生正在激进化：示威与统一运动侵蚀政府合法性，也给军方干政提供借口（政变风险 {coupRisk}）。",
+      "sensitivities": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.35,
+          "ref": 50,
+          "min": -15,
+          "max": 6,
+          "label": "四月革命的民主成果"
+        },
+        {
+          "var": "flag.special_laws",
+          "weight": 7,
+          "ref": 1,
+          "min": -7,
+          "max": 0,
+          "label": "清算旧政权的要求"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": -0.6,
+          "ref": 8,
+          "min": -8,
+          "max": 3,
+          "label": "毕业即失业"
+        },
+        {
+          "var": "flag.japan_talks",
+          "weight": -2.5,
+          "ref": 0,
+          "min": -5,
+          "max": 0,
+          "label": "对日“屈辱外交”"
+        },
+        {
+          "var": "flag.illicit_wealth",
+          "weight": 2.5,
+          "ref": 0,
+          "min": 0,
+          "max": 5,
+          "label": "惩治不正蓄财"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -0.6,
+          "ref": 1.5,
+          "min": -8,
+          "max": 1,
+          "label": "城市物价"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "role": "capital",
+      "name": "企业家",
+      "shortName": "企业家",
+      "description": "靠美援物资分配、低息贷款与外汇特惠发家的新兴企业，制糖、面粉、纺织“三白工业”是其代表。人数极少，却掌握着工厂、银行贷款与报纸广告。如今他们被指“不正蓄财”，人人自危。",
+      "populationShare": 1,
+      "initial": {
+        "support": 50,
+        "influence": 55,
+        "organization": 50,
+        "radicalism": 20
+      },
+      "baseSupport": 53,
+      "baseRadicalism": 20,
+      "baseOrganization": 50,
+      "baseInfluence": 55,
+      "interests": [
+        "免于追究不正蓄财",
+        "美援物资与原料配额",
+        "低息贷款",
+        "平息劳资纠纷"
+      ],
+      "note": "工业生产指数 {output}：企业家的信心左右投资、出口与援助物资的去向。",
+      "noteRadical": "企业家对政府失去信心（工业生产指数 {output}），资金转向囤积物资与地下钱庄。",
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 50,
+          "min": -10,
+          "max": 5,
+          "label": "社会秩序"
+        },
+        {
+          "var": "state.industrialOutput",
+          "weight": 0.15,
+          "ref": 100,
+          "min": -10,
+          "max": 8,
+          "label": "订单与产出"
+        },
+        {
+          "var": "state.strikeIntensity",
+          "weight": -0.25,
+          "ref": 12,
+          "min": -12,
+          "max": 2,
+          "label": "劳资纠纷"
+        },
+        {
+          "var": "flag.illicit_wealth",
+          "weight": -6,
+          "ref": 0,
+          "min": -12,
+          "max": 0,
+          "label": "不正蓄财追究"
+        },
+        {
+          "var": "state.foreignAid",
+          "weight": 0.4,
+          "ref": 18,
+          "min": -8,
+          "max": 4,
+          "label": "美援物资与原料配额"
+        }
+      ]
+    },
+    {
+      "id": "military",
+      "role": "military",
+      "name": "军队",
+      "shortName": "军队",
+      "description": "六十万大军，是这个国家组织最严密、受过现代训练最多的机构。将领们卷入舞弊选举与贪腐，晋升停滞的中校、上校们怨气冲天，以“整军”为名串联。他们对吵吵嚷嚷的议会政治毫无好感。",
+      "populationShare": 1,
+      "initial": {
+        "support": 45,
+        "influence": 70,
+        "organization": 75,
+        "radicalism": 40
+      },
+      "baseSupport": 46,
+      "baseRadicalism": 46,
+      "baseOrganization": 75,
+      "baseInfluence": 70,
+      "interests": [
+        "军费与军人待遇",
+        "反对裁军",
+        "反共与秩序",
+        "整肃腐败将领"
+      ],
+      "note": "政变风险 {coupRisk} / 100：六十万大军是否服从文官政府。",
+      "noteRadical": "少壮派军官正在串联（政变风险 {coupRisk} / 100）。整肃、待遇与社会秩序都会左右他们的决定。",
+      "sensitivities": [
+        {
+          "var": "lever.spending.military",
+          "weight": 0.8,
+          "ref": 0,
+          "min": -6,
+          "max": 5,
+          "label": "军费与军饷"
+        },
+        {
+          "var": "flag.troop_cut",
+          "weight": -4,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "裁军"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.2,
+          "ref": 50,
+          "min": -8,
+          "max": 5,
+          "label": "国内秩序"
+        },
+        {
+          "var": "flag.unification_movement",
+          "weight": -4,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "学生统一运动"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -1.0,
+          "ref": 1.5,
+          "min": -8,
+          "max": 2,
+          "label": "军饷购买力"
+        }
+      ]
+    },
+    {
+      "id": "bureaucrats",
+      "role": "bureaucracy",
+      "name": "官僚与警察",
+      "shortName": "官僚",
+      "description": "旧政权十二年间建立的行政与警察系统。警察曾在四月十九日向学生开枪，如今士气崩溃、不敢执法；官员们担心被清算，也担心地方首长改为民选后丢掉位置。没有他们，政令出不了汉城。",
+      "populationShare": 4,
+      "initial": {
+        "support": 40,
+        "influence": 55,
+        "organization": 55,
+        "radicalism": 28
+      },
+      "baseSupport": 43,
+      "baseRadicalism": 20,
+      "baseOrganization": 55,
+      "baseInfluence": 55,
+      "interests": [
+        "职位保障",
+        "免于溯及既往的清算",
+        "薪俸的实际价值",
+        "治安与秩序"
+      ],
+      "note": "政策执行效率 {efficiency}：旧官僚与警察的配合，决定政令能否下达、税款能否征收。",
+      "noteRadical": "官僚与警察在消极怠工（政策执行效率 {efficiency}），治安与征税都在恶化。",
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 50,
+          "min": -8,
+          "max": 5,
+          "label": "治安与秩序"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -1.0,
+          "ref": 1.5,
+          "min": -12,
+          "max": 2,
+          "label": "薪俸购买力"
+        },
+        {
+          "var": "flag.special_laws",
+          "weight": -5,
+          "ref": 0,
+          "min": -5,
+          "max": 0,
+          "label": "溯及既往的清算"
+        },
+        {
+          "var": "state.adminCapacity",
+          "weight": 0.1,
+          "ref": 50,
+          "min": -5,
+          "max": 5,
+          "label": "国家机器运转"
+        },
+        {
+          "var": "flag.local_autonomy",
+          "weight": -3,
+          "ref": 0,
+          "min": -3,
+          "max": 0,
+          "label": "地方首长改为民选"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1358 @@
+{
+  "policies": [
+    {
+      "id": "national_construction",
+      "name": "国土建设事业",
+      "brief": ["直接雇用失业者，缓和社会紧张", "撤销后岗位消失，借款垫支可能推高物价"],
+      "category": "economy",
+      "description": "以工代赈：雇用失业者与农村剩余劳力修路、筑坝、开挖灌溉渠，并公开招考大学毕业生担任建设要员。（历史：1961年3月启动）",
+      "pcCost": 3,
+      "upfrontCost": 2,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.publicWorks": 2.5,
+        "jobs": -1.2,
+        "demand": 0.015
+      },
+      "conditional": [
+        {
+          "condition": {
+            "var": "state.unemployment",
+            "gt": 10
+          },
+          "effects": [
+            {
+              "target": "state.stability",
+              "add": 0.4
+            }
+          ],
+          "label": "以工代赈缓解城市失业"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "target": "state.potentialOutput",
+              "add": 5
+            },
+            {
+              "type": "modifier",
+              "id": "national_construction_irrigation",
+              "target": "lever.food",
+              "add": 2,
+              "duration": 36,
+              "label": "新修的水利工程改善灌溉"
+            }
+          ],
+          "label": "道路、水坝与灌溉渠投入使用",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "workers": 6,
+        "students": 4,
+        "farmers": 3,
+        "business": 2
+      },
+      "sideEffects": [
+        "每月支出约250万美元，直接扩大赤字",
+        "赤字若靠韩国银行垫款弥补，将推高物价",
+        "撤销后以工代赈的岗位随即消失"
+      ],
+      "summary": {
+        "immediate": [
+          "支付200万美元前期投入",
+          "劳工与大学毕业生表示欢迎"
+        ],
+        "ongoing": [
+          "每月支出约250万美元",
+          "直接雇用失业者，失业率逐步下降",
+          "失业率高于10%时缓和社会紧张"
+        ],
+        "longTerm": [
+          "持续12个月后工程落成：生产潜力提高，此后三年粮食增产"
+        ]
+      },
+      "news": {
+        "headline": "国土建设事业在全国动工",
+        "body": "政府宣布以工代赈修建道路、水坝与灌溉渠，并公开招考大学毕业生担任建设要员。财务部长官承认，这笔开支将使本已吃紧的预算雪上加霜。"
+      }
+    },
+    {
+      "id": "five_year_plan",
+      "name": "经济开发五年计划",
+      "brief": ["提振投资，逐步扩大产能", "筹备期内没有经济收益，执行依赖行政能力"],
+      "category": "economy",
+      "description": "制定以电力、化肥、水泥与出口工业为重点的长期计划，把美援与外国贷款引向生产性投资。（历史：民主党政府起草，1962年起实施）",
+      "conditions": {
+        "var": "state.adminCapacity",
+        "gte": 40,
+        "label": "行政执行能力不低于40"
+      },
+      "pcCost": 4,
+      "upfrontCost": 2,
+      "delay": 6,
+      "revocable": true,
+      "minDuration": 12,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "levers": {
+        "potentialGrowth": 0.25,
+        "investment": 0.3,
+        "intl": 0.6,
+        "spending.other": 1
+      },
+      "immediate": [
+        {
+          "target": "flag.five_year_plan",
+          "set": 1
+        },
+        {
+          "target": "state.internationalRelations",
+          "add": 3,
+          "label": "美方欢迎韩国制定开发计划"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "target": "state.potentialOutput",
+              "add": 5
+            }
+          ],
+          "label": "第一批计划项目建成投产",
+          "requiresActive": true
+        },
+        {
+          "delay": 24,
+          "effects": [
+            {
+              "target": "state.potentialOutput",
+              "add": 6
+            }
+          ],
+          "label": "电力、化肥与水泥工厂陆续投产",
+          "requiresActive": true
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.five_year_plan",
+          "set": 0
+        }
+      ],
+      "factionReactions": {
+        "business": 6,
+        "bureaucrats": 3,
+        "students": 2,
+        "workers": 1
+      },
+      "sideEffects": [
+        "前6个月为筹备期，没有经济效果",
+        "每月计划与配套投资支出约100万美元",
+        "行政能力与官僚配合不足时，执行效率打折扣"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "行政执行能力须不低于40",
+          "美方表示欢迎，对美关系改善"
+        ],
+        "ongoing": [
+          "6个月后生效：生产潜力每月提高，投资信心增强",
+          "对美关系逐月改善"
+        ],
+        "longTerm": [
+          "实施12个月与24个月后，两批重点工厂相继投产"
+        ]
+      },
+      "news": {
+        "headline": "政府公布经济开发五年计划",
+        "body": "复兴部长官公布了以电力、化肥与水泥为重点的五年计划，提出年均增长5%的目标。美国援助使团表示欢迎，在野党则质疑“纸上计划”能否落实。"
+      }
+    },
+    {
+      "id": "export_promotion",
+      "name": "出口奖励制度",
+      "brief": ["扩大出口，吸引投资", "汇率高估会削弱奖励效果"],
+      "category": "economy",
+      "description": "对出口企业发放奖励金、提供低息贷款与外汇留成，鼓励纺织品、水产品与矿产品出口。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.subsidies": 1.2,
+        "export": 0.03,
+        "potentialGrowth": 0.06,
+        "investment": 0.2
+      },
+      "conditional": [
+        {
+          "condition": {
+            "var": "flag.devaluation",
+            "gte": 1
+          },
+          "effects": [
+            {
+              "target": "state.potentialOutput",
+              "add": 0.1
+            }
+          ],
+          "label": "汇率合理化后出口更具竞争力"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 8,
+          "effects": [
+            {
+              "target": "state.industrialOutput",
+              "add": 3
+            }
+          ],
+          "label": "出口订单带动纺织与水产加工扩产",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "business": 8,
+        "workers": 2,
+        "farmers": -2
+      },
+      "sideEffects": [
+        "每月奖励金约120万美元",
+        "农民认为政府偏袒城市工商业",
+        "汇率高估时出口奖励的效果有限"
+      ],
+      "summary": {
+        "immediate": [
+          "企业家欢迎"
+        ],
+        "ongoing": [
+          "每月支出约120万美元",
+          "出口与投资信心提高，生产潜力增长加快",
+          "已实施汇率改革时效果更好"
+        ],
+        "longTerm": [
+          "8个月后出口订单带动工业产出提升"
+        ]
+      }
+    },
+    {
+      "id": "stabilization_program",
+      "name": "财政稳定计划",
+      "brief": ["放缓物价上涨，恢复货币信用", "信贷收紧，失业增加"],
+      "category": "monetary",
+      "description": "按美方建议收紧银行信贷、压缩预算与公营企业开支，停止向韩国银行借款，以稳定物价与圜的币值。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.admin": -1.5,
+        "credibility": 1.2,
+        "inflation": -0.4,
+        "demand": -0.03,
+        "investment": -0.2,
+        "jobs": 0.6,
+        "intl": 0.6
+      },
+      "immediate": [
+        {
+          "target": "state.expectedInflation",
+          "add": -0.3
+        }
+      ],
+      "factionReactions": {
+        "bureaucrats": -6,
+        "workers": -5,
+        "business": -5,
+        "students": -2
+      },
+      "sideEffects": [
+        "每月节省行政开支约150万美元",
+        "信贷收紧，企业投资减少，失业上升",
+        "公务员、工人与企业家都不满"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "通胀预期下降"
+        ],
+        "ongoing": [
+          "物价上涨放缓，圜的信用每月回升",
+          "美方赞赏，对美关系逐月改善",
+          "总需求收缩，产出下降、失业上升"
+        ],
+        "longTerm": [
+          "为汇率改革与开发计划创造稳定的条件"
+        ]
+      }
+    },
+    {
+      "id": "illicit_wealth_tax",
+      "name": "不正蓄财特别税",
+      "brief": ["提高法人税收入", "投资放缓，企业可能转移资金"],
+      "category": "fiscal",
+      "description": "向旧政权时代靠特权贷款、援助物资分配与逃税发家的企业补征特别税。（历史：四月革命后学生的核心要求之一）",
+      "conditions": {
+        "var": "flag.illicit_wealth",
+        "lt": 2,
+        "label": "尚未没收不正蓄财者的财产"
+      },
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "corporateTaxRate": 0.05,
+        "investment": -0.4,
+        "potentialGrowth": -0.08
+      },
+      "immediate": [
+        {
+          "target": "faction.students.radicalism",
+          "add": -3
+        }
+      ],
+      "conditional": [
+        {
+          "condition": {
+            "var": "faction.business.support",
+            "lt": 30
+          },
+          "effects": [
+            {
+              "target": "state.industrialOutput",
+              "add": -0.6
+            }
+          ],
+          "label": "企业家抽逃资金、停止投资"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 3,
+          "effects": [
+            {
+              "target": "state.treasury",
+              "add": 3
+            }
+          ],
+          "label": "第一批特别税款入库",
+          "requiresActive": true
+        },
+        {
+          "delay": 6,
+          "effects": [
+            {
+              "target": "state.treasury",
+              "add": 3
+            }
+          ],
+          "label": "第二批特别税款入库",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "business": -14,
+        "students": 8,
+        "workers": 4,
+        "farmers": 2
+      },
+      "sideEffects": [
+        "企业家强烈反对，投资信心下降",
+        "企业家支持度低于30时资金外逃，工业产出下降"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "学生欢迎，激进程度下降"
+        ],
+        "ongoing": [
+          "法人税率提高5个百分点，财政收入增加",
+          "投资意愿下降，生产潜力增长放缓"
+        ],
+        "longTerm": [
+          "第3个月与第6个月各有约300万美元特别税款入库"
+        ]
+      },
+      "news": {
+        "headline": "国会通过不正蓄财特别税",
+        "body": "政府将向旧政权时代靠特权发家的企业补征特别税。学生团体称这是“迟到的正义”；商工会议所警告，企业将停止投资。"
+      }
+    },
+    {
+      "id": "tax_administration",
+      "name": "税务行政整顿",
+      "brief": ["加强征收，改善行政效率", "官僚可能消极抵制"],
+      "category": "fiscal",
+      "description": "清查逃税与税务官员受贿，废除“人情征税”，按账簿核定企业与高收入者的税额。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "incomeTaxRate": 0.01,
+        "corporateTaxRate": 0.02,
+        "admin": 4,
+        "spending.admin": 0.3
+      },
+      "conditional": [
+        {
+          "condition": {
+            "var": "faction.bureaucrats.support",
+            "lt": 35
+          },
+          "effects": [
+            {
+              "target": "state.adminCapacity",
+              "add": -0.2
+            }
+          ],
+          "label": "税务官员消极抵制"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 8,
+          "effects": [
+            {
+              "target": "state.adminCapacity",
+              "add": 3
+            }
+          ],
+          "label": "税务系统完成整顿",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "bureaucrats": -6,
+        "business": -4,
+        "workers": -1
+      },
+      "sideEffects": [
+        "官僚不满，支持度过低时会消极抵制",
+        "企业家抱怨税务调查",
+        "每月增加稽查经费约30万美元"
+      ],
+      "summary": {
+        "immediate": [
+          "官僚与企业家不满"
+        ],
+        "ongoing": [
+          "实际征收的所得税与法人税增加",
+          "行政执行能力逐步提高"
+        ],
+        "longTerm": [
+          "8个月后税务系统完成整顿，行政能力进一步提高"
+        ]
+      }
+    },
+    {
+      "id": "farm_debt_relief",
+      "name": "农渔村高利债整理",
+      "brief": ["减轻农户债务，鼓励余粮交售", "政府需承担十八个月代偿开支"],
+      "category": "agriculture",
+      "description": "由政府发行债券代偿农渔民欠下的高利贷，再由农协分年回收，切断“春借一斗、秋还两斗”的循环。（历史：1961年6月实施）",
+      "pcCost": 3,
+      "upfrontCost": 4,
+      "delay": 2,
+      "revocable": false,
+      "minDuration": 0,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "radicalism.farmers": -8,
+        "food": 2
+      },
+      "immediate": [
+        {
+          "type": "modifier",
+          "id": "farm_debt_buyback",
+          "target": "lever.spending.subsidies",
+          "add": 2.5,
+          "duration": 18,
+          "label": "分期代偿农渔民高利债"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "type": "modifier",
+              "id": "farm_debt_yield",
+              "target": "lever.food",
+              "add": 2,
+              "duration": 48,
+              "label": "农户摆脱高利贷，增加肥料投入"
+            }
+          ],
+          "label": "高利债整理见效",
+          "requiresActive": false
+        }
+      ],
+      "factionReactions": {
+        "farmers": 5,
+        "workers": 1,
+        "business": -2
+      },
+      "sideEffects": [
+        "放贷的乡村地主与粮商不满",
+        "18个月内每月代偿支出约250万美元",
+        "实施后不可撤销"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "支付400万美元前期费用"
+        ],
+        "ongoing": [
+          "2个月后生效：解除农民的“高利贷负担”，支持度大幅上升",
+          "农民激进程度下降，交售余粮更积极",
+          "18个月代偿支出"
+        ],
+        "longTerm": [
+          "12个月后粮食生产长期提高"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布整理农渔村高利债",
+        "body": "农林部长官宣布，政府将代偿农渔民所欠的高利贷，由农协分年回收。各地农民奔走相告；乡村放贷者则抱怨“血本无归”。"
+      }
+    },
+    {
+      "id": "rice_price_support",
+      "name": "粮价支持收购",
+      "brief": ["保障农民收入，鼓励交粮", "米价上涨，加重城市生活负担"],
+      "category": "agriculture",
+      "description": "秋收时由政府按保证价格收购稻米，防止粮商压价；春荒时再平价抛售储备粮。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.subsidies": 1.5,
+        "food": 3,
+        "inflation": 0.25
+      },
+      "conditional": [
+        {
+          "condition": {
+            "var": "policy.pl480_imports",
+            "eq": 1
+          },
+          "effects": [
+            {
+              "target": "state.treasury",
+              "add": -1
+            }
+          ],
+          "label": "援助粮压低市价，收购支出增加"
+        }
+      ],
+      "factionReactions": {
+        "farmers": 9,
+        "workers": -4,
+        "students": -2,
+        "bureaucrats": -1
+      },
+      "sideEffects": [
+        "每月收购支出约150万美元",
+        "米价上涨，城市劳工与市民不满",
+        "与“扩大美援剩余农产品进口”同时实施，每月多支出约100万美元"
+      ],
+      "summary": {
+        "immediate": [
+          "农民欢迎，城市居民不满"
+        ],
+        "ongoing": [
+          "农民收入有保障，交售余粮更积极",
+          "米价上涨推高物价",
+          "每月支出约150万美元"
+        ],
+        "longTerm": [
+          "储备粮可在春荒时平抑粮价"
+        ]
+      }
+    },
+    {
+      "id": "pl480_imports",
+      "name": "扩大美援剩余农产品进口",
+      "brief": ["增加粮源，缓解涨价", "粮价回落，农户收入受损"],
+      "category": "agriculture",
+      "description": "依据美国480号公法增加剩余小麦、大麦与原棉的进口，在国内出售所得作为对等资金充实国库。（历史：1956年起持续实施）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "food": 7,
+        "inflation": -0.2,
+        "foreignAid": 1.5,
+        "intl": 0.6
+      },
+      "conditional": [
+        {
+          "condition": {
+            "var": "month",
+            "in": [
+              3,
+              4,
+              5
+            ]
+          },
+          "effects": [
+            {
+              "target": "state.stability",
+              "add": 0.3
+            }
+          ],
+          "label": "援助粮缓解春荒"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "type": "modifier",
+              "id": "pl480_dependency",
+              "target": "lever.food",
+              "add": -3,
+              "duration": 24,
+              "label": "粮价长期低迷，农民减少种植"
+            }
+          ],
+          "label": "依赖援助粮的代价",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "workers": 4,
+        "business": 4,
+        "students": 2,
+        "farmers": -3
+      },
+      "sideEffects": [
+        "粮价下跌，农民收入受损，另有“剩余农产品压低粮价”的不满",
+        "面粉、制糖企业从援助物资中获利",
+        "持续12个月后国内粮食生产萎缩"
+      ],
+      "summary": {
+        "immediate": [
+          "城市居民与企业家欢迎，农民不满"
+        ],
+        "ongoing": [
+          "粮食供应提高，物价回落",
+          "对等资金每月增加约150万美元收入",
+          "对美关系逐月改善"
+        ],
+        "longTerm": [
+          "12个月后国内粮食生产受到压抑"
+        ]
+      }
+    },
+    {
+      "id": "teachers_union_legal",
+      "name": "承认教员与劳动工会",
+      "brief": ["减少罢工，改善工资保障", "工会动员能力增强，军方疑虑加深"],
+      "category": "social",
+      "description": "修改劳动法，承认教员工会与产业工会的合法地位，允许集体谈判与劳资协商。（历史：1960年5月教员工会成立，政府始终未予承认）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "levers": {
+        "strikeDampening": 0.25,
+        "wageIndexation": 0.08,
+        "organization.workers": 10,
+        "norms": 0.15,
+        "potentialGrowth": -0.05
+      },
+      "immediate": [
+        {
+          "target": "flag.teachers_union",
+          "set": 1
+        },
+        {
+          "target": "faction.workers.radicalism",
+          "add": -5
+        },
+        {
+          "target": "faction.students.radicalism",
+          "add": -3
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.teachers_union",
+          "set": 0
+        }
+      ],
+      "factionReactions": {
+        "workers": 9,
+        "students": 6,
+        "bureaucrats": -8,
+        "business": -6,
+        "military": -2
+      },
+      "sideEffects": [
+        "文教官僚与企业家反对",
+        "军方认为教员工会“左倾”",
+        "工会组织能力增强——将来既可能稳定劳资关系，也可能动员罢工"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "劳工与学生激进程度下降"
+        ],
+        "ongoing": [
+          "劳资协商使罢工减少约四分之一",
+          "工资随物价调整更快",
+          "民主制度每月略有巩固"
+        ],
+        "longTerm": [
+          "工会组织能力逐步增强"
+        ]
+      }
+    },
+    {
+      "id": "civil_service_exam",
+      "name": "公务员公开考试录用",
+      "brief": ["改善行政能力，为毕业生提供出路", "议员失去分配职位的权力"],
+      "category": "social",
+      "description": "以公开竞争考试取代人事请托与政党分肥，从大学毕业生中录用各级公务员。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "admin": 3
+      },
+      "immediate": [
+        {
+          "target": "state.parliamentSupport",
+          "add": -2,
+          "label": "执政党议员失去安插亲信的机会"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "target": "state.adminCapacity",
+              "add": 4
+            }
+          ],
+          "label": "第一批考试录用的公务员走上岗位",
+          "requiresActive": true
+        },
+        {
+          "delay": 24,
+          "effects": [
+            {
+              "target": "state.adminCapacity",
+              "add": 4
+            }
+          ],
+          "label": "新一代公务员成为骨干",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "students": 5,
+        "bureaucrats": -6,
+        "workers": 1
+      },
+      "sideEffects": [
+        "旧官僚担心被取代",
+        "执政党议员失去分配职位的权力，国会支持略降",
+        "效果要一两年才能显现"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "国会支持下降2个百分点"
+        ],
+        "ongoing": [
+          "3个月后开始录用，行政执行能力逐步提高",
+          "为大学毕业生提供出路"
+        ],
+        "longTerm": [
+          "12个月与24个月后，行政执行能力再次提高"
+        ]
+      }
+    },
+    {
+      "id": "troop_reduction",
+      "name": "裁军十万",
+      "brief": ["减轻国防开支", "军方不满，复员人员加重就业压力"],
+      "category": "order",
+      "description": "把六十万大军裁减十万，节省的军费转投经济建设。（历史：曾提出裁军十万，因美方反对而缩减）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 2,
+      "requiresParliament": false,
+      "levers": {
+        "spending.military": -2.5,
+        "radicalism.military": 8,
+        "coupRisk": 8,
+        "intl": -0.4,
+        "jobs": 0.4
+      },
+      "immediate": [
+        {
+          "type": "if",
+          "condition": {
+            "var": "flag.troop_cut",
+            "lt": 1
+          },
+          "effects": [
+            {
+              "target": "flag.troop_cut",
+              "set": 1
+            }
+          ]
+        },
+        {
+          "target": "faction.military.radicalism",
+          "add": 6
+        },
+        {
+          "target": "state.internationalRelations",
+          "add": -5,
+          "label": "美方担心削弱防务"
+        },
+        {
+          "target": "state.demobilization",
+          "add": 1.2,
+          "label": "第一批复员军人"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 6,
+          "effects": [
+            {
+              "target": "flag.troop_cut",
+              "set": 2
+            },
+            {
+              "type": "modifier",
+              "id": "troop_reduction_phase2",
+              "target": "lever.spending.military",
+              "add": -1.5,
+              "duration": 60,
+              "label": "第二阶段裁军"
+            },
+            {
+              "target": "state.demobilization",
+              "add": 1,
+              "label": "第二批复员军人"
+            }
+          ],
+          "label": "第二阶段裁军",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "military": -10,
+        "bureaucrats": -1,
+        "students": 3,
+        "farmers": 2,
+        "workers": 1
+      },
+      "sideEffects": [
+        "军队支持度大幅下降、激进化，政变风险上升",
+        "复员军人涌入劳动力市场，失业上升",
+        "美方担心削弱防务，对美关系逐月下降"
+      ],
+      "summary": {
+        "immediate": [
+          "军队激进程度上升，对美关系下降",
+          "第一批复员军人进入劳动力市场"
+        ],
+        "ongoing": [
+          "每月节省约250万美元国防费",
+          "政变风险上升"
+        ],
+        "longTerm": [
+          "6个月后进入第二阶段：再省150万美元，复员压力再次上升"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布裁军十万",
+        "body": "国务会议决定分两期把兵力裁减十万人，节省的经费转用于国土建设。国防部长官表示将妥善安置复员军人；美军司令部对此未予置评。"
+      }
+    },
+    {
+      "id": "army_purge",
+      "name": "整肃军队高层",
+      "brief": ["长期缓和军方激进倾向", "头四个月军中动荡，政变风险上升"],
+      "category": "order",
+      "description": "撤换贪腐与参与舞弊选举的将领，提拔有能力的年轻军官，回应军中“整军”的呼声。（历史：1960年少壮派发起“整军”运动，整肃未能彻底）",
+      "pcCost": 4,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": false,
+      "minDuration": 0,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "radicalism.military": -5
+      },
+      "immediate": [
+        {
+          "target": "flag.army_purge",
+          "set": 1
+        },
+        {
+          "type": "modifier",
+          "id": "army_purge_turmoil",
+          "target": "lever.coupRisk",
+          "add": 10,
+          "duration": 4,
+          "label": "整肃引发军中动荡"
+        },
+        {
+          "type": "modifier",
+          "id": "army_purge_unrest",
+          "target": "lever.stability",
+          "add": -3,
+          "duration": 4,
+          "label": "将领撤换期间指挥混乱"
+        },
+        {
+          "type": "opinion",
+          "faction": "military",
+          "value": -8,
+          "duration": 6,
+          "label": "被撤换将领的怨恨"
+        },
+        {
+          "type": "if",
+          "condition": {
+            "var": "flag.coup_plot",
+            "lt": 2
+          },
+          "effects": [
+            {
+              "type": "delayed",
+              "delay": 4,
+              "label": "年轻军官获提拔，密谋失去土壤",
+              "effects": [
+                {
+                  "type": "modifier",
+                  "id": "army_purge_loyalty",
+                  "target": "lever.coupRisk",
+                  "add": -15,
+                  "duration": 48,
+                  "label": "年轻军官获提拔，密谋失去土壤"
+                }
+              ]
+            }
+          ],
+          "otherwise": [
+            {
+              "type": "modifier",
+              "id": "army_purge_backfire",
+              "target": "lever.coupRisk",
+              "add": 6,
+              "duration": 6,
+              "label": "密谋者感到威胁，加紧行动"
+            }
+          ]
+        }
+      ],
+      "factionReactions": {
+        "military": -3,
+        "students": 4,
+        "workers": 1
+      },
+      "sideEffects": [
+        "4个月内军中动荡，政变风险上升",
+        "密谋成形之前推行：此后政变风险长期大幅下降",
+        "密谋已经成形时推行：反而促使密谋者加紧行动",
+        "实施后不可撤销"
+      ],
+      "summary": {
+        "immediate": [
+          "4个月内政变风险上升、社会稳定下降",
+          "被撤换的将领心怀怨恨"
+        ],
+        "ongoing": [
+          "军队激进程度下降"
+        ],
+        "longTerm": [
+          "若赶在政变密谋“计划成形”之前推行，4个月后政变风险长期下降15点",
+          "若密谋已经成形，6个月内政变风险反而再升6点"
+        ]
+      },
+      "news": {
+        "headline": "政府撤换一批军队高级将领",
+        "body": "国防部宣布，多名涉及舞弊选举与贪腐的将领被解除职务，一批年轻军官获得提拔。军中反应不一，有人称之为“迟来的整军”，也有人私下抱怨文官干涉军务。"
+      }
+    },
+    {
+      "id": "police_reform",
+      "name": "警察中立化",
+      "brief": ["巩固民主制度，恢复政府威信", "警察与官僚可能抵制改革"],
+      "category": "order",
+      "description": "设立独立的公安委员会，禁止警察介入选举与政党活动，追究四一九开枪事件的责任者。（历史：1960年宪法规定警察中立，相关法律未及制定）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "norms": 0.25,
+        "legitimacy": 2
+      },
+      "immediate": [
+        {
+          "type": "modifier",
+          "id": "police_reform_gap",
+          "target": "lever.stability",
+          "add": -4,
+          "duration": 6,
+          "label": "警察系统改组期间的治安真空"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 12,
+          "effects": [
+            {
+              "type": "modifier",
+              "id": "police_reform_trust",
+              "target": "lever.stability",
+              "add": 3,
+              "duration": 36,
+              "label": "中立化的警察重获民众信任"
+            }
+          ],
+          "label": "警察重获信任",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "bureaucrats": -8,
+        "students": 5,
+        "workers": 2
+      },
+      "sideEffects": [
+        "警察与官僚不满",
+        "改组期间治安下降",
+        "撤销后民主巩固效果随即停止"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "6个月内社会稳定下降"
+        ],
+        "ongoing": [
+          "民主制度每月巩固",
+          "政府合法性提高"
+        ],
+        "longTerm": [
+          "12个月后警察重获信任，社会稳定长期提高"
+        ]
+      }
+    },
+    {
+      "id": "demonstration_law",
+      "name": "集会示威规制法",
+      "brief": ["限制罢工与示威，短期维持秩序", "学生更激进，政府合法性受损"],
+      "category": "order",
+      "description": "规定集会须事先申报，禁止夜间示威与包围政府机关，警察可以强制解散。（历史：1961年3月提出，遭“两大恶法”反对运动抵制而搁浅）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "stability": 6,
+        "strikes": -6,
+        "norms": -0.4,
+        "legitimacy": -2
+      },
+      "immediate": [
+        {
+          "target": "state.democraticNorms",
+          "add": -3
+        },
+        {
+          "target": "faction.students.radicalism",
+          "add": 6
+        }
+      ],
+      "conditional": [
+        {
+          "condition": {
+            "var": "faction.students.radicalism",
+            "gt": 60
+          },
+          "effects": [
+            {
+              "target": "state.stability",
+              "add": -0.5
+            }
+          ],
+          "label": "学生以更大规模的示威抗议“恶法”"
+        }
+      ],
+      "factionReactions": {
+        "students": -14,
+        "workers": -6,
+        "military": 5,
+        "bureaucrats": 4,
+        "business": 3
+      },
+      "sideEffects": [
+        "学生强烈反对，激进程度上升",
+        "民主制度每月受到侵蚀，合法性下降",
+        "长期依赖示威规制会导向威权结局"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会多数批准",
+          "民主制度巩固度下降，学生激进程度上升"
+        ],
+        "ongoing": [
+          "社会稳定度目标提高，罢工受到压制",
+          "民主制度每月受到侵蚀，合法性下降"
+        ],
+        "longTerm": [
+          "学生激进程度高于60时，抗议反而抵消秩序的收益"
+        ]
+      }
+    },
+    {
+      "id": "japan_normalization",
+      "name": "推进韩日邦交正常化",
+      "brief": ["改善对美关系，为邦交正常化铺路", "反对谈判的示威可能扩大"],
+      "category": "diplomacy",
+      "description": "不再把巨额赔偿作为先决条件，以“请求权”资金与贷款换取早日建交。（历史：1965年签订《韩日基本条约》，引发大规模抗议）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "intl": 0.8,
+        "spending.diplomacy": 0.3
+      },
+      "immediate": [
+        {
+          "type": "if",
+          "condition": {
+            "var": "flag.japan_talks",
+            "lt": 1
+          },
+          "effects": [
+            {
+              "target": "flag.japan_talks",
+              "set": 1
+            }
+          ]
+        }
+      ],
+      "conditional": [
+        {
+          "condition": {
+            "var": "faction.students.radicalism",
+            "gt": 55
+          },
+          "effects": [
+            {
+              "target": "state.stability",
+              "add": -0.5
+            }
+          ],
+          "label": "大学生示威反对“屈辱外交”"
+        }
+      ],
+      "delayed": [
+        {
+          "delay": 18,
+          "effects": [
+            {
+              "type": "if",
+              "condition": {
+                "var": "flag.japan_talks",
+                "lt": 2
+              },
+              "effects": [
+                {
+                  "target": "flag.japan_talks",
+                  "set": 2
+                }
+              ]
+            },
+            {
+              "type": "modifier",
+              "id": "japan_claims_funds",
+              "target": "lever.foreignAid",
+              "add": 3,
+              "duration": 60,
+              "label": "日本的请求权资金与经济合作贷款"
+            },
+            {
+              "target": "state.potentialOutput",
+              "add": 4
+            }
+          ],
+          "label": "韩日达成协定，资金开始到位",
+          "requiresActive": true
+        }
+      ],
+      "factionReactions": {
+        "students": -10,
+        "workers": -3,
+        "farmers": -2,
+        "business": 6
+      },
+      "sideEffects": [
+        "学生与舆论的反日情绪强烈",
+        "学生激进程度高于55时，反日示威冲击社会秩序",
+        "撤销则前功尽弃，协定无法达成"
+      ],
+      "summary": {
+        "immediate": [
+          "学生强烈反对，企业家欢迎"
+        ],
+        "ongoing": [
+          "美方乐见韩日和解，对美关系逐月改善"
+        ],
+        "longTerm": [
+          "持续18个月后达成协定：每月新增约300万美元资金，生产潜力提高"
+        ]
+      }
+    },
+    {
+      "id": "north_south_exchange",
+      "name": "有限南北交流",
+      "brief": ["回应学生的统一诉求", "军方不满，政变风险上升，对美关系恶化"],
+      "category": "diplomacy",
+      "description": "在政府主导下开放南北书信往来与记者互访，把学生的统一热情引入可控的渠道。",
+      "conditions": {
+        "var": "flag.anti_communist_law",
+        "lt": 1,
+        "label": "尚未通过反共临时特别法"
+      },
+      "pcCost": 4,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "radicalism.students": -6,
+        "radicalism.military": 8,
+        "coupRisk": 8,
+        "intl": -1.2,
+        "legitimacy": 1
+      },
+      "immediate": [
+        {
+          "target": "state.internationalRelations",
+          "add": -8,
+          "label": "美方强烈反对"
+        },
+        {
+          "target": "faction.military.radicalism",
+          "add": 5
+        }
+      ],
+      "conditional": [
+        {
+          "condition": {
+            "var": "flag.unification_movement",
+            "gte": 1
+          },
+          "effects": [
+            {
+              "target": "faction.students.radicalism",
+              "add": -0.5
+            }
+          ],
+          "label": "政府接过统一议题，学生运动转向温和"
+        }
+      ],
+      "factionReactions": {
+        "students": 8,
+        "workers": 3,
+        "military": -12,
+        "business": -4,
+        "bureaucrats": -4
+      },
+      "sideEffects": [
+        "军方视之为“容共”，政变风险上升",
+        "美国强烈反对，对美关系逐月下降",
+        "通过反共临时特别法后不能再推行"
+      ],
+      "summary": {
+        "immediate": [
+          "对美关系大幅下降，军队激进程度上升"
+        ],
+        "ongoing": [
+          "学生的统一热情得到疏导，激进程度下降",
+          "政变风险上升，对美关系逐月下降"
+        ],
+        "longTerm": [
+          "学生统一运动已兴起时，持续缓和学生的激进情绪"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布开放南北书信往来",
+        "body": "政府决定在红十字会主持下试办南北书信交换与记者互访。学生团体表示欢迎；国防部与美国大使馆则私下表达了强烈不满。"
+      }
+    }
+  ]
+}

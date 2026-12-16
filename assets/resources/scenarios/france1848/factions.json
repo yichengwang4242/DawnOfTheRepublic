@@ -1,0 +1,129 @@
+{
+  "factions": [
+    {
+      "id": "farmers",
+      "role": "agrarian",
+      "name": "农民",
+      "shortName": "农民",
+      "description": "全国近六成人口是农民，大多守着几块小地，背着抵押债务和高利贷。他们第一次有了选票，却从未见过共和国：在他们眼里，巴黎只会派来税吏，而拿破仑的名字代表着土地、荣耀和秩序。",
+      "populationShare": 57,
+      "initial": { "support": 50, "influence": 30, "organization": 15, "radicalism": 25 },
+      "baseSupport": 54,
+      "baseRadicalism": 25,
+      "baseOrganization": 15,
+      "baseInfluence": 30,
+      "interests": ["少交税", "好粮价", "摆脱抵押债务", "秩序与财产安全"],
+      "note": "农民的选票决定总统选举：他们越不满，路易-拿破仑的声望越高。",
+      "noteRadical": "乡村怨气正在积聚：抗税、袭击税吏与森林看守的事件可能蔓延开来。",
+      "sensitivities": [
+        { "var": "state.inflation", "weight": 3, "ref": 0, "min": -6, "max": 2, "label": "农产品价格" },
+        { "var": "flag.surtax_45", "weight": -14, "ref": 0, "min": -14, "max": 0, "label": "45生丁附加税" },
+        { "var": "state.stability", "weight": 0.12, "ref": 45, "min": -5, "max": 3, "label": "对“分产派”与巴黎骚乱的恐惧" }
+      ]
+    },
+    {
+      "id": "workers",
+      "role": "labor",
+      "name": "巴黎与城市工人",
+      "shortName": "工人",
+      "description": "二月的街垒是他们筑起来的。工匠、学徒、工场工人与失业者要的是“社会共和国”：劳动权、十小时工作日、国家工场。巴黎有两百多个俱乐部，每晚都在开会。",
+      "populationShare": 17,
+      "initial": { "support": 64, "influence": 50, "organization": 55, "radicalism": 55 },
+      "baseSupport": 48,
+      "baseRadicalism": 52,
+      "baseOrganization": 50,
+      "baseInfluence": 45,
+      "interests": ["劳动权与就业", "缩短工时", "提高工资", "社会共和国"],
+      "note": "二月革命是他们发动的。工人骚动 {strike}：他们失去耐心时，街垒会重新竖起来。",
+      "noteRadical": "俱乐部里的口号越来越激烈（工人骚动 {strike}）：一场“第二次革命”正在酝酿。",
+      "sensitivities": [
+        { "var": "state.unemployment", "weight": -1.1, "ref": 10, "min": -14, "max": 5, "label": "失业与半失业" },
+        { "var": "derived.realWage", "weight": 0.25, "ref": 100, "min": -8, "max": 5, "label": "实际工资" },
+        { "var": "flag.june_repression", "weight": -16, "ref": 0, "min": -16, "max": 0, "label": "六月的枪声" },
+        { "var": "state.democraticNorms", "weight": 0.1, "ref": 45, "min": -3, "max": 3, "label": "普选与共和" }
+      ]
+    },
+    {
+      "id": "middle",
+      "role": "middle",
+      "name": "小资产者与国民自卫军",
+      "shortName": "小资产者",
+      "description": "店主、手艺人师傅、律师、医生与学生。他们在二月里支持了共和国，又穿上国民自卫军的制服保卫它——也保卫自己的店铺。房租、票据和订单比口号更让他们操心。",
+      "populationShare": 19,
+      "initial": { "support": 60, "influence": 60, "organization": 55, "radicalism": 30 },
+      "baseSupport": 56,
+      "baseRadicalism": 28,
+      "baseOrganization": 55,
+      "baseInfluence": 60,
+      "interests": ["秩序", "商业信用", "低税", "共和国"],
+      "note": "国民自卫军是共和国手里唯一可靠的武装之一。他们既要共和，也要秩序和生意。",
+      "noteRadical": "小资产者对共和国越来越失望：一部分倒向秩序党，一部分倒向山岳派。",
+      "sensitivities": [
+        { "var": "state.stability", "weight": 0.3, "ref": 45, "min": -10, "max": 5, "label": "街头秩序" },
+        { "var": "state.currencyCredibility", "weight": 0.15, "ref": 45, "min": -6, "max": 4, "label": "商业信用" },
+        { "var": "state.industrialOutput", "weight": 0.15, "ref": 85, "min": -6, "max": 4, "label": "生意与订单" },
+        { "var": "flag.surtax_45", "weight": -4, "ref": 0, "min": -4, "max": 0, "label": "45生丁附加税" }
+      ]
+    },
+    {
+      "id": "business",
+      "role": "capital",
+      "name": "银行家与名流",
+      "shortName": "名流",
+      "description": "大银行家、实业家与大地主，七月王朝的统治阶层。二月以后他们把金银藏了起来，等着看共和国会不会动他们的财产。正统派与奥尔良派在他们中间都有拥护者。",
+      "populationShare": 2,
+      "initial": { "support": 34, "influence": 75, "organization": 50, "radicalism": 25 },
+      "baseSupport": 44,
+      "baseRadicalism": 22,
+      "baseOrganization": 50,
+      "baseInfluence": 75,
+      "interests": ["财产安全", "公债与银行信用", "秩序", "低税"],
+      "note": "投资信心在他们手里：工业生产指数 {output}。",
+      "noteRadical": "名流们在密谋：正统派与奥尔良派正在寻找能“恢复秩序”的人。",
+      "sensitivities": [
+        { "var": "state.currencyCredibility", "weight": 0.3, "ref": 45, "min": -10, "max": 6, "label": "年金与银行信用" },
+        { "var": "state.strikeIntensity", "weight": -0.25, "ref": 20, "min": -8, "max": 3, "label": "工人骚动" },
+        { "var": "state.stability", "weight": 0.15, "ref": 45, "min": -5, "max": 4, "label": "社会秩序" }
+      ]
+    },
+    {
+      "id": "military",
+      "role": "military",
+      "name": "军队",
+      "shortName": "军队",
+      "description": "在阿尔及利亚打过仗的将领们掌握着军队。二月里他们奉命撤出巴黎，至今心怀屈辱。他们多半怀念王朝，却也愿意为一个能“恢复秩序”的共和国效力。",
+      "populationShare": 1,
+      "initial": { "support": 46, "influence": 60, "organization": 80, "radicalism": 30 },
+      "baseSupport": 50,
+      "baseRadicalism": 30,
+      "baseOrganization": 80,
+      "baseInfluence": 60,
+      "interests": ["恢复军队威信", "秩序", "军费", "边境安全"],
+      "note": "将领们的态度决定政变风险：目前 {coupRisk}。",
+      "noteRadical": "将领们在议论“需要一位强人”：政变风险 {coupRisk}。",
+      "sensitivities": [
+        { "var": "state.stability", "weight": 0.25, "ref": 45, "min": -8, "max": 4, "label": "街头秩序" },
+        { "var": "state.legitimacy", "weight": 0.1, "ref": 50, "min": -3, "max": 3, "label": "政府威信" }
+      ]
+    },
+    {
+      "id": "bureaucrats",
+      "role": "bureaucracy",
+      "name": "官员与教士",
+      "shortName": "官员教士",
+      "description": "七月王朝留下的省长、法官、税吏，以及在乡村极有影响的本堂神父。二月里神父们为“自由之树”祝福；如今他们担心共和国会变成“红色的”。",
+      "populationShare": 4,
+      "initial": { "support": 42, "influence": 60, "organization": 60, "radicalism": 22 },
+      "baseSupport": 48,
+      "baseRadicalism": 20,
+      "baseOrganization": 60,
+      "baseInfluence": 60,
+      "interests": ["职位与秩序", "教会办学", "宗教的地位", "保护教皇"],
+      "note": "政令能否在外省落实，要看他们是否配合：政策执行效率 {efficiency}。",
+      "noteRadical": "神父们在讲坛上抨击“红色共和”，官员们阳奉阴违。",
+      "sensitivities": [
+        { "var": "state.stability", "weight": 0.2, "ref": 45, "min": -6, "max": 4, "label": "秩序" }
+      ]
+    }
+  ]
+}

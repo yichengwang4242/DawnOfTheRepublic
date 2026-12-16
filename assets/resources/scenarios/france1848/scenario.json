@@ -1,0 +1,635 @@
+{
+  "id": "france1848",
+  "name": "共和国的黎明",
+  "subtitle": "法兰西共和国 · 1848—1852",
+  "country": "法兰西共和国",
+  "description": "1848年2月，巴黎人民在三天的街垒战后推翻了七月王朝。临时政府在市政厅宣布共和国，颁布男子普选权，承诺“劳动权”，开办国家工场。新政府继承的是一场萧条：银行挤兑，公债暴跌，巴黎许多行业半数工人失业；九百万从未投过票的选民，大多是怕税、怕“分产派”、怀念拿破仑的农民。",
+  "startYear": 1848,
+  "startMonth": 3,
+  "maxTurns": 51,
+  "defaultMode": "short",
+  "modes": [
+    {
+      "id": "short",
+      "name": "短局",
+      "label": "短局 · 10 个月",
+      "maxTurns": 10,
+      "subtitle": "法兰西共和国 · 1848",
+      "goal": "你将以临时政府首脑的身份，从1848年3月开始，直到12月的总统选举。",
+      "finale": "最后一个月是总统选举：路易-拿破仑的声望若超过半数，共和国的行政权就会落到他手里。",
+      "endTitle": "1848年总统选举"
+    },
+    {
+      "id": "full",
+      "name": "完整",
+      "label": "完整 · 51 个月",
+      "maxTurns": 51,
+      "subtitle": "法兰西共和国 · 1848—1852",
+      "goal": "你将以临时政府首脑的身份，从1848年3月开始；若能在12月的选举中保住行政权，就一直执政到1852年5月的大选。",
+      "finale": "1852年5月，总统与立法议会同时改选。宪法不许总统连任：共和国能否第一次和平交接权力，就看这一次。",
+      "endTitle": "1852年大选"
+    }
+  ],
+  "newspaperName": "总汇通报",
+  "currencyName": "法郎",
+  "newspaperPrice": {
+    "base": 10,
+    "unit": "生丁"
+  },
+  "initialPolicies": [
+    "national_workshops"
+  ],
+  "sidePanel": [
+    "stability",
+    "adminCapacity",
+    "challenger",
+    "parliamentSupport",
+    "industrialOutput",
+    "currencyCredibility",
+    "internationalRelations",
+    "foodSupply",
+    "strikeIntensity"
+  ],
+  "terms": {
+    "office": "共和国政府",
+    "memoHeader": "机密 · 呈政府首脑阅",
+    "guideTitle": "政府首脑就职须知",
+    "decree": "政府法令",
+    "parliament": "国民议会",
+    "rev.incomeTax": "直接税（土地、门窗等四项）",
+    "rev.corporateTax": "登记税与印花税",
+    "rev.consumptionTax": "间接税与关税",
+    "rev.stateEnterprises": "专卖、邮政、国有财产与杂项",
+    "rev.foreignAid": "",
+    "exp.administration": "行政、司法与宗教",
+    "exp.military": "陆海军（含阿尔及利亚）",
+    "exp.pensions": "退休金与年金",
+    "exp.social": "公共救济",
+    "exp.foodSubsidy": "面包价格补贴",
+    "exp.programs": "政策项目",
+    "exp.interest": "公债利息与偿债",
+    "exp.reparations": "",
+    "pi.money": "法兰西银行垫款（增发银行券）",
+    "pi.demand": "货币需求变化（窖藏或抛出金银）",
+    "pi.reparations": "",
+    "util.recovery": "工商业信用恢复",
+    "util.exportFx": "",
+    "util.reparations": "",
+    "util.hyperinflation": "物价飞涨的混乱",
+    "util.aid": "",
+    "util.export": "出口（列强关系）",
+    "food.blockade": "",
+    "food.import": "粮食进口（列强关系）",
+    "food.aid": "",
+    "food.paperMoney": "农民拒收银行券",
+    "food.season": "季节（收获前后）",
+    "u.structural": "结构性失业（手工业衰落）",
+    "u.demob": "被遣散的国家工场工人",
+    "behavior.middle": "小资产者对共和国失望",
+    "behavior.military": "将领们的密谋",
+    "behavior.bureaucracy": "官员与教士消极抵制",
+    "economy.unitNote": "金额单位：法郎（当年价格）",
+    "economy.indexNote": "通货膨胀以月率表示（括号内为年化），负数表示物价下跌。物价、货币与工资指数以 1848 年 2 月为 100。",
+    "guide.factions": "农民、城市工人、小资产者、银行家与名流、军队、官员与教士各有诉求。农民占人口近六成，有了普选权后，他们的选票决定总统选举；巴黎工人则决定街头的安宁。讨好一方，往往就会得罪另一方。",
+    "guide.economy": "二月以后信用中断：公债暴跌，商号倒闭，税收下降。收入不够时政府先借债，借不到就让法兰西银行垫款。加税最直接，但新税会落到农民头上——他们手里有选票。"
+  },
+  "guide": {
+    "mission": "你领导的是一个刚在街垒上诞生的共和国。带领它走完 {months} 个月，撑到 {endYear}年{endMonth}月。",
+    "pressures": [
+      [
+        "钱",
+        "银行挤兑、公债暴跌、国库见底。加税会激怒农民，借钱又没人肯借。"
+      ],
+      [
+        "人",
+        "巴黎工人要劳动权和国家工场，外省的农民与名流要秩序和低税。"
+      ],
+      [
+        "票",
+        "普选权给了九百万人选票。一位姓波拿巴的流亡者正在等待时机。"
+      ]
+    ],
+    "redLinesTitle": "五条红线",
+    "redLines": "政府倒台、议会造反、国家破产、社会战争、军事政变——任何一条持续越线数月，共和国就会提前覆灭。"
+  },
+  "indicatorOverrides": {
+    "treasury": {
+      "description": "国库可动用的现金。财政赤字先消耗国库，低于安全线时发行公债；公债卖不出去的部分由法兰西银行垫款，也就是增发银行券。"
+    },
+    "debt": {
+      "description": "国家债务存量：年金公债与浮动债务。新增借款与银行垫款会增加债务。"
+    },
+    "revenue": {
+      "description": "上月财政收入：四项直接税、登记与印花税、间接税与关税，以及烟草专卖、邮政与国有林收入。征税效率取决于行政能力与官员的配合。"
+    },
+    "expenditure": {
+      "description": "上月财政支出：行政与司法、陆海军、退休金、公共救济、政策项目与公债利息。"
+    },
+    "industrialOutput": {
+      "unit": "1847年=100",
+      "max": 200,
+      "description": "工业产出相对于1847年的水平。二月革命后订单与商业信用中断，许多工场停工。受需求、生产潜力、工人骚动与投资信心影响。"
+    },
+    "potentialOutput": {
+      "unit": "1847年=100",
+      "max": 200,
+      "description": "需求充足时工业可以达到的产出水平。随铁路、信贷与投资逐步提高。"
+    },
+    "unemployment": {
+      "description": "城乡劳动力中失业与半失业者的比例。巴黎许多行业半数工人失业。主要由产出缺口决定，国家工场与公共工程可以直接吸收失业者。"
+    },
+    "inflation": {
+      "description": "物价月度变化率（界面同时显示年化值），负数表示物价下跌。1848年的问题不是物价飞涨，而是物价下跌：农民卖不出好价钱，工场主卖不出货。银行垫款会推高物价。"
+    },
+    "priceLevel": {
+      "unit": "1848年2月=100",
+      "description": "批发物价指数。"
+    },
+    "wageIndex": {
+      "unit": "1848年2月=100"
+    },
+    "moneySupply": {
+      "unit": "1848年2月=100",
+      "description": "流通中的金银与银行券。法兰西银行垫款使其增长。"
+    },
+    "realMoney": {
+      "min": 100,
+      "description": "按法郎计的流通货币价值。人们对前途没有信心时，会把金银藏起来。"
+    },
+    "currencyCredibility": {
+      "name": "国家信用",
+      "short": "信用",
+      "description": "市场对国家公债（年金）与法兰西银行券的信心。决定公债发行能力。三月的挤兑与年金价格暴跌使它跌到谷底；持续垫款与赤字会继续侵蚀它，秩序与预算平衡会让它恢复。"
+    },
+    "foodSupply": {
+      "description": "粮食供应水平（100=充足）。1847年丰收之后粮价低廉，城市不缺面包；问题在于农民卖不出好价钱。"
+    },
+    "reparations": {
+      "visible": false
+    },
+    "foreignAid": {
+      "visible": false
+    },
+    "challenger": {
+      "name": "路易-拿破仑的声望",
+      "short": "亲王",
+      "visible": true,
+      "description": "假如现在举行总统选举，路易-拿破仑·波拿巴（拿破仑一世之侄）预计能拿到的选票比例。他在六月补选中复出之后，农民的不满、街头的动荡、政府的软弱都会为他造势。12月总统选举时，得票过半他就直接当选；不足半数但超过约四成，由国民议会在候选人中选出总统。"
+    },
+    "strikeIntensity": {
+      "name": "工人骚动",
+      "short": "骚动",
+      "description": "巴黎工人的罢工、请愿与俱乐部集会的激烈程度。取决于工人的支持度、组织与激进程度。"
+    },
+    "demobilization": {
+      "description": "被遣散、尚未找到工作的国家工场工人对失业率的额外压力。"
+    },
+    "recovery": {
+      "name": "工商业信用恢复",
+      "description": "二月革命后中断的商业信用与订单的恢复程度（0-1）。社会稳定时恢复得快。"
+    },
+    "legitimacy": {
+      "description": "民众对共和政府的认可。受各阶层支持、共和制度、经济表现与社会秩序影响。决定政治资本收入。"
+    },
+    "internationalRelations": {
+      "name": "列强关系",
+      "short": "列强",
+      "description": "与英、俄、奥、普等列强的关系。负值代表敌视乃至干涉的危险，正值代表承认与合作。影响出口、借款与边境安全。"
+    },
+    "politicalCapital": {
+      "description": "推行政策和处理公文所需的政治筹码。每月按合法性、议会支持和稳定度获得，有上限，不能无限积累。"
+    },
+    "parliamentSupport": {
+      "name": "议会支持率",
+      "description": "四月选举之前，是临时政府在巴黎各派与各部门中的支持；之后是国民议会中支持政府的议员比例。低于50%时，需要议会批准的政策只能以政府法令推行。选举时按各阶层支持度重新计算。"
+    },
+    "democraticNorms": {
+      "name": "共和制度巩固度",
+      "short": "共和",
+      "description": "普选、议会、法治与公民自由的巩固程度。戒严、俱乐部与报刊管制、限制普选与推迟选举会削弱它；如期选举与稳定的宪政运作会巩固它。"
+    }
+  },
+  "initialState": {
+    "treasury": 40,
+    "debt": 5200,
+    "revenue": 110,
+    "expenditure": 118,
+    "industrialOutput": 72,
+    "potentialOutput": 98,
+    "unemployment": 15,
+    "inflation": -0.4,
+    "expectedInflation": -0.2,
+    "priceLevel": 100,
+    "wageIndex": 100,
+    "realMoney": 3000,
+    "moneySupply": 100,
+    "currencyCredibility": 30,
+    "foodSupply": 100,
+    "reparations": 0,
+    "foreignAid": 0,
+    "challenger": 8,
+    "strikeIntensity": 30,
+    "demobilization": 0,
+    "recovery": 0.25,
+    "stability": 32,
+    "legitimacy": 60,
+    "adminCapacity": 46,
+    "internationalRelations": 0,
+    "politicalCapital": 6,
+    "parliamentSupport": 62,
+    "democraticNorms": 40
+  },
+  "initialFlags": {
+    "surtax_45": 0,
+    "prince_return": 0,
+    "june_repression": 0,
+    "mandate": 0,
+    "bonapartist_plot": 0,
+    "election_postponed": 0
+  },
+  "dynamics": [
+    {
+      "target": "state.challenger",
+      "label": "路易-拿破仑的声望变化",
+      "speed": 0.3,
+      "when": {
+        "var": "flag.prince_return",
+        "gte": 1
+      },
+      "components": [
+        {
+          "label": "拿破仑传奇",
+          "value": 47
+        },
+        {
+          "label": "农民的不满",
+          "var": "faction.farmers.support",
+          "weight": -0.5,
+          "ref": 50,
+          "min": -10,
+          "max": 18
+        },
+        {
+          "label": "工人的怨恨",
+          "var": "faction.workers.support",
+          "weight": -0.15,
+          "ref": 50,
+          "min": -5,
+          "max": 6
+        },
+        {
+          "label": "名流寻找“秩序的保证”",
+          "var": "faction.business.support",
+          "weight": -0.15,
+          "ref": 50,
+          "min": -5,
+          "max": 6
+        },
+        {
+          "label": "动荡与“红色危险”",
+          "var": "state.stability",
+          "weight": -0.25,
+          "ref": 50,
+          "min": -8,
+          "max": 10
+        },
+        {
+          "label": "政府威信",
+          "var": "state.legitimacy",
+          "weight": -0.25,
+          "ref": 50,
+          "min": -8,
+          "max": 8
+        },
+        {
+          "label": "波拿巴派宣传与时事",
+          "var": "lever.challenger",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "economy": {
+    "refOutput": 100,
+    "wageBase": 360,
+    "profitBase": 180,
+    "consumptionBase": 450,
+    "incomeTaxRate": 0.12,
+    "corporateTaxRate": 0.15,
+    "consumptionTaxRate": 0.1,
+    "stateEnterpriseBase": 55,
+    "taxLagMonths": 2,
+    "adminSpending": 40,
+    "militarySpending": 47,
+    "pensionSpending": 5,
+    "socialBaseSpending": 2,
+    "foodSubsidy": 0.3,
+    "interestRateAnnual": 0.07,
+    "treasuryFloor": 15,
+    "bondCapacityBase": 20,
+    "baseMoneyGrowth": 0.002,
+    "moneyDemandElasticity": 4,
+    "moneyAdjustSpeed": 0.35,
+    "potentialMax": 125,
+    "potentialRecovery": 0.004,
+    "naturalUnemployment": 5,
+    "okunCoefficient": 30,
+    "foodBase": 102,
+    "intlEquilibrium": 0,
+    "laborForceMillions": 15,
+    "moneyScale": 0.3
+  },
+  "politics": {
+    "pcBase": 2,
+    "pcCap": 10,
+    "decreePcSurcharge": 2,
+    "baseReformsPerTurn": 1,
+    "revokeCooldown": 4,
+    "maxEventsPerTurn": 3
+  },
+  "scheduledEvents": [
+    {
+      "event": "treasury_crisis",
+      "turn": 1
+    },
+    {
+      "event": "bank_run",
+      "turn": 1
+    },
+    {
+      "event": "manifesto_to_europe",
+      "turn": 1
+    },
+    {
+      "event": "savings_banks",
+      "turn": 2
+    },
+    {
+      "event": "april_16_demonstration",
+      "turn": 2
+    },
+    {
+      "event": "constituent_elections",
+      "turn": 2,
+      "force": true
+    },
+    {
+      "event": "may_15",
+      "turn": 3
+    },
+    {
+      "event": "workshops_crisis",
+      "turn": 3
+    },
+    {
+      "event": "slavery_abolition",
+      "turn": 3
+    },
+    {
+      "event": "june_by_elections",
+      "turn": 4,
+      "force": true
+    },
+    {
+      "event": "insurgents_fate",
+      "turn": 5
+    },
+    {
+      "event": "concordats",
+      "turn": 5
+    },
+    {
+      "event": "inquiry_commission",
+      "turn": 6
+    },
+    {
+      "event": "right_to_work_debate",
+      "turn": 7
+    },
+    {
+      "event": "sept_by_elections",
+      "turn": 7
+    },
+    {
+      "event": "grevy_amendment",
+      "turn": 8,
+      "force": true
+    },
+    {
+      "event": "pope_flight",
+      "turn": 9
+    },
+    {
+      "event": "campaign_1848",
+      "turn": 9
+    },
+    {
+      "event": "presidential_election_1848",
+      "turn": 10,
+      "force": true
+    },
+    {
+      "event": "assembly_dissolution",
+      "turn": 11
+    },
+    {
+      "event": "prince_opposition",
+      "turn": 12
+    },
+    {
+      "event": "roman_question",
+      "turn": 13
+    },
+    {
+      "event": "bourges_trial",
+      "turn": 14
+    },
+    {
+      "event": "legislative_elections_1849",
+      "turn": 15,
+      "force": true
+    },
+    {
+      "event": "cholera_1849",
+      "turn": 16
+    },
+    {
+      "event": "ministry_conflict",
+      "turn": 21
+    },
+    {
+      "event": "red_by_elections",
+      "turn": 25
+    },
+    {
+      "event": "electoral_law_1850",
+      "turn": 27,
+      "force": true
+    },
+    {
+      "event": "press_law_1850",
+      "turn": 29
+    },
+    {
+      "event": "changarnier_command",
+      "turn": 32
+    },
+    {
+      "event": "monarchist_fusion",
+      "turn": 35
+    },
+    {
+      "event": "revision_campaign",
+      "turn": 38
+    },
+    {
+      "event": "revision_vote",
+      "turn": 41
+    },
+    {
+      "event": "southern_societies",
+      "turn": 44
+    },
+    {
+      "event": "questeurs_proposal",
+      "turn": 45
+    },
+    {
+      "event": "succession_1852",
+      "turn": 48
+    },
+    {
+      "event": "elections_1852",
+      "turn": 51,
+      "force": true
+    }
+  ],
+  "crisisRules": [
+    {
+      "id": "legitimacy_collapse",
+      "name": "政府倒台危机",
+      "condition": {
+        "var": "state.legitimacy",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.legitimacy",
+        "lt": 25
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "民众对政府的信任跌入谷底。若持续{remaining}个月，政府将被迫辞职。",
+      "advice": "解决民众最关心的问题：就业、税负与秩序；争取农民和小资产者的支持。"
+    },
+    {
+      "id": "assembly_revolt",
+      "name": "议会造反",
+      "condition": {
+        "var": "state.parliamentSupport",
+        "lt": 30
+      },
+      "warnCondition": {
+        "var": "state.parliamentSupport",
+        "lt": 42
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "议会多数已经与政府决裂，正在准备另立行政首脑。若持续{remaining}个月，政府将被议会推翻。",
+      "advice": "拉拢温和派议员，提高政府在各阶层中的支持度；避免以法令绕过议会。"
+    },
+    {
+      "id": "bankruptcy",
+      "name": "国家破产",
+      "condition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 12
+          },
+          {
+            "var": "state.inflation",
+            "gt": 6
+          }
+        ]
+      },
+      "warnCondition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 20
+          },
+          {
+            "var": "state.inflation",
+            "gt": 3
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "state_bankruptcy",
+      "warning": "公债无人问津，银行券开始折价。若持续{remaining}个月，国家将无力偿债。",
+      "advice": "停止银行垫款、压缩赤字；恢复秩序，让名流重新买进年金。"
+    },
+    {
+      "id": "civil_war",
+      "name": "社会战争",
+      "condition": {
+        "var": "state.stability",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.stability",
+        "lt": 22
+      },
+      "turnsToTrigger": 3,
+      "ending": "red_insurrection",
+      "warning": "巴黎的街垒一夜之间又竖了起来，外省也在骚动。若持续{remaining}个月，共和国将陷入内战。",
+      "advice": "回应工人的就业诉求，同时稳住国民自卫军；必要时以法律而非枪炮维持秩序。"
+    },
+    {
+      "id": "military_takeover",
+      "name": "军事政变",
+      "condition": {
+        "var": "derived.coupRisk",
+        "gt": 80
+      },
+      "warnCondition": {
+        "var": "derived.coupRisk",
+        "gt": 60
+      },
+      "turnsToTrigger": 2,
+      "ending": "coup_dictatorship",
+      "warning": "将领们在密谋，巴黎驻军频繁调动。若持续{remaining}个月，军队将接管政权。",
+      "advice": "撤换可疑的将领，恢复社会秩序，削弱波拿巴派的声势。"
+    }
+  ],
+  "policyCategories": [
+    {
+      "id": "economy",
+      "name": "经济"
+    },
+    {
+      "id": "fiscal",
+      "name": "财政税收"
+    },
+    {
+      "id": "monetary",
+      "name": "货币与信用"
+    },
+    {
+      "id": "agriculture",
+      "name": "农业"
+    },
+    {
+      "id": "social",
+      "name": "社会与劳工"
+    },
+    {
+      "id": "order",
+      "name": "军队与治安"
+    },
+    {
+      "id": "diplomacy",
+      "name": "外交"
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "id": "korea1960",
+  "name": "共和国的黎明",
+  "subtitle": "大韩民国 · 1960—1964",
+  "country": "大韩民国",
+  "description": "1960年4月，学生与市民推翻了李承晚的十二年统治。六月修宪改行内阁制，七月大选民主党大胜。新政府继承了一个贫穷的国家：人均收入不到一百美元，城市里到处是失业者，农村每到春天就断粮，财政的四成靠美国援助；六十万大军里，晋升无望的年轻军官正在串联。",
+  "startYear": 1960,
+  "startMonth": 8,
+  "maxTurns": 48,
+  "defaultMode": "short",
+  "modes": [
+    {
+      "id": "short",
+      "name": "短局",
+      "label": "短局 · 18 个月",
+      "maxTurns": 18,
+      "subtitle": "大韩民国 · 1960—1962",
+      "goal": "你将以内阁总理的身份，从1960年8月组阁开始，直到1962年1月的预算与内阁信任表决。",
+      "finale": "最后一个月是预算与内阁信任表决：议员们看各自选区的民意站队，决定内阁能否继续执政。",
+      "endTitle": "1962年内阁信任表决"
+    },
+    {
+      "id": "full",
+      "name": "完整",
+      "label": "完整 · 48 个月",
+      "maxTurns": 48,
+      "subtitle": "大韩民国 · 1960—1964",
+      "goal": "你将以内阁总理的身份，从1960年8月组阁开始，直到1964年7月的第六届民议院选举。",
+      "finale": "最后一个月是民议院选举：各阶层对政府的支持，决定执政党能保住多少席位。",
+      "endTitle": "1964年民议院选举",
+      "endingOverrides": {
+        "stable_democracy": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "state.democraticNorms",
+                "gte": 66
+              },
+              {
+                "var": "state.stability",
+                "gte": 58
+              },
+              {
+                "var": "state.legitimacy",
+                "gte": 56
+              },
+              {
+                "var": "state.parliamentSupport",
+                "gte": 55
+              },
+              {
+                "var": "state.inflation",
+                "lt": 2
+              },
+              {
+                "var": "state.industrialOutput",
+                "gte": 125
+              },
+              {
+                "var": "derived.coupRisk",
+                "lt": 40
+              }
+            ]
+          }
+        },
+        "prosperous_divided": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "state.industrialOutput",
+                "gte": 130
+              },
+              {
+                "var": "state.unemployment",
+                "lt": 9
+              },
+              {
+                "any": [
+                  {
+                    "var": "state.stability",
+                    "lt": 55
+                  },
+                  {
+                    "var": "state.parliamentSupport",
+                    "lt": 52
+                  },
+                  {
+                    "var": "state.legitimacy",
+                    "lt": 50
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "farmers_republic": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "faction.farmers.support",
+                "gte": 62
+              },
+              {
+                "var": "faction.workers.support",
+                "gte": 52
+              },
+              {
+                "var": "state.democraticNorms",
+                "gte": 55
+              },
+              {
+                "var": "state.foodSupply",
+                "gte": 85
+              },
+              {
+                "any": [
+                  {
+                    "var": "policy.farm_debt_relief.active",
+                    "eq": 1
+                  },
+                  {
+                    "var": "policy.rice_price_support.active",
+                    "eq": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "newspaperName": "汉城日报",
+  "currencyName": "美元",
+  "newspaperPrice": { "base": 30, "unit": "圜" },
+  "terms": {
+    "office": "总理府",
+    "memoHeader": "机密 · 呈总理阅",
+    "guideTitle": "总理就职须知",
+    "decree": "紧急命令",
+    "parliament": "国会",
+    "rev.incomeTax": "所得税",
+    "rev.corporateTax": "法人税",
+    "rev.consumptionTax": "间接税与关税",
+    "rev.stateEnterprises": "国营企业与专卖收入",
+    "rev.foreignAid": "美援对等资金",
+    "exp.administration": "行政开支",
+    "exp.military": "国防费",
+    "exp.pensions": "军人援护与遗属补助",
+    "exp.social": "社会救济",
+    "exp.foodSubsidy": "粮食补贴",
+    "exp.programs": "政策项目",
+    "exp.interest": "国债利息",
+    "exp.reparations": "",
+    "pi.money": "货币增发（银行垫款）",
+    "pi.demand": "货币需求变化（抛售/囤积圜）",
+    "pi.reparations": "",
+    "util.recovery": "战后复兴进度",
+    "util.exportFx": "",
+    "util.reparations": "",
+    "util.hyperinflation": "物价飞涨的混乱",
+    "util.aid": "援助物资与原料进口",
+    "util.export": "出口（对美关系与出口政策）",
+    "food.blockade": "",
+    "food.import": "商业进口（对美关系）",
+    "food.aid": "美国剩余农产品（援助粮）",
+    "food.paperMoney": "农民拒收贬值的圜",
+    "food.season": "季节（春荒与秋收）",
+    "aid.trend": "美国援助逐年缩减",
+    "u.structural": "结构性失业与农村剩余劳动力",
+    "u.demob": "未安置的复员军人",
+    "behavior.middle": "学生运动激进化",
+    "behavior.military": "少壮派军官串联",
+    "behavior.bureaucracy": "官僚与警察消极怠工",
+    "economy.unitNote": "金额单位：美元（1960年价格，按官方汇率折算）",
+    "economy.indexNote": "通货膨胀以月率表示（括号内为年化）。物价、货币与工资指数以 1960 年 8 月为 100。",
+    "guide.factions": "农民、城市劳工、学生与市民、企业家、军队、官僚与警察各有诉求。他们的支持度决定国会支持和政变风险；越激进的群体越可能上街、罢工或密谋。讨好一方，往往就会得罪另一方。",
+    "guide.economy": "收入的一大块是美国援助，而且逐年缩减；对美关系变坏，还会缩得更快。收入不够时政府先借债，借不到就让银行垫款——那会推高物价。"
+  },
+  "guide": {
+    "mission": "你接手了一个刚刚经历革命、贫穷而动荡的共和国。带领它走完 {months} 个月，撑到 {endYear}年{endMonth}月。",
+    "pressures": [
+      ["钱", "国库空虚，四成收入靠美援。春天农村断粮，城市到处是失业者。"],
+      ["人", "学生要清算旧政权，官僚、警察和企业家怕被清算。"],
+      ["枪", "六十万大军里，晋升无望的年轻军官正在串联。"]
+    ],
+    "redLinesTitle": "五条红线",
+    "redLines": "内阁倒台、国会不信任、经济崩溃、第二次革命、军事政变——任何一条持续越线数月，共和国就会提前覆灭。"
+  },
+  "indicatorOverrides": {
+    "treasury": { "description": "中央政府可动用的现金。财政赤字先消耗国库，低于安全线时发行国债；国债卖不出去的部分由韩国银行垫款，也就是增发货币。" },
+    "debt": { "description": "政府债务存量（折合美元）。新增借款与银行垫款会增加债务；通货膨胀会稀释以圜计价的旧债。" },
+    "revenue": { "description": "上月财政收入：所得税、法人税、间接税与关税、国营企业收入，以及美援物资在国内出售所得的对等资金。征税效率取决于行政能力。" },
+    "expenditure": { "description": "上月财政支出：行政、国防、军人援护、社会救济、政策项目与国债利息。" },
+    "industrialOutput": { "unit": "1960年=100", "max": 300, "description": "工业产出相对于1960年的水平。受总需求、生产潜力、罢工、粮食、援助物资与投资信心影响。" },
+    "potentialOutput": { "unit": "1960年=100", "max": 300, "description": "需求充足时工业可以达到的产出水平。随投资、电力与基础设施建设逐步提高。" },
+    "unemployment": { "description": "劳动力中失业与半失业者的比例。主要由产出缺口决定，复员军人、公共工程等也有直接影响。" },
+    "inflation": { "description": "物价月度上涨率（界面同时显示年化值）。银行垫款、货币需求下降、粮食短缺与工资压力都会推高通胀。" },
+    "priceLevel": { "unit": "1960年8月=100", "description": "国内批发物价指数。" },
+    "wageIndex": { "unit": "1960年8月=100" },
+    "moneySupply": { "unit": "1960年8月=100", "description": "名义货币供应量。银行垫款使其增长。" },
+    "realMoney": { "min": 1, "description": "按美元折算的流通货币价值。通胀预期上升时，公众抛售圜，实际货币存量萎缩。" },
+    "currencyCredibility": { "name": "圜的信用", "description": "公众与市场对圜的信心。决定国债发行能力与货币需求。持续垫款与高通胀会侵蚀信用。" },
+    "foodSupply": { "description": "粮食供应水平（100=充足）。受收成季节（三到五月青黄不接的春荒）、农民配合程度、美国援助粮与进口影响。" },
+    "reparations": { "visible": false },
+    "foreignAid": { "name": "美国援助", "short": "美援", "visible": true, "description": "每月到账的美国经济援助。援助物资在国内出售所得（对等资金）计入财政收入，同时带来剩余农产品与工业原料。美国正逐年削减无偿援助（每月到账额每年约减少150万美元）；对美关系变坏、拒绝美方要求，还会缩得更快。" },
+    "demobilization": { "description": "尚未安置的复员军人对失业率的额外压力。" },
+    "recovery": { "name": "战后复兴进度", "description": "朝鲜战争后工厂、铁路与电力的恢复进度（0-1）。" },
+    "legitimacy": { "description": "民众对民主党政府的认可。受各阶层支持、民主制度、经济表现与清算旧政权的进展影响。决定政治资本收入。" },
+    "internationalRelations": { "name": "对美关系", "short": "对美", "description": "与美国的关系。负值代表敌对，正值代表合作。影响援助数额、援助粮、贷款，以及驻韩美军对政局的态度。" },
+    "politicalCapital": { "description": "推行政策和处理公文所需的政治筹码。每月按合法性、国会支持和稳定度获得，有上限，不能无限积累。" },
+    "parliamentSupport": { "name": "国会支持率", "description": "执政党在民议院中所占席位比例（含合作的无党派议员）。低于50%时，需要国会批准的政策只能以紧急命令推行。信任表决与选举时按各阶层支持度重新计算。" },
+    "democraticNorms": { "description": "议会民主、法治与公民权利的巩固程度。溯及既往的特别法、示威规制与镇压会削弱它；稳定的宪政运作会巩固它。" }
+  },
+  "initialState": {
+    "treasury": 30,
+    "debt": 300,
+    "revenue": 34,
+    "expenditure": 37,
+    "industrialOutput": 100,
+    "potentialOutput": 108,
+    "unemployment": 12,
+    "inflation": 1.0,
+    "expectedInflation": 1.0,
+    "priceLevel": 100,
+    "wageIndex": 100,
+    "realMoney": 300,
+    "moneySupply": 100,
+    "currencyCredibility": 50,
+    "foodSupply": 88,
+    "reparations": 0,
+    "foreignAid": 18,
+    "strikeIntensity": 18,
+    "demobilization": 0.5,
+    "recovery": 0.8,
+    "stability": 40,
+    "legitimacy": 55,
+    "adminCapacity": 40,
+    "internationalRelations": 35,
+    "politicalCapital": 6,
+    "parliamentSupport": 52,
+    "democraticNorms": 55
+  },
+  "initialFlags": {
+    "coup_plot": 0,
+    "dp_split": 0,
+    "special_laws": 0,
+    "troop_cut": 0,
+    "unification_movement": 0,
+    "election_postponed": 0
+  },
+  "economy": {
+    "refOutput": 100,
+    "wageBase": 70,
+    "profitBase": 40,
+    "consumptionBase": 130,
+    "incomeTaxRate": 0.06,
+    "corporateTaxRate": 0.12,
+    "consumptionTaxRate": 0.1,
+    "stateEnterpriseBase": 4,
+    "taxLagMonths": 2,
+    "adminSpending": 11,
+    "militarySpending": 17,
+    "pensionSpending": 4,
+    "socialBaseSpending": 2,
+    "foodSubsidy": 1.5,
+    "interestRateAnnual": 0.06,
+    "treasuryFloor": 5,
+    "bondCapacityBase": 3,
+    "baseMoneyGrowth": 0.009,
+    "moneyDemandElasticity": 4,
+    "moneyAdjustSpeed": 0.35,
+    "potentialMax": 150,
+    "potentialRecovery": 0.004,
+    "naturalUnemployment": 7,
+    "okunCoefficient": 25,
+    "foodBase": 84,
+    "intlEquilibrium": 30,
+    "laborForceMillions": 9,
+    "moneyScale": 0.04,
+    "season": [-1, -3, -7, -10, -8, 1, 1, 0, 1, 6, 5, 2],
+    "aidFoodFactor": 0.3,
+    "aidOutputFactor": 0.0033,
+    "aidTrend": -0.12,
+    "aidFloor": 8
+  },
+  "politics": {
+    "pcBase": 2,
+    "pcCap": 10,
+    "decreePcSurcharge": 2,
+    "baseReformsPerTurn": 1,
+    "revokeCooldown": 4,
+    "maxEventsPerTurn": 3
+  },
+  "scheduledEvents": [
+    { "event": "cabinet_formation", "turn": 1 },
+    { "event": "sixteen_colonels", "turn": 2 },
+    { "event": "new_life_movement", "turn": 2 },
+    { "event": "assembly_stormed", "turn": 3 },
+    { "event": "japan_talks_open", "turn": 3 },
+    { "event": "local_elections", "turn": 5 },
+    { "event": "exchange_rate_reform", "turn": 6 },
+    { "event": "us_new_administration", "turn": 6 },
+    { "event": "aid_agreement", "turn": 7 },
+    { "event": "dp_split_event", "turn": 7 },
+    { "event": "two_evil_laws", "turn": 8 },
+    { "event": "unification_rally", "turn": 10 },
+    { "event": "budget_confidence_vote", "turn": 18 },
+    { "event": "currency_reform", "turn": 23 },
+    { "event": "senate_election_1963", "turn": 37 },
+    { "event": "japan_treaty_protests", "turn": 44 },
+    { "event": "vietnam_request", "turn": 46 },
+    { "event": "general_election_1964", "turn": 48 }
+  ],
+  "crisisRules": [
+    {
+      "id": "legitimacy_collapse",
+      "name": "内阁倒台危机",
+      "condition": { "var": "state.legitimacy", "lt": 12 },
+      "warnCondition": { "var": "state.legitimacy", "lt": 25 },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "民众对内阁的信任跌入谷底。若持续{remaining}个月，内阁将被迫总辞。",
+      "advice": "解决民众最关心的问题：粮食、就业与物价；回应学生对清算旧政权的要求。"
+    },
+    {
+      "id": "no_confidence",
+      "name": "国会不信任危机",
+      "condition": { "var": "state.parliamentSupport", "lt": 35 },
+      "warnCondition": { "var": "state.parliamentSupport", "lt": 45 },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "执政党在民议院已失去多数，在野党正在准备不信任案。若持续{remaining}个月，内阁将倒台。",
+      "advice": "拉拢党内另一派与无党派议员；提高政府在各阶层中的支持度。"
+    },
+    {
+      "id": "economic_collapse",
+      "name": "粮荒与物价失控",
+      "condition": { "any": [ { "var": "state.foodSupply", "lt": 50 }, { "var": "state.inflation", "gt": 8 } ] },
+      "warnCondition": { "any": [ { "var": "state.foodSupply", "lt": 62 }, { "var": "state.inflation", "gt": 4 } ] },
+      "turnsToTrigger": 3,
+      "ending": "fiscal_collapse",
+      "warning": "粮食断档或物价失控，城乡都在挨饿。若持续{remaining}个月，经济将全面崩溃。",
+      "advice": "争取美国援助粮、停止银行垫款、稳住农民的交售意愿。"
+    },
+    {
+      "id": "second_revolution",
+      "name": "第二次革命",
+      "condition": { "var": "state.stability", "lt": 12 },
+      "warnCondition": { "var": "state.stability", "lt": 22 },
+      "turnsToTrigger": 3,
+      "ending": "turmoil",
+      "warning": "示威此起彼伏，街头失去控制。若持续{remaining}个月，四月革命的一幕将再次上演。",
+      "advice": "回应学生与劳工的核心诉求，恢复警察的执法能力；必要时以法律而非枪口维持秩序。"
+    },
+    {
+      "id": "military_takeover",
+      "name": "军事政变",
+      "condition": { "var": "derived.coupRisk", "gt": 80 },
+      "warnCondition": { "var": "derived.coupRisk", "gt": 60 },
+      "turnsToTrigger": 2,
+      "ending": "coup_dictatorship",
+      "warning": "军中密谋已经公开化，部队调动频繁。若持续{remaining}个月，军队将接管政权。",
+      "advice": "整肃或调离密谋军官、改善军人待遇、恢复社会秩序，并争取驻韩美军司令部的支持。"
+    }
+  ],
+  "policyCategories": [
+    { "id": "economy", "name": "经济" },
+    { "id": "fiscal", "name": "财政税收" },
+    { "id": "monetary", "name": "货币" },
+    { "id": "agriculture", "name": "农业" },
+    { "id": "social", "name": "社会" },
+    { "id": "order", "name": "军队与治安" },
+    { "id": "diplomacy", "name": "外交" }
+  ]
+}

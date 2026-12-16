@@ -1,0 +1,1033 @@
+{
+  "policies": [
+    {
+      "id": "national_workshops",
+      "name": "国家工场",
+      "brief": ["直接吸收巴黎失业者", "外省纳税人反感，仓促关停可能激化矛盾"],
+      "category": "economy",
+      "description": "为兑现“劳动权”而开办：失业者登记后编成班组，在巴黎周边平整土地、修路植树，有活干时日薪2法郎，没活干时也发1法郎。登记人数增长得比可做的工作快得多。（历史：1848年2月27日设立，到六月登记人数约11.5万）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 1,
+      "revokePcCost": 2,
+      "requiresParliament": false,
+      "levers": {
+        "spending.publicWorks": 4.5,
+        "jobs": -2.5,
+        "demand": 0.01
+      },
+      "onRevoke": [
+        {
+          "target": "flag.workshops_closed",
+          "set": 1
+        },
+        {
+          "target": "state.demobilization",
+          "add": 3,
+          "label": "被遣散的国家工场工人"
+        },
+        {
+          "type": "if",
+          "condition": {
+            "var": "faction.workers.radicalism",
+            "gte": 45
+          },
+          "effects": [
+            {
+              "type": "schedule",
+              "event": "june_days",
+              "delay": 1,
+              "chance": 0.85
+            }
+          ],
+          "otherwise": [
+            {
+              "type": "schedule",
+              "event": "june_days",
+              "delay": 1,
+              "chance": 0.4
+            }
+          ]
+        }
+      ],
+      "factionReactions": {
+        "workers": 10,
+        "business": -8,
+        "middle": -4,
+        "farmers": -4
+      },
+      "sideEffects": [
+        "开局即在实施：每月约450万法郎，直接吸收巴黎的失业者",
+        "名流、小资产者与外省农民视之为“拿纳税人的钱养懒汉”",
+        "撤销即“解散国家工场”：被遣散者推高失业，并且很可能引发工人起义"
+      ],
+      "summary": {
+        "immediate": [
+          "开局已在实施，不必再次颁布",
+          "撤销即解散国家工场：被遣散的工人涌入劳动力市场，失业率随之回升"
+        ],
+        "ongoing": [
+          "每月支出约450万法郎",
+          "直接吸收失业者，失业率明显下降",
+          "工人支持；名流、小资产者与农民反感"
+        ],
+        "longTerm": [
+          "警告：解散国家工场可能引发起义——工人激进程度达到45时，下个月爆发六月起义的可能约为85%，低于45时约为40%",
+          "较稳妥的做法是先以计件的铁路与公共工程接住失业者，等工人情绪平静下来再解散"
+        ]
+      },
+      "news": {
+        "headline": "政府重开国家工场",
+        "body": "政府宣布重新开办国家工场，失业者登记后即可领取日薪。工人区一片欢迎；名流们的报纸则抱怨，共和国又要拿纳税人的钱“养懒汉”。"
+      }
+    },
+    {
+      "id": "railway_works",
+      "name": "铁路与公共工程（计件）",
+      "brief": ["创造岗位，逐步扩大运力", "计件劳动难以安置部分手工业者"],
+      "category": "economy",
+      "description": "由国家拨款续建二月以后因资金中断而停工的铁路干线、运河与道路，由工程师管理、按完成的土方计酬，取代“无工可做也领日薪”的救济。（历史：六月以后，政府以拨款续建铁路与公共工程吸收失业者）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.publicWorks": 6,
+        "jobs": -2,
+        "potentialGrowth": 0.04,
+        "demand": 0.01
+      },
+      "factionReactions": {
+        "workers": 5,
+        "business": 3,
+        "farmers": 2
+      },
+      "sideEffects": [
+        "每月支出约600万法郎，比国家工场更贵",
+        "计件的土方活要靠力气，不少手工业工匠吃不消",
+        "撤销后工地停工，岗位随即消失"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "工人、名流与农民都能接受"
+        ],
+        "ongoing": [
+          "1个月后开工：每月支出约600万法郎",
+          "直接雇用失业者，失业率下降",
+          "铁路与运河逐段完工，生产潜力增长加快"
+        ],
+        "longTerm": [
+          "与国家工场同时实施，可以为将来解散工场预先准备好去处"
+        ]
+      },
+      "news": {
+        "headline": "国家拨款续建铁路干线",
+        "body": "国民议会通过拨款，续建停工的铁路、运河与道路，工人按完成的土方计酬。工地上的工程师说，这一回是真正的工作；也有工匠抱怨，挖土的活不是人人干得了。"
+      }
+    },
+    {
+      "id": "railway_nationalization",
+      "name": "铁路收归国有",
+      "brief": ["国库获得铁路营业收入", "赎买成本高，私人投资信心下降"],
+      "category": "economy",
+      "description": "以年金公债赎买各铁路公司的特许权，由国家统一经营现有线路、修建干线，规定票价与运价，营业收入归国库。（历史：1848年5月执行委员会提出收购全部铁路，因议会反对与六月起义而搁置）",
+      "pcCost": 4,
+      "upfrontCost": 30,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 12,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "levers": {
+        "spending.other": 3,
+        "potentialGrowth": 0.05,
+        "enterpriseIncome": 2
+      },
+      "factionReactions": {
+        "business": -14,
+        "workers": 6
+      },
+      "sideEffects": [
+        "前期支付3000万法郎赎买款",
+        "名流视之为对私有财产的侵犯，投资信心下降",
+        "撤销即重新出让给私营公司，前期投入无法收回"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "支付3000万法郎前期赎买款",
+          "名流强烈反对，工人欢迎"
+        ],
+        "ongoing": [
+          "2个月后完成接管：每月支付赎买年金与续建费用约300万法郎",
+          "铁路营业收入每月约200万法郎归国库",
+          "国家统一修建干线，生产潜力增长加快"
+        ],
+        "longTerm": [
+          "全国铁路连成一体，长期提高工业的生产潜力"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布赎买铁路",
+        "body": "政府将以年金公债赎买各铁路公司的特许权，由国家统一经营。工人报纸称之为“国家的财富归国家”；交易所里一片哗然，银行家们警告这是“通往社会主义的第一步”。"
+      }
+    },
+    {
+      "id": "discount_banks",
+      "name": "国家贴现所",
+      "brief": ["恢复商业信贷，帮助商号周转", "国库出资担保，工农直接受益有限"],
+      "category": "monetary",
+      "description": "在巴黎与各工商业城市设立由国家、市镇和商人共同出资担保的贴现所，为找不到银行贴现的小商号兑现票据，阻止倒闭像链条一样蔓延。（历史：1848年3月7日临时政府下令设立，巴黎贴现所后来发展为一家大银行）",
+      "pcCost": 2,
+      "upfrontCost": 8,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "credibility": 0.2,
+        "investment": 0.5,
+        "demand": 0.01
+      },
+      "factionReactions": {
+        "middle": 8,
+        "business": 4
+      },
+      "sideEffects": [
+        "前期由国库认缴800万法郎担保资本",
+        "主要惠及店主与小商号，对工人与农民帮助不大"
+      ],
+      "summary": {
+        "immediate": [
+          "国库认缴800万法郎担保资本",
+          "小资产者与名流欢迎"
+        ],
+        "ongoing": [
+          "1个月后开业：商业信用恢复，国家信用每月缓慢回升",
+          "投资信心增强，工场订单回升"
+        ],
+        "longTerm": [
+          "票据重新流通，商号倒闭潮逐步平息"
+        ]
+      },
+      "news": {
+        "headline": "国家贴现所开门营业",
+        "body": "巴黎贴现所今日开业，门前挤满了拿着票据的店主与作坊主。一位布商说，只要票据能贴现，他就不必解雇伙计。"
+      }
+    },
+    {
+      "id": "bank_advances",
+      "name": "法兰西银行垫款",
+      "brief": ["补充国库，缓和物价下跌", "国家信用下降，过量垫款可能推高物价"],
+      "category": "monetary",
+      "description": "由法兰西银行按月向国库垫款，实际上就是增发银行券来弥补赤字。它比加税快，也不必经过议会；代价是公债与银行券的信用一点点流失。（历史：1848年法兰西银行向国家提供了约1.5亿法郎的借款）",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 2,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "moneyCredit": 6
+      },
+      "ongoing": [
+        {
+          "target": "state.currencyCredibility",
+          "add": -0.3,
+          "label": "银行垫款侵蚀国家信用"
+        }
+      ],
+      "factionReactions": {
+        "business": -4
+      },
+      "sideEffects": [
+        "每月向国库提供约600万法郎，计入国家债务",
+        "银行券增多，物价下跌会放缓，过量时转为上涨",
+        "国家信用每月下降，跌破12即有国家破产之虞"
+      ],
+      "summary": {
+        "immediate": [
+          "不需要议会批准，立即生效"
+        ],
+        "ongoing": [
+          "每月为国库增加约600万法郎",
+          "国家信用每月下降",
+          "流通的货币增多，缓解物价下跌"
+        ],
+        "longTerm": [
+          "长期依赖垫款，年金与银行券将失去信用，可能触发“国家破产”红线"
+        ]
+      },
+      "news": {
+        "headline": "法兰西银行同意向国库垫款",
+        "body": "据悉，政府与法兰西银行达成协议，由银行按月向国库垫款。交易所里有人担心，银行券会重蹈大革命时期指券的覆辙。"
+      }
+    },
+    {
+      "id": "algeria_colonies",
+      "name": "阿尔及利亚农业移民",
+      "brief": ["缓解巴黎失业与社会紧张", "移民难以适应当地气候与农活"],
+      "category": "economy",
+      "description": "由国家出资，把巴黎的失业工人连同家属送往阿尔及利亚，分给土地、房屋、种子与农具，在军官管理下建立农业移民村。（历史：1848年9月议会拨款5000万法郎，上万名巴黎人分批乘船南下）",
+      "pcCost": 2,
+      "upfrontCost": 10,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.other": 1.5,
+        "jobs": -0.8,
+        "stability": 1.5,
+        "radicalism.workers": -3
+      },
+      "factionReactions": {
+        "military": 3,
+        "workers": -3
+      },
+      "sideEffects": [
+        "前期投入1000万法郎，此后每月约150万法郎",
+        "移民村由军官管理，许多人不适应气候与农活，工人视之为“变相流放”",
+        "最不安分的失业者离开了巴黎，郊区的情绪略有缓和"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "支付1000万法郎前期费用"
+        ],
+        "ongoing": [
+          "2个月后第一批移民启程：每月支出约150万法郎",
+          "失业略降，巴黎的社会秩序略有改善",
+          "工人激进程度下降"
+        ],
+        "longTerm": [
+          "军方乐见殖民地扩大，工人则心怀不满"
+        ]
+      },
+      "news": {
+        "headline": "第一批移民启程前往阿尔及利亚",
+        "body": "载着巴黎移民的驳船沿运河南下，岸边的人们唱着《马赛曲》送行。他们将在阿尔及利亚领到土地与农具；有人憧憬新的生活，也有人说这是体面的流放。"
+      }
+    },
+    {
+      "id": "progressive_tax",
+      "name": "累进所得税",
+      "brief": ["增加直接税收入", "投资信心下降，亲王可能借机拉票"],
+      "category": "fiscal",
+      "description": "按收入高低分级征收所得税，小额收入免征，收入越高税率越高，以富人多缴代替向全体纳税人加征附加税。（历史：1848年议会多次辩论所得税提案，均未通过；法国直到1914年才开征所得税）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "incomeTaxRate": 0.03,
+        "challenger": 1
+      },
+      "factionReactions": {
+        "business": -15,
+        "middle": -6,
+        "workers": 8,
+        "farmers": 3
+      },
+      "sideEffects": [
+        "名流强烈反对，投资信心下降",
+        "小资产者担心自己也在征收之列",
+        "秩序派报纸把它说成“分产”的第一步，为亲王“恢复秩序”的口号添了理由"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "名流强烈反对"
+        ],
+        "ongoing": [
+          "2个月后开征：直接税负担加重约四分之一，每月增收约800万—1000万法郎（视产出与征收效率而定）",
+          "工人与农民欢迎",
+          "路易-拿破仑的声望略有上升"
+        ],
+        "longTerm": [
+          "名流支持下降，会拖累投资与工业恢复"
+        ]
+      },
+      "news": {
+        "headline": "国民议会通过累进所得税",
+        "body": "新税法规定，收入越高，税率越高。工人报纸称之为“共和国的正义”；交易所里有人说这是“分产派的胜利”，一些名流开始把资产转往伦敦。"
+      }
+    },
+    {
+      "id": "mortgage_tax",
+      "name": "抵押债权税与遗产税",
+      "brief": ["增加登记税收入", "放贷者和持有债权的小业主反对"],
+      "category": "fiscal",
+      "description": "对抵押贷款的利息收入与大额遗产征税，让放贷的城里人与大户分担共和国的开支，而不是再向背着抵押债务的小农加税。（历史：1848年曾提出抵押债权税与累进遗产税，在议会屡遭反对）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "corporateTaxRate": 0.04
+      },
+      "factionReactions": {
+        "business": -10,
+        "farmers": 5,
+        "middle": -2
+      },
+      "sideEffects": [
+        "放贷的公证人、银行家与大地主不满",
+        "小资产者中也有不少靠放贷收息的人"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "农民欢迎，名流不满"
+        ],
+        "ongoing": [
+          "1个月后开征：登记税收入每月增加约500万法郎（视工商业景气而定）"
+        ],
+        "longTerm": [
+          "税负落在债主与遗产上，不会激起农民的怨恨"
+        ]
+      },
+      "news": {
+        "headline": "议会通过抵押债权税与遗产税",
+        "body": "新税向抵押贷款的利息与大额遗产征收。外省的农民说，这回总算轮到放债的人掏钱了；公证人们则警告，乡下借钱会因此更难。"
+      }
+    },
+    {
+      "id": "drink_tax_abolition",
+      "name": "废除酒类税",
+      "brief": ["减轻葡萄农负担，削弱亲王声势", "间接税收入大幅减少"],
+      "category": "fiscal",
+      "description": "废除对葡萄酒、苹果酒与烧酒征收的流通税与零售税，减轻葡萄农和城市小酒馆的负担。它是最遭人恨的旧税，也是国库的一大财源。（历史：1849年5月制宪议会投票废除，同年12月立法议会又将其恢复）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "levers": {
+        "consumptionTaxRate": -0.025,
+        "challenger": -2
+      },
+      "factionReactions": {
+        "farmers": 7,
+        "workers": 5,
+        "middle": 2
+      },
+      "sideEffects": [
+        "间接税收入每月减少约1000万法郎，赤字扩大",
+        "葡萄农与酒馆老板欢迎，农民对共和国的怨气减轻"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "葡萄农、工人与小酒馆欢迎"
+        ],
+        "ongoing": [
+          "1个月后生效：间接税收入每月减少约1000万法郎",
+          "农民支持上升，路易-拿破仑的声望下降"
+        ],
+        "longTerm": [
+          "财政吃紧时，议会多数可能要求恢复酒税"
+        ]
+      },
+      "news": {
+        "headline": "酒类税废除了",
+        "body": "消息传到勃艮第与朗格多克的村庄，葡萄农们在酒馆里举杯庆祝。财政部长则在议会里提醒：国库每月要因此少收一大笔钱。"
+      }
+    },
+    {
+      "id": "salt_tax_cut",
+      "name": "削减盐税",
+      "brief": ["减轻日常负担，争取农民支持", "国库失去一部分稳定收入"],
+      "category": "fiscal",
+      "description": "把盐税削减三分之二。盐是农家腌肉、做奶酪、喂牲口的必需品，盐税几乎是按人头摊派的穷人税，家家户户都要交。（历史：1848年12月制宪议会投票通过削减盐税三分之二）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "consumptionTaxRate": -0.01,
+        "challenger": -1
+      },
+      "factionReactions": {
+        "farmers": 5,
+        "workers": 3
+      },
+      "sideEffects": [
+        "间接税收入每月减少约400万法郎",
+        "减税的好处人人看得见，花费却比废除酒税少"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "农民与工人欢迎"
+        ],
+        "ongoing": [
+          "1个月后生效：间接税收入每月减少约400万法郎",
+          "农民支持上升，路易-拿破仑的声望略降"
+        ],
+        "longTerm": [
+          "一项花钱不多、却让每户农家都感受得到的减税"
+        ]
+      },
+      "news": {
+        "headline": "盐价要降了",
+        "body": "国民议会通过削减盐税。乡间的杂货铺开始在门口贴出新的盐价；财政部的官员则在重新计算明年的预算。"
+      }
+    },
+    {
+      "id": "land_credit",
+      "name": "土地信贷银行",
+      "brief": ["帮农户摆脱高利贷，增加粮产", "放款需要时间，乡村债主反对"],
+      "category": "agriculture",
+      "description": "设立由国家担保的土地信贷机构，以低息、长期、分期偿还的抵押贷款，替小农还清利息常在一成以上的高利贷，并资助排水与改良土壤。（历史：1848年有多项土地信贷提案，1852年第二帝国设立法兰西土地信贷银行）",
+      "pcCost": 3,
+      "upfrontCost": 10,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.other": 1.5,
+        "food": 2,
+        "potentialGrowth": 0.01,
+        "challenger": -3
+      },
+      "factionReactions": {
+        "farmers": 10,
+        "business": -2
+      },
+      "sideEffects": [
+        "前期投入1000万法郎，此后每月贴息约150万法郎",
+        "放贷的公证人与城里债主不满",
+        "3个月后才开始放款"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "支付1000万法郎前期资本",
+          "农民热烈欢迎"
+        ],
+        "ongoing": [
+          "3个月后开始放款：每月贴息约150万法郎",
+          "农户摆脱高利贷，粮食生产提高",
+          "路易-拿破仑在农村的声势减弱"
+        ],
+        "longTerm": [
+          "让农民成为共和国的支持者，是对付波拿巴派最有效的办法之一"
+        ]
+      },
+      "news": {
+        "headline": "土地信贷银行成立",
+        "body": "政府宣布设立土地信贷银行，以低息长期贷款帮助小农还清高利贷。各地农民涌到市镇政府打听手续；乡村的公证人则抱怨，他们的生意要被国家抢走了。"
+      }
+    },
+    {
+      "id": "forest_rights",
+      "name": "恢复村社林地使用权",
+      "brief": ["缓和山区骚乱，争取农村选票", "林地所有者与森林管理人员抵制"],
+      "category": "agriculture",
+      "description": "暂停执行1827年《森林法》中禁止村民在国有林与公社林中放牧、拾柴的条款，撤回对“盗伐”村民的追诉。（历史：1848年春，比利牛斯、阿尔卑斯与汝拉等山区多次发生冲击林区、驱赶看守的骚乱）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "stability": 1,
+        "challenger": -1
+      },
+      "factionReactions": {
+        "farmers": 7,
+        "bureaucrats": -5,
+        "business": -4
+      },
+      "sideEffects": [
+        "森林管理官员与拥有林地的大地主反对",
+        "护林官员担心林木遭到滥伐"
+      ],
+      "summary": {
+        "immediate": [
+          "以政府法令实施，不需要议会批准",
+          "山区农民欢迎，官员与大地主不满"
+        ],
+        "ongoing": [
+          "1个月后生效：山区的森林骚乱平息，社会秩序略有改善",
+          "路易-拿破仑在农村的声势略减"
+        ],
+        "longTerm": [
+          "拾柴与放牧的权利一旦恢复，再收回就会激起更大的不满"
+        ]
+      },
+      "news": {
+        "headline": "政府恢复山区村民的林地使用权",
+        "body": "政府下令暂停追诉在林中放牧、拾柴的村民。比利牛斯山区的村庄里，人们赶着羊群重新进了林子；护林官员则抱怨，他们的权威被一纸法令扫了地。"
+      }
+    },
+    {
+      "id": "ten_hour_day",
+      "name": "十小时工作日",
+      "brief": ["缓和劳资纠纷", "用工成本上升，产能增长放缓"],
+      "category": "social",
+      "description": "规定巴黎的工场每日劳动不得超过十小时、外省不得超过十一小时，并禁止包工头层层转包、压低工价。（历史：1848年3月2日临时政府颁布，同年9月议会改为十二小时）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "potentialGrowth": -0.01,
+        "strikeDampening": 0.1
+      },
+      "factionReactions": {
+        "workers": 9,
+        "business": -9
+      },
+      "sideEffects": [
+        "工场主抱怨成本上升，生产潜力增长略为放缓",
+        "工时纠纷减少，工人骚动略有缓和"
+      ],
+      "summary": {
+        "immediate": [
+          "工人欢迎，工场主不满"
+        ],
+        "ongoing": [
+          "1个月后生效：工人骚动减弱约一成",
+          "生产潜力增长略为放缓"
+        ],
+        "longTerm": [
+          "撤销会被工人视为背弃二月的承诺"
+        ]
+      },
+      "news": {
+        "headline": "政府颁布十小时工作日法令",
+        "body": "法令规定巴黎工场每日劳动不超过十小时。工人们在作坊门口张贴法令全文；工场主们则警告，订单本来就少，成本却又要上升。"
+      }
+    },
+    {
+      "id": "labor_commission",
+      "name": "卢森堡劳工委员会",
+      "brief": ["调停劳资纠纷，缓和街头冲突", "工人组织能力增强，雇主不安"],
+      "category": "social",
+      "description": "在卢森堡宫召集各行业工人与雇主代表，由政府委员主持，仲裁工资与工时纠纷，并研究“劳动组织”与工人合作社的方案。（历史：1848年2月28日成立，路易·勃朗任主席，五月以后停止活动）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 2,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "strikeDampening": 0.3,
+        "organization.workers": 5
+      },
+      "factionReactions": {
+        "workers": 7,
+        "business": -5
+      },
+      "sideEffects": [
+        "工人组织能力增强——既能稳定劳资关系，也能动员街头",
+        "雇主们视之为“社会主义的讲坛”"
+      ],
+      "summary": {
+        "immediate": [
+          "工人欢迎，名流不满"
+        ],
+        "ongoing": [
+          "1个月后开始仲裁：工人骚动减弱约三成",
+          "工人组织能力逐步增强"
+        ],
+        "longTerm": [
+          "组织起来的工人在谈判桌上更讲规矩，在街头也更有力量"
+        ]
+      },
+      "news": {
+        "headline": "劳工委员会在卢森堡宫开会",
+        "body": "数百名各行业的工人代表坐进了贵族院的旧席位。委员会主席宣布，劳资纠纷今后可以先到这里仲裁；雇主代表大多保持沉默。"
+      }
+    },
+    {
+      "id": "free_schooling",
+      "name": "免费义务初等教育",
+      "brief": ["提升行政能力，巩固共和制度", "教士抵制世俗教育"],
+      "category": "social",
+      "description": "每个市镇开办免费的世俗小学，男女儿童一律入学，教师薪俸由国家保障，课程包括公民的权利与义务。（历史：1848年6月公共教育部长提出免费义务教育法案，未及表决即随内阁更迭撤回）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "exclusive": [
+        "falloux_law"
+      ],
+      "levers": {
+        "spending.other": 2.5,
+        "admin": 1,
+        "norms": 0.05
+      },
+      "factionReactions": {
+        "bureaucrats": -8,
+        "workers": 4,
+        "middle": 4
+      },
+      "sideEffects": [
+        "每月支出约250万法郎",
+        "教士认为世俗学校威胁宗教，官员与教士的支持下降",
+        "与“教育自由法”互斥"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "教士反对，工人与小资产者欢迎"
+        ],
+        "ongoing": [
+          "2个月后开学：每月支出约250万法郎",
+          "行政能力略有提高，共和制度每月缓慢巩固"
+        ],
+        "longTerm": [
+          "一代识字的公民，是共和国最可靠的根基"
+        ]
+      },
+      "news": {
+        "headline": "共和国的小学向所有儿童开放",
+        "body": "国民议会通过免费义务初等教育法。小学教师们说，他们终于可以按时领到薪水；不少本堂神父则在讲坛上警告“没有上帝的学校”。"
+      }
+    },
+    {
+      "id": "falloux_law",
+      "name": "教育自由法（教会办学）",
+      "brief": ["借助教会争取地方官员配合", "共和制度逐渐削弱"],
+      "category": "social",
+      "description": "允许教会与修会自由开办中小学，修士修女凭修会的推荐信即可任教，本堂神父有权监督市镇小学，各级教育委员会吸收主教参加。（历史：1850年3月15日通过，以公共教育部长法卢命名）",
+      "conditions": {
+        "var": "turn",
+        "gte": 11,
+        "label": "1849年1月以后才能提出"
+      },
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "exclusive": [
+        "free_schooling"
+      ],
+      "levers": {
+        "norms": -0.05
+      },
+      "factionReactions": {
+        "bureaucrats": 10,
+        "farmers": 2,
+        "workers": -4,
+        "middle": -3
+      },
+      "sideEffects": [
+        "教士与官员大力支持，政令在外省更容易推行",
+        "工人与共和派小资产者视之为“把学校交给教会”",
+        "与“免费义务初等教育”互斥"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "1849年1月以后才能提出",
+          "官员与教士大力支持"
+        ],
+        "ongoing": [
+          "2个月后生效：共和制度每月缓慢削弱",
+          "工人与小资产者不满"
+        ],
+        "longTerm": [
+          "乡村学校落入教会手中，共和思想更难传给下一代"
+        ]
+      },
+      "news": {
+        "headline": "国民议会通过教育自由法",
+        "body": "新法允许教会自由办学，本堂神父有权监督市镇小学。主教们发表公开信表示感谢；共和派议员则说，这是把下一代交给了讲坛。"
+      }
+    },
+    {
+      "id": "mobile_guard",
+      "name": "机动国民卫队",
+      "brief": ["吸纳失业青年，改善社会秩序", "国库需长期负担军饷"],
+      "category": "order",
+      "description": "招募巴黎的失业青年，组成领取军饷、穿着制服的机动国民卫队，共二十四个营，由正规军军官指挥，直接听命于政府。（历史：1848年2月25日设立，卫队员多来自工人区，却在六月起义中站在政府一边）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.military": 1.5,
+        "jobs": -0.6,
+        "stability": 2,
+        "coupRisk": -2
+      },
+      "factionReactions": {
+        "military": 3,
+        "workers": -2
+      },
+      "sideEffects": [
+        "每月军饷约150万法郎",
+        "吸收一部分失业青年",
+        "政府多了一支不依赖将领的武装，政变风险略降"
+      ],
+      "summary": {
+        "immediate": [
+          "军方欢迎，工人不满"
+        ],
+        "ongoing": [
+          "1个月后成军：每月支出约150万法郎",
+          "失业略降，社会秩序改善",
+          "政变风险略降"
+        ],
+        "longTerm": [
+          "一支来自工人区、却听命于政府的武装，在危急时刻分量很重"
+        ]
+      },
+      "news": {
+        "headline": "机动国民卫队开始招募",
+        "body": "市政厅前排起了报名的长队，大多是十几二十岁的失业青年，每天可领1法郎50生丁的军饷。有人担心，这支队伍到了关键时刻会站在哪一边。"
+      }
+    },
+    {
+      "id": "clubs_press_law",
+      "name": "俱乐部与报刊管制",
+      "brief": ["限制集会，短期维持秩序", "工人更加激进，亲王可能借机争取支持"],
+      "category": "order",
+      "description": "俱乐部须事先申报、公开开会并准许警察列席，禁止秘密结社；报纸须重新缴纳保证金，攻击共和国与煽动仇恨者从重处罚。（历史：1848年7—8月，卡芬雅克政府颁布俱乐部法令与报刊保证金法）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "stability": 4,
+        "norms": -0.15,
+        "radicalism.workers": 4,
+        "challenger": 1
+      },
+      "factionReactions": {
+        "workers": -8,
+        "middle": -3,
+        "business": 5,
+        "bureaucrats": 4
+      },
+      "sideEffects": [
+        "工人强烈反对，激进程度上升",
+        "共和制度每月受到侵蚀",
+        "亲王的支持者可以自称“自由的保护者”"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国民议会批准",
+          "名流与官员欢迎，工人强烈反对"
+        ],
+        "ongoing": [
+          "社会稳定度目标提高",
+          "共和制度每月削弱",
+          "工人激进程度上升，路易-拿破仑的声望略升"
+        ],
+        "longTerm": [
+          "长期依赖管制，会把共和国引向“戒严下的共和国”"
+        ]
+      },
+      "news": {
+        "headline": "政府颁布俱乐部与报刊管制法",
+        "body": "新法要求俱乐部事先申报、公开开会，报纸须缴纳保证金。几家小报宣布停刊，一位编辑在最后一期上写道：“要说话，就得有钱。”"
+      }
+    },
+    {
+      "id": "army_republicanization",
+      "name": "撤换王党将领",
+      "brief": ["争取工人与小资产者支持", "头三个月政变风险上升"],
+      "category": "order",
+      "description": "撤换七月王朝留下的王党将领与各军区司令，把巴黎驻军与要害军区交给忠于共和国的军官。（历史：临时政府撤换了一部分将领，但非洲军团出身的将领多数留任，日后成为秩序党与亲王的依靠）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": false,
+      "minDuration": 0,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "immediate": [
+        {
+          "type": "opinion",
+          "faction": "military",
+          "value": -10,
+          "duration": 6,
+          "label": "被撤换将领的怨恨"
+        },
+        {
+          "type": "modifier",
+          "id": "army_republicanization_turmoil",
+          "target": "lever.coupRisk",
+          "add": 8,
+          "duration": 3,
+          "label": "将领撤换期间的动荡"
+        },
+        {
+          "type": "delayed",
+          "delay": 3,
+          "label": "共和派将领掌握要职",
+          "effects": [
+            {
+              "type": "modifier",
+              "id": "army_republicanization_loyalty",
+              "target": "lever.coupRisk",
+              "add": -12,
+              "duration": 48,
+              "label": "共和派将领掌握要职"
+            }
+          ]
+        }
+      ],
+      "factionReactions": {
+        "military": -3,
+        "workers": 3,
+        "middle": 2
+      },
+      "sideEffects": [
+        "3个月内军中动荡，政变风险上升",
+        "被撤换的将领心怀怨恨，半年内军方支持下降",
+        "实施后不可撤销"
+      ],
+      "summary": {
+        "immediate": [
+          "3个月内政变风险上升8点",
+          "被撤换的将领心怀怨恨，军方支持下降"
+        ],
+        "ongoing": [
+          "工人与小资产者欢迎"
+        ],
+        "longTerm": [
+          "3个月后共和派将领掌握要职：此后四年政变风险降低12点"
+        ]
+      },
+      "news": {
+        "headline": "政府撤换一批高级将领",
+        "body": "战争部宣布，若干军区司令与驻军将领被解除职务，由共和派军官接任。被撤换的将领中有人公开表示不满；共和派报纸则称，这是“迟到的二月”。"
+      }
+    },
+    {
+      "id": "army_of_alps",
+      "name": "阿尔卑斯军团（武装中立）",
+      "brief": ["争取军方支持", "邻国警惕，外交关系恶化"],
+      "category": "diplomacy",
+      "description": "在阿尔卑斯山麓集结一支观察军团，随时可以越过边境支援意大利，但不主动开战，以武力为后盾斡旋，对内也安抚了渴望荣誉的军队。（历史：1848年春组建，兵力一度达数万人，始终没有越过边境）",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.military": 3,
+        "intl": -0.3
+      },
+      "factionReactions": {
+        "military": 6,
+        "workers": 3,
+        "middle": 2
+      },
+      "sideEffects": [
+        "每月军费增加约300万法郎",
+        "奥地利与列强警惕，列强关系逐月下降",
+        "军方得到重视，支持上升"
+      ],
+      "summary": {
+        "immediate": [
+          "军方、工人与小资产者欢迎"
+        ],
+        "ongoing": [
+          "1个月后成军：每月军费约300万法郎",
+          "列强关系逐月下降"
+        ],
+        "longTerm": [
+          "集结在边境的大军既是外交上的筹码，也是财政上的负担"
+        ]
+      },
+      "news": {
+        "headline": "阿尔卑斯军团在边境集结",
+        "body": "数万名士兵正开往阿尔卑斯山麓。战争部长说，这支军团“为和平而备”；维也纳的报纸则称之为“法兰西的老毛病又犯了”。"
+      }
+    },
+    {
+      "id": "liberation_aid",
+      "name": "援助意大利与波兰革命",
+      "brief": ["表明支持欧洲革命的立场", "外交关系恶化，银行家担忧战争"],
+      "category": "diplomacy",
+      "description": "向伦巴第、威尼斯与波兰的起义者提供武器、经费与志愿者通道，兑现“支持被压迫民族”的诺言，但不正式宣战。（历史：拉马丁的《致欧洲宣言》表示同情各国革命，但政府始终没有出兵援助）",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.diplomacy": 2,
+        "intl": -0.5
+      },
+      "factionReactions": {
+        "workers": 6,
+        "middle": 3,
+        "business": -5,
+        "military": 2
+      },
+      "sideEffects": [
+        "每月支出约200万法郎",
+        "奥地利、俄国与普鲁士指责法国输出革命，列强关系逐月下降",
+        "银行家担心战争，名流不满"
+      ],
+      "summary": {
+        "immediate": [
+          "工人与小资产者欢迎，名流不满"
+        ],
+        "ongoing": [
+          "1个月后生效：每月支出约200万法郎",
+          "列强关系逐月下降"
+        ],
+        "longTerm": [
+          "列强关系过低时，出口、借款与边境安全都会受损"
+        ]
+      },
+      "news": {
+        "headline": "政府向意大利与波兰的起义者伸出援手",
+        "body": "政府决定为伦巴第与波兰的起义者提供武器与经费。俱乐部里一片欢呼；外交部的官员私下承认，奥地利与俄国的大使已经来过两次了。"
+      }
+    }
+  ]
+}

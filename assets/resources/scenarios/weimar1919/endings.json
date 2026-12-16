@@ -1,0 +1,469 @@
+{
+  "endings": [
+    {
+      "id": "stable_democracy",
+      "name": "稳定的民主共和国",
+      "tone": "good",
+      "description": "共和国挺过了最艰难的岁月，议会民主扎下了根。",
+      "requires": {
+        "all": [
+          {
+            "var": "state.democraticNorms",
+            "gte": 55
+          },
+          {
+            "var": "state.stability",
+            "gte": 55
+          },
+          {
+            "var": "state.legitimacy",
+            "gte": 55
+          },
+          {
+            "var": "state.inflation",
+            "lt": 3
+          },
+          {
+            "var": "state.parliamentSupport",
+            "gte": 50
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 40,
+          "max": 85,
+          "label": "民主制度"
+        },
+        {
+          "var": "state.stability",
+          "weight": 2,
+          "min": 40,
+          "max": 85,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 40,
+          "max": 85,
+          "label": "政府合法性"
+        },
+        {
+          "var": "derived.annualInflation",
+          "weight": 1,
+          "min": 200,
+          "max": 5,
+          "label": "物价稳定"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 15,
+          "max": 3,
+          "label": "就业"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 40,
+          "max": 70,
+          "label": "议会基础"
+        }
+      ],
+      "epilogue": "{date}，共和国迎来了第五个年头。选举如期举行，政府在国会中依法更替，街头的枪声早已远去。左右两翼的极端派别仍在，但他们已无法动摇宪法的根基。历史学家后来写道：德国的第一个民主政体，在最不可能成功的条件下成功了。"
+    },
+    {
+      "id": "prosperous_divided",
+      "name": "经济繁荣但政治分裂",
+      "tone": "mixed",
+      "description": "工厂满负荷运转，政治却四分五裂。",
+      "requires": {
+        "all": [
+          {
+            "var": "state.industrialOutput",
+            "gte": 62
+          },
+          {
+            "var": "state.unemployment",
+            "lt": 9
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.industrialOutput",
+          "weight": 3,
+          "min": 50,
+          "max": 90,
+          "label": "工业生产"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 12,
+          "max": 3,
+          "label": "就业"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1.5,
+          "min": 65,
+          "max": 25,
+          "label": "社会分裂"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 65,
+          "max": 35,
+          "label": "议会碎片化"
+        },
+        {
+          "var": "derived.powerRadicalism",
+          "weight": 1,
+          "min": 30,
+          "max": 60,
+          "label": "派系激进化"
+        }
+      ],
+      "epilogue": "{date}，工业生产指数达到{output}，失业率仅为{unemployment}。然而繁荣并没有带来团结：议会里没有稳定的多数，各阶层彼此猜忌，激进政党在每一次选举中都在扩大地盘。人们开始怀疑，一旦经济转向，这座大厦还能否屹立。"
+    },
+    {
+      "id": "welfare_state",
+      "name": "高福利社会",
+      "tone": "good",
+      "description": "共和国把社会保障写进了国家的基因。",
+      "requires": {
+        "all": [
+          {
+            "var": "policy.unemployment_relief.active",
+            "eq": 1
+          },
+          {
+            "var": "policy.labor_protection.active",
+            "eq": 1
+          },
+          {
+            "var": "faction.workers.support",
+            "gte": 55
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 45
+          },
+          {
+            "var": "state.inflation",
+            "lt": 10
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.workers.support",
+          "weight": 2,
+          "min": 40,
+          "max": 80,
+          "label": "工人支持"
+        },
+        {
+          "var": "derived.realWage",
+          "weight": 2,
+          "min": 80,
+          "max": 120,
+          "label": "实际工资"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 40,
+          "max": 80,
+          "label": "民主制度"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 40,
+          "max": 80,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 12,
+          "max": 3,
+          "label": "就业"
+        }
+      ],
+      "epilogue": "{date}，八小时工作制、工厂代表会与全国失业保险已成为德国社会的基石。工人阶级第一次感到国家是属于他们的。资本家抱怨负担沉重，但罢工的减少和稳定的消费让他们也从中受益。这个'社会共和国'成为欧洲各国工人运动效仿的榜样。"
+    },
+    {
+      "id": "conservative_government",
+      "name": "保守主义政府",
+      "tone": "mixed",
+      "description": "旧精英与共和国达成了妥协，秩序重于改革。",
+      "requires": {
+        "all": [
+          {
+            "var": "faction.officers.support",
+            "gte": 48
+          },
+          {
+            "var": "faction.industrialists.support",
+            "gte": 50
+          },
+          {
+            "var": "faction.bureaucrats.support",
+            "gte": 48
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 25
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.officers.support",
+          "weight": 1.5,
+          "min": 40,
+          "max": 80,
+          "label": "军官支持"
+        },
+        {
+          "var": "faction.industrialists.support",
+          "weight": 1.5,
+          "min": 40,
+          "max": 80,
+          "label": "资本家支持"
+        },
+        {
+          "var": "faction.bureaucrats.support",
+          "weight": 1,
+          "min": 40,
+          "max": 80,
+          "label": "官僚支持"
+        },
+        {
+          "var": "faction.workers.support",
+          "weight": 1,
+          "min": 60,
+          "max": 30,
+          "label": "工人疏离"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 40,
+          "max": 80,
+          "label": "社会秩序"
+        }
+      ],
+      "epilogue": "{date}，将军、实业家与老派官僚重新站到了权力的中心。共和国的形式保留了下来，但它的灵魂越来越像旧帝国：秩序、等级与民族尊严被摆在首位，工会的影响力日渐式微。这是一个稳定的国家，却未必是一个自由的国家。"
+    },
+    {
+      "id": "authoritarian",
+      "name": "威权政府",
+      "tone": "bad",
+      "description": "紧急法令取代了议会，共和国名存实亡。",
+      "requires": {
+        "any": [
+          {
+            "var": "state.democraticNorms",
+            "lt": 32
+          },
+          {
+            "var": "flag.decrees",
+            "gte": 6
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 50,
+          "max": 10,
+          "label": "民主被侵蚀"
+        },
+        {
+          "var": "faction.officers.support",
+          "weight": 1,
+          "min": 40,
+          "max": 85,
+          "label": "军方支持"
+        },
+        {
+          "var": "flag.decrees",
+          "weight": 1,
+          "min": 0,
+          "max": 10,
+          "label": "紧急法令"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "强制下的秩序"
+        }
+      ],
+      "epilogue": "{date}，国会已多月未能正常开会，国家靠总统的紧急法令运转。报纸受到审查，政治集会需要警方批准。许多人说，这是为了拯救国家所必需的——直到他们发现，再也没有人能够收回这些权力。"
+    },
+    {
+      "id": "fiscal_collapse",
+      "name": "财政崩溃",
+      "tone": "bad",
+      "description": "货币沦为废纸，国家财政彻底瓦解。",
+      "requires": {
+        "any": [
+          {
+            "var": "state.inflation",
+            "gt": 30
+          },
+          {
+            "var": "state.currencyCredibility",
+            "lt": 10
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.inflation",
+          "weight": 3,
+          "min": 10,
+          "max": 150,
+          "label": "恶性通胀"
+        },
+        {
+          "var": "state.currencyCredibility",
+          "weight": 1,
+          "min": 40,
+          "max": 0,
+          "label": "货币信用丧失"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 50,
+          "max": 10,
+          "label": "政府威信"
+        }
+      ],
+      "epilogue": "{date}，物价指数达到了{priceIndex}。工资按天甚至按小时发放，人们用纸币生炉子，因为它比柴火便宜。中产阶级一生的积蓄化为乌有，政府失去了征税和支付的能力。这场货币灾难在德国人心中留下的创伤，将影响整整一代人的政治选择。"
+    },
+    {
+      "id": "government_collapse",
+      "name": "政府倒台",
+      "tone": "bad",
+      "description": "内阁失去了议会与民众的信任，被迫总辞。",
+      "requires": {
+        "any": [
+          {
+            "var": "state.legitimacy",
+            "lt": 25
+          },
+          {
+            "var": "state.parliamentSupport",
+            "lt": 35
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 40,
+          "max": 5,
+          "label": "合法性丧失"
+        },
+        {
+          "var": "state.parliamentSupport",
+          "weight": 1,
+          "min": 50,
+          "max": 15,
+          "label": "议会孤立"
+        }
+      ],
+      "epilogue": "{date}，国会以压倒性多数通过了对政府的不信任案。总理在总统府递交辞呈时，窗外的人群正在高呼口号。新政府将由谁组成尚不清楚，唯一确定的是：你的政策路线已经被历史翻过了一页。"
+    },
+    {
+      "id": "turmoil",
+      "name": "国家陷入长期动荡",
+      "tone": "bad",
+      "description": "左右两翼的武装冲突此起彼伏，国家陷入无休止的动荡。",
+      "requires": {
+        "var": "state.stability",
+        "lt": 35
+      },
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 3,
+          "min": 45,
+          "max": 5,
+          "label": "社会失序"
+        },
+        {
+          "var": "derived.powerRadicalism",
+          "weight": 1,
+          "min": 30,
+          "max": 80,
+          "label": "派系激进化"
+        },
+        {
+          "var": "state.strikeIntensity",
+          "weight": 1,
+          "min": 10,
+          "max": 60,
+          "label": "罢工"
+        }
+      ],
+      "epilogue": "{date}，政府的命令出了柏林便无人理会。工人赤卫队与自由军团在鲁尔与萨克森交火，巴伐利亚宣布不再服从中央。没有一方强大到能够结束混乱，也没有一方愿意妥协。德国的未来，将在街头而不是在国会中决定。"
+    },
+    {
+      "id": "muddling_through",
+      "name": "风雨飘摇的共和国",
+      "tone": "mixed",
+      "description": "共和国活了下来，但每一个问题都只是被推迟了。",
+      "scoreScale": 0.55,
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        }
+      ],
+      "epilogue": "{date}，共和国依然存在。没有发生革命，也没有发生政变——但财政、阶级对立与民族怨恨都没有得到真正的解决。下一次危机来临时，这个国家能否经受得住，谁也说不准。"
+    },
+    {
+      "id": "coup_dictatorship",
+      "name": "威权政府：军人政权",
+      "tone": "bad",
+      "description": "军事政变成功，军人接管了国家。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，政变部队控制了首都。新政权宣布解散国会、取缔'破坏国家团结'的政党，并承诺'恢复德意志的荣誉'。合法政府的成员或被捕，或流亡国外。共和国的第一次尝试，在刺刀下结束了。"
+    },
+    {
+      "id": "allied_occupation",
+      "name": "国家陷入长期动荡：协约国占领",
+      "tone": "bad",
+      "description": "拒绝和约导致协约国军队占领德国。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，协约国军队越过莱茵河，几乎未遇抵抗便占领了法兰克福与鲁尔。中央政府瓦解，各州各自与占领当局谈判。统一的德意志国家能否继续存在，成了一个悬而未决的问题。"
+    }
+  ]
+}

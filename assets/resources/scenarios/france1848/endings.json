@@ -1,0 +1,224 @@
+{
+  "endings": [
+    {
+      "id": "social_republic",
+      "name": "民主与社会的共和国",
+      "tone": "good",
+      "description": "二月的两个承诺——普选与劳动——都没有被收回。",
+      "requires": {
+        "all": [
+          { "var": "flag.mandate", "gte": 1 },
+          { "var": "flag.election_postponed", "lt": 1 },
+          { "var": "faction.workers.support", "gte": 52 },
+          { "var": "faction.farmers.support", "gte": 52 },
+          { "var": "state.democraticNorms", "gte": 52 },
+          { "var": "flag.june_repression", "lt": 1 },
+          { "any": [
+            { "var": "policy.labor_commission.active", "eq": 1 },
+            { "var": "policy.ten_hour_day.active", "eq": 1 },
+            { "var": "flag.right_to_work", "gte": 1 },
+            { "var": "flag.workshops_reformed", "gte": 1 }
+          ] }
+        ]
+      },
+      "factors": [
+        { "var": "state.democraticNorms", "weight": 3, "min": 40, "max": 80, "label": "共和制度" },
+        { "var": "faction.workers.support", "weight": 2, "min": 40, "max": 75, "label": "工人的支持" },
+        { "var": "faction.farmers.support", "weight": 2, "min": 40, "max": 75, "label": "农民的支持" },
+        { "var": "state.unemployment", "weight": 1, "min": 15, "max": 5, "label": "就业" },
+        { "var": "state.challenger", "weight": 1, "min": 60, "max": 20, "label": "波拿巴派式微" }
+      ],
+      "epilogue": "{date}，共和国仍由普选产生的政府执政。工人没有再筑街垒：劳资仲裁、公共工程与缩短的工时，让“劳动权”从口号变成了一套笨拙却真实的制度；农民也发现，共和国并没有来分他们的地。名流们抱怨税太重，教士们抱怨学校太世俗，但他们抱怨的地方是议会，而不是兵营。历史上，这样的共和国并没有出现：六月的枪声把工人推开，十二月的选票把权力交给了路易-拿破仑，法国要等到1870年以后，才在第三共和国里重新拾起1848年的两个承诺。"
+    },
+    {
+      "id": "stable_republic",
+      "name": "巩固的共和国",
+      "tone": "good",
+      "description": "在街垒上诞生的共和国，学会了用选票而不是枪炮解决分歧。",
+      "requires": {
+        "all": [
+          { "var": "flag.mandate", "gte": 1 },
+          { "var": "flag.election_postponed", "lt": 1 },
+          { "var": "state.democraticNorms", "gte": 50 },
+          { "var": "state.stability", "gte": 45 },
+          { "var": "state.legitimacy", "gte": 50 },
+          { "var": "state.challenger", "lt": 45 },
+          { "var": "derived.coupRisk", "lt": 45 }
+        ]
+      },
+      "factors": [
+        { "var": "state.democraticNorms", "weight": 3, "min": 40, "max": 80, "label": "共和制度" },
+        { "var": "state.stability", "weight": 2, "min": 35, "max": 75, "label": "社会稳定" },
+        { "var": "state.legitimacy", "weight": 2, "min": 40, "max": 75, "label": "政府合法性" },
+        { "var": "state.currencyCredibility", "weight": 1, "min": 25, "max": 70, "label": "国家信用" },
+        { "var": "derived.coupRisk", "weight": 1, "min": 60, "max": 10, "label": "军队服从文官" },
+        { "var": "state.challenger", "weight": 1, "min": 55, "max": 20, "label": "波拿巴派式微" }
+      ],
+      "epilogue": "{date}，第二共和国依然存在。路易-拿破仑仍是议会里一位口音古怪的议员，他的拥护者在外省的小酒馆里唱着皇帝的歌，却再也凑不出过半的选票。将领们服从文官，国民自卫军守着市政厅，年金的价格慢慢涨回了二月以前。法国证明了普选并不注定通向独裁。历史上，路易-拿破仑在1848年12月以约74%的选票当选总统，三年后的12月2日发动政变，第二年称帝。"
+    },
+    {
+      "id": "peasant_republic",
+      "name": "农民的共和国",
+      "tone": "good",
+      "description": "九百万新选民里的农民，第一次觉得共和国是自己的。",
+      "requires": {
+        "all": [
+          { "var": "flag.mandate", "gte": 1 },
+          { "var": "flag.election_postponed", "lt": 1 },
+          { "var": "faction.farmers.support", "gte": 62 },
+          { "var": "state.democraticNorms", "gte": 45 },
+          { "var": "flag.surtax_45", "lt": 1 },
+          { "any": [
+            { "var": "policy.land_credit.active", "eq": 1 },
+            { "var": "policy.salt_tax_cut.active", "eq": 1 },
+            { "var": "policy.drink_tax_abolition.active", "eq": 1 },
+            { "var": "policy.mortgage_tax.active", "eq": 1 },
+            { "var": "policy.forest_rights.active", "eq": 1 }
+          ] }
+        ]
+      },
+      "factors": [
+        { "var": "faction.farmers.support", "weight": 3, "min": 45, "max": 80, "label": "农民的支持" },
+        { "var": "state.democraticNorms", "weight": 2, "min": 35, "max": 75, "label": "共和制度" },
+        { "var": "state.challenger", "weight": 2, "min": 55, "max": 20, "label": "波拿巴派式微" },
+        { "var": "state.legitimacy", "weight": 1, "min": 40, "max": 75, "label": "政府合法性" }
+      ],
+      "epilogue": "{date}，在外省的村庄里，共和国不再意味着税吏和“分产派”。减轻的税负、低息的抵押贷款与重新开放的林地，让农民把选票投给了共和派——在法国，这才是政权真正的根基。巴黎的工人仍嫌共和国太保守，名流仍嫌它太慷慨，但它在乡村扎下了根。历史上，正是农民的选票把路易-拿破仑送进了爱丽舍宫；共和派要到1870年代，才赢得乡村的信任。"
+    },
+    {
+      "id": "republic_of_notables",
+      "name": "名流的共和国",
+      "tone": "mixed",
+      "description": "共和国保住了名字，权力却回到了七月王朝的那批人手里。",
+      "requires": {
+        "all": [
+          { "var": "flag.mandate", "gte": 1 },
+          { "var": "flag.election_postponed", "lt": 1 },
+          { "var": "faction.business.support", "gte": 55 },
+          { "var": "faction.bureaucrats.support", "gte": 50 },
+          { "any": [
+            { "var": "faction.workers.support", "lt": 40 },
+            { "var": "state.democraticNorms", "lt": 48 }
+          ] }
+        ]
+      },
+      "factors": [
+        { "var": "faction.business.support", "weight": 2, "min": 40, "max": 80, "label": "名流的支持" },
+        { "var": "state.currencyCredibility", "weight": 2, "min": 25, "max": 70, "label": "国家信用" },
+        { "var": "state.stability", "weight": 2, "min": 35, "max": 75, "label": "社会秩序" },
+        { "var": "faction.workers.support", "weight": 1, "min": 60, "max": 20, "label": "工人被排斥" }
+      ],
+      "epilogue": "{date}，共和国还在，但它已是“没有共和派的共和国”。银行家与大地主重新掌握了议会，教士重新掌握了学校，工人的俱乐部被关闭，报纸要交保证金才能出版。秩序恢复了，年金涨了，工厂重新开工——代价是巴黎的工人区对共和国只剩下沉默的敌意。这样的共和国能否经受下一次危机，谁也说不准。历史上，秩序党主导的议会在1850年限制了普选，反倒把“恢复普选”的旗帜让给了路易-拿破仑。"
+    },
+    {
+      "id": "authoritarian",
+      "name": "戒严下的共和国",
+      "tone": "bad",
+      "description": "为了保卫共和国，政府收起了共和国的大部分自由。",
+      "requires": {
+        "any": [
+          { "var": "flag.election_postponed", "gte": 1 },
+          { "var": "state.democraticNorms", "lt": 30 },
+          { "var": "flag.decrees", "gte": 4 },
+          { "all": [
+            { "var": "flag.electoral_law", "gte": 1 },
+            { "var": "policy.clubs_press_law.active", "eq": 1 },
+            { "var": "state.democraticNorms", "lt": 45 }
+          ] }
+        ]
+      },
+      "factors": [
+        { "var": "state.stability", "weight": 2, "min": 20, "max": 70, "label": "社会秩序" },
+        { "var": "state.democraticNorms", "weight": 2, "min": 60, "max": 15, "label": "自由的丧失" },
+        { "var": "flag.election_postponed", "weight": 2, "min": 0, "max": 1, "label": "推迟选举" }
+      ],
+      "epilogue": "{date}，巴黎仍在戒严之下。选举一再推迟，俱乐部被关闭，报纸被罚款，政府的法令代替了议会的辩论。秩序是有了，但“共和国”只剩下一块招牌——而一旦人们习惯了不经选举的统治，下一个掌权的人未必还会保留这块招牌。历史上，路易-拿破仑正是以“恢复普选”的名义，在1851年12月2日解散了议会。"
+    },
+    {
+      "id": "state_bankruptcy",
+      "name": "国家破产",
+      "tone": "bad",
+      "description": "国家付不出年金，法兰西银行的券子开始折价。",
+      "requires": {
+        "any": [
+          { "var": "state.currencyCredibility", "lt": 15 },
+          { "var": "state.inflation", "gt": 5 }
+        ]
+      },
+      "factors": [
+        { "var": "state.currencyCredibility", "weight": 2, "min": 40, "max": 5, "label": "信用崩溃" },
+        { "var": "derived.deficit", "weight": 1, "min": 0, "max": 40, "label": "财政赤字" }
+      ],
+      "epilogue": "{date}，财政部宣布暂停支付部分年金。银行券在交易所折价流通，商人拒收，储户在银行门口排起长队。人们想起了大革命时期的指券：共和国又一次和破产、纸币联系在了一起。名流们公开说，只有一位强人才能恢复信用——而他们心里已经有了人选。"
+    },
+    {
+      "id": "government_collapse",
+      "name": "政府倒台",
+      "tone": "bad",
+      "description": "政府失去了议会和民众的信任，被迫交出权力。",
+      "requires": {
+        "any": [
+          { "var": "state.legitimacy", "lt": 25 },
+          { "var": "state.parliamentSupport", "lt": 35 }
+        ]
+      },
+      "factors": [
+        { "var": "state.legitimacy", "weight": 2, "min": 40, "max": 5, "label": "合法性丧失" },
+        { "var": "state.parliamentSupport", "weight": 1, "min": 50, "max": 20, "label": "议会背离" }
+      ],
+      "epilogue": "{date}，国民议会撤回了对政府的委任，另选了一位行政首脑。新政府由秩序派主导：国家工场被关闭，俱乐部被查封，路易-拿破仑的名字在外省越喊越响。二月的那批共和派，从此只能在议会的角落里发表演说。"
+    },
+    {
+      "id": "red_insurrection",
+      "name": "社会战争",
+      "tone": "bad",
+      "description": "巴黎的街垒再次竖起，外省的农民也拿起了武器。",
+      "requires": { "var": "state.stability", "lt": 22 },
+      "factors": [
+        { "var": "state.stability", "weight": 2, "min": 35, "max": 5, "label": "秩序崩溃" },
+        { "var": "state.strikeIntensity", "weight": 1, "min": 20, "max": 80, "label": "工人骚动" }
+      ],
+      "epilogue": "{date}，巴黎的工人区筑起了上百座街垒，政府调来了军队和大炮。外省的名流组织起“秩序委员会”，农民则在一些地方袭击税吏和城堡。无论哪一方取胜，共和国都已经死了：胜利者会以“社会战争”的名义，建立一个由刺刀支撑的政权。"
+    },
+    {
+      "id": "muddling_through",
+      "name": "风雨飘摇的共和国",
+      "tone": "mixed",
+      "description": "共和国活了下来，但每一个问题都只是被推迟了。",
+      "requires": { "var": "flag.election_postponed", "lt": 1 },
+      "scoreScale": 0.55,
+      "factors": [
+        { "var": "state.stability", "weight": 1, "min": 30, "max": 65, "label": "社会稳定" },
+        { "var": "state.legitimacy", "weight": 1, "min": 30, "max": 65, "label": "政府合法性" }
+      ],
+      "epilogue": "{date}，第二共和国依然存在。没有发生政变，也没有第二次六月起义——但工人仍然失业，农民仍然怨恨巴黎，名流仍在等待一位“恢复秩序”的人，路易-拿破仑的拥护者也没有散去。下一次危机来临时，这个共和国能否经受得住，谁也说不准。历史上，它没能经受住：1851年12月2日，总统路易-拿破仑解散了议会。"
+    },
+    {
+      "id": "prince_president",
+      "name": "亲王总统",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "法国人用选票，把共和国交给了一位姓波拿巴的人。",
+      "factors": [],
+      "epilogue": "{date}，路易-拿破仑·波拿巴以压倒多数当选共和国总统。农民投给了拿破仑的名字，工人投给了枪杀他们的那个政府的对手，名流投给了一个他们以为可以操纵的人。宪法不许他连任，议会也没有把他放在眼里——但军队和农民站在他一边。历史上，他在1851年12月2日（奥斯特利茨战役纪念日）发动政变，以“恢复普选”为名解散议会；一年后，第二共和国变成了第二帝国，他成了拿破仑三世。"
+    },
+    {
+      "id": "coup_dictatorship",
+      "name": "政变",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "军队包围了议会，共和国在一夜之间被推翻。",
+      "factors": [],
+      "epilogue": "{date}凌晨，巴黎驻军占领了议会大厦，墙上贴出了解散议会、实行戒严的告示。几位议员在街垒上被打死，外省的抵抗被军队与“混合委员会”镇压，数以万计的人被捕或流放。政变者许诺“恢复秩序与普选”，随后用一次公民投票为自己加冕。法国的第二次共和实验，就这样结束了。"
+    },
+    {
+      "id": "monarchist_restoration",
+      "name": "王政复辟之路",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "秩序党掌握了行政权，君主派开始筹划国王的归来。",
+      "factors": [],
+      "epilogue": "{date}，行政权落到了秩序党手中。新政府关闭了俱乐部，限制了普选，把学校交给了教会；在议会的走廊里，正统派与奥尔良派商量着由哪一支王族回来继承王位。共和国还挂着招牌，但人人都知道它只是在等一位国王——或一位皇帝。"
+    }
+  ]
+}

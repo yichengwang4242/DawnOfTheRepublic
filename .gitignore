@@ -1,0 +1,45 @@
+
+#///////////////////////////
+# Cocos Creator Project
+#///////////////////////////
+
+/library/
+/temp/
+/local/
+/build/
+/profiles/
+/native/engine/android/**/*/assets
+
+#//////////////////////////
+# NPM
+#//////////////////////////
+node_modules/
+
+#//////////////////////////
+# VSCode
+#//////////////////////////
+.vscode/
+
+#//////////////////////////
+# WebStorm
+#//////////////////////////
+.idea/
+
+# Local tools, build archives and machine-specific metadata
+.DS_Store
+._*
+.claude/
+.codex/
+.env
+.env.*
+*.log
+*.tsbuildinfo
+*.pem
+*.p12
+*.key
+/release/
+/dist/
+/desktop/.runtime/
+/desktop/game/
+/desktop/out/
+/desktop/node_modules/

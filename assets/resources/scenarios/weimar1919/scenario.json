@@ -1,0 +1,468 @@
+{
+  "id": "weimar1919",
+  "name": "共和国的黎明",
+  "subtitle": "德意志国 · 1919—1923",
+  "country": "德意志国",
+  "description": "1918年11月，帝制在兵变与革命中崩溃，皇帝流亡荷兰。新生的共和国继承了一个战败的国家：数百万复员士兵、协约国仍在持续的海上封锁、空虚的国库、千亿马克的战争债务，以及左右两翼都不承认其合法性的政治对手。",
+  "startYear": 1919,
+  "startMonth": 1,
+  "maxTurns": 60,
+  "defaultMode": "short",
+  "modes": [
+    {
+      "id": "short",
+      "name": "短局",
+      "label": "短局 · 18 个月",
+      "maxTurns": 18,
+      "subtitle": "德意志国 · 1919—1920",
+      "goal": "你将领导共和国政府，从1919年1月的柏林起义开始，直到1920年6月的国会选举。",
+      "finale": "最后一个月是国会选举：各阶层对政府的支持，决定执政联盟能保住多少席位。",
+      "endTitle": "1920年国会选举",
+      "endingOverrides": {
+        "stable_democracy": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "state.democraticNorms",
+                "gte": 52
+              },
+              {
+                "var": "state.stability",
+                "gte": 50
+              },
+              {
+                "var": "state.legitimacy",
+                "gte": 42
+              },
+              {
+                "var": "state.inflation",
+                "lt": 3
+              },
+              {
+                "var": "state.parliamentSupport",
+                "gte": 55
+              }
+            ]
+          },
+          "factors": [
+            {
+              "var": "state.democraticNorms",
+              "weight": 3,
+              "min": 40,
+              "max": 70,
+              "label": "民主制度"
+            },
+            {
+              "var": "state.stability",
+              "weight": 2,
+              "min": 40,
+              "max": 70,
+              "label": "社会稳定"
+            },
+            {
+              "var": "state.legitimacy",
+              "weight": 2,
+              "min": 35,
+              "max": 65,
+              "label": "政府合法性"
+            },
+            {
+              "var": "derived.annualInflation",
+              "weight": 1,
+              "min": 200,
+              "max": 5,
+              "label": "物价稳定"
+            },
+            {
+              "var": "state.unemployment",
+              "weight": 1,
+              "min": 15,
+              "max": 3,
+              "label": "就业"
+            },
+            {
+              "var": "state.parliamentSupport",
+              "weight": 1,
+              "min": 40,
+              "max": 75,
+              "label": "议会基础"
+            }
+          ],
+          "epilogue": "{date}，共和国举行了第一次国会选举。投票站前排起长队，选民没有抛弃共和国：拥护宪法的政党保住了多数。一年半以前，柏林街头还在交火；如今，权力在议会里依法交接。赔款、通胀与右翼的怨恨都还在，前面的路还很长——但德国的第一个民主政体，已经站稳了脚跟。"
+        },
+        "welfare_state": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "policy.unemployment_relief.active",
+                "eq": 1
+              },
+              {
+                "var": "policy.labor_protection.active",
+                "eq": 1
+              },
+              {
+                "var": "faction.workers.support",
+                "gte": 55
+              },
+              {
+                "var": "state.democraticNorms",
+                "gte": 45
+              },
+              {
+                "var": "state.inflation",
+                "lt": 10
+              }
+            ]
+          }
+        },
+        "prosperous_divided": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "state.industrialOutput",
+                "gte": 60
+              },
+              {
+                "var": "state.unemployment",
+                "lt": 9
+              },
+              {
+                "any": [
+                  {
+                    "var": "state.stability",
+                    "lt": 52
+                  },
+                  {
+                    "var": "state.parliamentSupport",
+                    "lt": 55
+                  },
+                  {
+                    "var": "state.legitimacy",
+                    "lt": 40
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "conservative_government": {
+          "requires": {
+            "all": [
+              {
+                "var": "flag.election_postponed",
+                "lt": 1
+              },
+              {
+                "var": "faction.officers.support",
+                "gte": 40
+              },
+              {
+                "var": "faction.industrialists.support",
+                "gte": 50
+              },
+              {
+                "var": "faction.bureaucrats.support",
+                "gte": 45
+              },
+              {
+                "var": "state.democraticNorms",
+                "gte": 25
+              }
+            ]
+          }
+        },
+        "authoritarian": {
+          "requires": {
+            "any": [
+              {
+                "var": "state.democraticNorms",
+                "lt": 32
+              },
+              {
+                "var": "flag.decrees",
+                "gte": 4
+              },
+              {
+                "var": "flag.election_postponed",
+                "gte": 1
+              }
+            ]
+          },
+          "factors": [
+            {
+              "var": "flag.election_postponed",
+              "weight": 3,
+              "min": 0,
+              "max": 1,
+              "label": "推迟大选"
+            },
+            {
+              "var": "state.democraticNorms",
+              "weight": 3,
+              "min": 50,
+              "max": 10,
+              "label": "民主被侵蚀"
+            },
+            {
+              "var": "faction.officers.support",
+              "weight": 1,
+              "min": 40,
+              "max": 85,
+              "label": "军方支持"
+            },
+            {
+              "var": "flag.decrees",
+              "weight": 1,
+              "min": 0,
+              "max": 6,
+              "label": "紧急法令"
+            },
+            {
+              "var": "state.stability",
+              "weight": 1,
+              "min": 30,
+              "max": 70,
+              "label": "强制下的秩序"
+            }
+          ]
+        },
+        "muddling_through": {
+          "requires": {
+            "var": "flag.election_postponed",
+            "lt": 1
+          },
+          "epilogue": "{date}，国会选举结束了，共和国活了下来。没有发生革命，也没有发生政变——但财政、阶级对立与民族怨恨都没有得到真正的解决，新国会里也没有稳定的多数。下一次危机来临时，这个国家能否经受得住，谁也说不准。"
+        }
+      }
+    },
+    {
+      "id": "full",
+      "name": "完整",
+      "label": "完整 · 60 个月",
+      "maxTurns": 60,
+      "goal": "你将领导共和国政府，从1919年1月开始执政五年。",
+      "endTitle": "执政五年"
+    }
+  ],
+  "newspaperName": "共和国日报",
+  "currencyName": "金马克",
+  "initialState": {
+    "treasury": 900,
+    "debt": 40000,
+    "revenue": 370,
+    "expenditure": 700,
+    "industrialOutput": 45,
+    "potentialOutput": 70,
+    "unemployment": 8.5,
+    "inflation": 3.0,
+    "expectedInflation": 3.0,
+    "priceLevel": 100,
+    "wageIndex": 100,
+    "realMoney": 8000,
+    "moneySupply": 100,
+    "currencyCredibility": 55,
+    "foodSupply": 74,
+    "reparations": 0,
+    "strikeIntensity": 18,
+    "demobilization": 2.5,
+    "recovery": 0,
+    "stability": 38,
+    "legitimacy": 50,
+    "adminCapacity": 55,
+    "internationalRelations": -60,
+    "politicalCapital": 6,
+    "parliamentSupport": 76,
+    "democraticNorms": 45
+  },
+  "initialFlags": {
+    "blockade": 1,
+    "decrees": 0,
+    "versailles": 0,
+    "reparations_default": 0,
+    "wage_pressure": 0
+  },
+  "economy": {
+    "refOutput": 50,
+    "wageBase": 2400,
+    "profitBase": 1150,
+    "consumptionBase": 4000,
+    "incomeTaxRate": 0.08,
+    "corporateTaxRate": 0.1,
+    "consumptionTaxRate": 0.07,
+    "stateEnterpriseBase": 40,
+    "taxLagMonths": 2,
+    "adminSpending": 160,
+    "militarySpending": 170,
+    "pensionSpending": 140,
+    "socialBaseSpending": 30,
+    "foodSubsidy": 40,
+    "interestRateAnnual": 0.045,
+    "treasuryFloor": 100,
+    "bondCapacityBase": 140,
+    "baseMoneyGrowth": 0.008,
+    "moneyDemandElasticity": 4,
+    "moneyAdjustSpeed": 0.35,
+    "potentialMax": 100,
+    "potentialRecovery": 0.006,
+    "naturalUnemployment": 2.5,
+    "okunCoefficient": 10,
+    "foodBase": 95,
+    "intlEquilibrium": -20,
+    "laborForceMillions": 25
+  },
+  "politics": {
+    "pcBase": 2,
+    "pcCap": 10,
+    "decreePcSurcharge": 2,
+    "baseReformsPerTurn": 1,
+    "revokeCooldown": 4,
+    "maxEventsPerTurn": 3
+  },
+  "scheduledEvents": [
+    {
+      "event": "spartacist_uprising",
+      "turn": 1
+    },
+    {
+      "event": "versailles_treaty",
+      "turn": 6
+    },
+    {
+      "event": "constitution_assembly",
+      "turn": 8
+    },
+    {
+      "event": "reichstag_election",
+      "turn": 18
+    },
+    {
+      "event": "london_ultimatum",
+      "turn": 29
+    }
+  ],
+  "crisisRules": [
+    {
+      "id": "legitimacy_collapse",
+      "name": "政府倒台危机",
+      "condition": {
+        "var": "state.legitimacy",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.legitimacy",
+        "lt": 25
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "政府合法性跌入谷底。若持续{remaining}个月，内阁将被迫总辞。",
+      "advice": "改善民众最关心的问题：粮食、就业与物价；争取人口众多的工人与中产阶级。"
+    },
+    {
+      "id": "parliament_collapse",
+      "name": "议会不信任危机",
+      "condition": {
+        "var": "state.parliamentSupport",
+        "lt": 30
+      },
+      "warnCondition": {
+        "var": "state.parliamentSupport",
+        "lt": 42
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "执政联盟仅占少数席位，反对党正在酝酿不信任投票。若持续{remaining}个月，政府将倒台。",
+      "advice": "提高民众支持以扭转议员倒戈的趋势，或在事件中争取新的联盟伙伴。"
+    },
+    {
+      "id": "hyperinflation",
+      "name": "货币崩溃",
+      "condition": {
+        "var": "state.inflation",
+        "gt": 100
+      },
+      "warnCondition": {
+        "var": "state.inflation",
+        "gt": 20
+      },
+      "turnsToTrigger": 4,
+      "ending": "fiscal_collapse",
+      "warning": "恶性通货膨胀正在摧毁货币体系。若月通胀持续高于100%达{remaining}个月，国家财政将彻底崩溃。",
+      "advice": "停止印钞融资：削减开支、增加税收、争取赔款延期或外国贷款，并在条件允许时推行货币改革。"
+    },
+    {
+      "id": "civil_war",
+      "name": "内战边缘",
+      "condition": {
+        "var": "state.stability",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.stability",
+        "lt": 25
+      },
+      "turnsToTrigger": 3,
+      "ending": "turmoil",
+      "warning": "街头武装冲突此起彼伏，国家正滑向内战。若持续{remaining}个月，共和国将陷入长期动荡。",
+      "advice": "缓和激进派系的不满，解决粮食与失业问题；紧急状态法令可以短期恢复秩序，但有代价。"
+    },
+    {
+      "id": "military_takeover",
+      "name": "军人干政",
+      "condition": {
+        "var": "derived.coupRisk",
+        "gt": 85
+      },
+      "warnCondition": {
+        "var": "derived.coupRisk",
+        "gt": 60
+      },
+      "turnsToTrigger": 2,
+      "ending": "coup_dictatorship",
+      "warning": "军官团已公开蔑视文官政府。若持续{remaining}个月，军方将接管政权。",
+      "advice": "争取军官集团的支持或削弱其影响力与组织；保持社会稳定可以降低军方干政的借口。"
+    }
+  ],
+  "policyCategories": [
+    {
+      "id": "economy",
+      "name": "经济"
+    },
+    {
+      "id": "fiscal",
+      "name": "财政税收"
+    },
+    {
+      "id": "monetary",
+      "name": "货币"
+    },
+    {
+      "id": "social",
+      "name": "社会"
+    },
+    {
+      "id": "agriculture",
+      "name": "农业"
+    },
+    {
+      "id": "order",
+      "name": "军队与秩序"
+    },
+    {
+      "id": "diplomacy",
+      "name": "外交"
+    }
+  ]
+}
