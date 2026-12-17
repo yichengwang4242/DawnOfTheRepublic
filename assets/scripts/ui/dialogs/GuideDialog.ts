@@ -68,9 +68,9 @@ export class GuideDialog {
             const labW = 96;
             for (const [k, v] of STEPS) {
                 const top = y;
-                text(c, x, top, k, { size: Theme.fs.body, color: Theme.red, bold: true, width: labW, lineHeight: 24 });
+                const lab = text(c, x, top, k, { size: Theme.fs.body, color: Theme.red, bold: true, width: labW - 6, lineHeight: 24 });
                 body(v, { x: x + labW, w: iw - labW });
-                y = Math.max(y, top + 24) + 6;
+                y = Math.max(y, top + lab.h) + 6;
             }
             y += 8;
 

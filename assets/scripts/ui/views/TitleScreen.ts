@@ -1,3 +1,4 @@
+import { languageButton, localize } from '../../core/Locale';
 /**
  * TitleScreen：标题界面——新的执政（可选短局或完整五年，以及随机种子）、继续自动存档、读取手动存档。
  */
@@ -45,7 +46,8 @@ export class TitleScreen {
         const h = LAYOUT.compact ? 52 : 42;
         list.forEach((e, i) => {
             const selected = ui.scenario?.meta.id === e.id;
-            const parts = e.name.split(/\s*·\s*/);
+            // Split after translating, so the short English name ("France", "1848") is the one shown.
+            const parts = localize(e.name).split(/\s*·\s*/);
             const split = bw < 145 && parts.length === 2;
             button(parent, x + i * (bw + gap), y, bw, h, split ? parts[0] : e.name,
                 () => { void ui.selectScenario(e.id); }, {
@@ -119,9 +121,9 @@ export class TitleScreen {
         const fg = paintOf(n);
         let y = Math.max(30, H * 0.06);
         const startY = y;
-        text(n, 0, y, '— 机 密 档 案 —', { size: Theme.fs.small, color: Theme.red, bold: true, width: fw, align: 'center', wrap: false });
+        button(n, (fw - 114) / 2, y, 114, 24, languageButton(), () => ui.toggleLanguage(), { kind: 'paper', size: Theme.fs.small });
         y += 30;
-        const t = text(n, 0, y, sc ? sc.meta.name : '共和国的黎明', { size: 56, color: Theme.textInk, bold: true, width: fw, align: 'center', lineHeight: 70 });
+        const t = text(n, 0, y, sc ? sc.meta.name : '共和国的黎明', { wrap: false, shrink: true, size: 56, color: Theme.textInk, bold: true, width: fw, align: 'center', lineHeight: 70 });
         y += t.h + 2;
         const st = text(n, 0, y, TitleScreen.subtitle(ui), { size: Theme.fs.h3, color: Theme.textInkDim, width: fw, align: 'center', wrap: false });
         y += st.h + 16;
@@ -187,9 +189,9 @@ export class TitleScreen {
         /* 左栏 */
         const left = makeNode('left', n, pad, 0, leftW, fh);
         let y = 0;
-        text(left, 0, y, '— 机 密 档 案 —', { size: Theme.fs.small, color: Theme.red, bold: true });
+        button(left, (leftW - 114) / 2, y, 114, 24, languageButton(), () => ui.toggleLanguage(), { kind: 'paper', size: Theme.fs.small });
         y += 24;
-        const t = text(left, 0, y, sc ? sc.meta.name : '共和国的黎明', { size: 40, color: Theme.textInk, bold: true, width: leftW, lineHeight: 50 });
+        const t = text(left, 0, y, sc ? sc.meta.name : '共和国的黎明', { wrap: false, shrink: true, size: 40, color: Theme.textInk, bold: true, width: leftW, lineHeight: 50 });
         y += t.h;
         const st = text(left, 0, y, TitleScreen.subtitle(ui), { size: Theme.fs.body, color: Theme.textInkDim, width: leftW, wrap: false, shrink: true });
         y += st.h + 8;
@@ -261,9 +263,9 @@ export class TitleScreen {
         /* 标题与简介：放在按钮上方的空间里，垂直居中 */
         const head = makeNode('head', n, pad, 0, iw, 10);
         let y = 0;
-        text(head, 0, y, '— 机 密 档 案 —', { size: Theme.fs.small, color: Theme.red, bold: true, width: iw, align: 'center', wrap: false });
+        button(head, (iw - 114) / 2, y, 114, 24, languageButton(), () => ui.toggleLanguage(), { kind: 'paper', size: Theme.fs.small });
         y += 26;
-        const t = text(head, 0, y, sc ? sc.meta.name : '共和国的黎明', { size: Math.min(44, Math.floor(iw / 6.4)), color: Theme.textInk, bold: true, width: iw, align: 'center', lineHeight: 56 });
+        const t = text(head, 0, y, sc ? sc.meta.name : '共和国的黎明', { wrap: false, shrink: true, size: Math.min(44, Math.floor(iw / 6.4)), color: Theme.textInk, bold: true, width: iw, align: 'center', lineHeight: 56 });
         y += t.h;
         const st = text(head, 0, y, TitleScreen.subtitle(ui), { size: Theme.fs.body, color: Theme.textInkDim, width: iw, align: 'center', wrap: false, shrink: true });
         y += st.h + 10;

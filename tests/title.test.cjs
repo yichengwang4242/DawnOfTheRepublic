@@ -8,6 +8,7 @@ const path = require('node:path');
 const {loadScenario} = require('../tools/nodeScenario.ts');
 const {SaveSystem} = require('../assets/scripts/core/SaveSystem.ts');
 const modes = require('../assets/scripts/core/Modes.ts');
+const locale = require('../assets/scripts/core/Locale.ts');
 const views = require('../assets/scripts/ui/ViewIds.ts');
 const index = require('../assets/resources/scenarios/index.json').scenarios;
 const src = fs.readFileSync(path.join(__dirname,'../assets/scripts/ui/views/TitleScreen.ts'),'utf8');
@@ -22,7 +23,7 @@ function fixture() {
         text(parent,x,y,str,o){return {node:{}, h:o.lineHeight||o.size+4};},
         scroll(parent,x,y,w,h){return {content:{parent,x,y},setContentHeight(){}};}
     };
-    const modules = {'../ViewIds':views,'../../core/SaveSystem':{SaveSystem},'../../core/Modes':modes,
+    const modules = {'../../core/Locale':require('../assets/scripts/core/Locale.ts'),'../ViewIds':views,'../../core/SaveSystem':{SaveSystem},'../../core/Modes':modes,
         '../UIKit':kit,'../Theme':{Theme:{fs:{tiny:13,small:14,body:16,h3:18}}}};
     const mod = {};
     new Function('exports','require',js)(mod, key=>modules[key]);
@@ -37,10 +38,15 @@ for(const [layout,W,H] of [['portrait',356,631],['portrait',400,711],['portrait'
             selectScenario(id){this.scenario=loadScenario(id);this.showTitle();},
             startNewGame(seed,mode){this.started=[this.scenario.meta.id,mode];},
             loadSlot(slot){this.loaded=slot;},
+            toggleLanguage(){locale.setEnglish(!locale.isEnglish());this.showTitle();},
             showTitle(){buttons.length=0;screen.build(this,null,W,H);}
         };
         ui.showTitle();
         const tap=label=>{const btn=buttons.find(b=>b.caption.startsWith(label));assert.ok(btn,label);btn.click();};
+        tap('English');
+        assert.ok(buttons.some(b=>locale.localize(b.caption)==='New game'));
+        tap('简体中文');
+        assert.equal(locale.isEnglish(),false);
         for(const e of index){
             tap(e.name.split(' ')[0]);
             for(const mode of ['short','full']){

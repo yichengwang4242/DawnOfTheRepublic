@@ -159,7 +159,7 @@
     { "id": "electoral_law", "condition": { "var": "flag.electoral_law", "gte": 1 }, "priority": 64, "speaker": "内政部长",
       "text": "新选举法让近三百万人失去了选票，其中不少是工人。亲王正以普选权的保护者自居——这条法律给他的，可能比给我们的还多。" },
     { "id": "prince_absent", "condition": { "all": [ { "var": "flag.prince_return", "lt": 1 }, { "var": "turn", "lte": 3 } ] }, "priority": 58, "speaker": "内政部长",
-      "text": "流亡伦敦的路易-拿破仑·波拿巴，眼下还没有人当回事。可普选权给了九百万农民选票，他们记得的只有一个名字。如果农民对共和国的印象只剩下加税，这个名字迟早会派上用场。" },
+      "text": "流亡伦敦的路易-拿破仑·波拿巴，眼下还没有人当回事。可普选权把选票交给了九百万人，其中大半是农民，他们记得的只有一个名字。如果农民对共和国的印象只剩下加税，这个名字迟早会派上用场。" },
     { "id": "army_purge", "condition": { "all": [ { "var": "flag.prince_return", "gte": 1 }, { "var": "policy.army_republicanization.active", "eq": 0 }, { "var": "turn", "lte": 14 } ] }, "priority": 57, "speaker": "战争部长",
       "text": "军中的将领大多是七月王朝提拔的人，亲王复出以后，已经有人向他示好。若要撤换不可靠的将领，宜早不宜迟：换人的几个月里军中会有怨气，之后就稳当了。" },
     { "id": "deflation", "condition": { "all": [ { "var": "state.inflation", "lt": -0.15 }, { "var": "turn", "gte": 2 } ] }, "priority": 50, "speaker": "财政部长",

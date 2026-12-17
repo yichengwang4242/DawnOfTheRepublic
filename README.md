@@ -1,12 +1,20 @@
 # 共和国的黎明 · Dawn of the Republic
 
-**v0.3.0**　单人历史政治模拟。每回合一个月。处理公文，选择改革，争取社会各派支持，面对可能提前终结任期的危机。
+**v0.4.0**　单人历史政治模拟。每回合一个月。处理公文，选择改革，争取社会各派支持，面对可能提前终结任期的危机。
 
 | 剧本 | 短局 | 完整 | 关键抉择 |
 | --- | ---: | ---: | --- |
 | 魏玛德国 · 1919 | 18 个月 | 60 个月 | 在赔款、就业和通胀之间维持政府信用 |
 | 韩国 · 1960 | 18 个月 | 48 个月 | 处理军中密谋、农村债务和经济发展 |
 | 法国 · 1848 | 10 个月 | 51 个月 | 应对六月危机，争取乡村选票，面对总统选举 |
+
+## English / 简体中文
+
+Select **English** above the title or in the in-game menu. Choose a country, select Short or Full, then press **New game**. Review all pending briefs, spend political capital on reforms if you wish, and end the month. Read the paper to see the consequences. You can change languages without restarting. Each scenario shares its autosave and manual save across both languages and campaign lengths.
+
+标题页或局内菜单可切换语言。语言偏好保存在本机，切换不会重开本局。英文全部从中文逐条人工翻译（不使用机器翻译），术语和人名统一按 [docs/english-style.md](docs/english-style.md)。
+
+The English catalog in `assets/scripts/core/English.ts` is translated by hand from the Chinese, with no machine translation; terms, names and style follow [docs/english-style.md](docs/english-style.md). Entries may contain placeholders such as `{date}` or `{policy}`: the filled-in Chinese is matched to the whole English sentence, so word order follows the English. `englishScoped` holds per-scenario overrides (国会 is the Reichstag in Germany and the National Assembly in Korea). Keep canonical scenario data unchanged when editing translations, and add an English entry for every new Chinese string. Run `npm test` to check display strings, placeholders and save compatibility.
 
 ## 手机与桌面
 

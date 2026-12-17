@@ -1,3 +1,4 @@
+import { isEnglish, localize } from '../../core/Locale';
 /**
  * OfficeView：政府办公室——本月国情报告、顾问意见、待批公文、本月已作决定。
  */
@@ -142,8 +143,10 @@ export class OfficeView {
             cy += st.h + 8;
             const tt = text(cn, 12, cy, def.title, { size: Theme.fs.h3, color: Theme.textInk, bold: true, width: cw });
             cy += tt.h + 4;
-            const desc = gm.ctx.events.describe(def);
-            const short = desc.length > 42 ? desc.substring(0, 40) + '……' : desc;
+            const desc = localize(gm.ctx.events.describe(def));
+            const short = isEnglish()
+                ? (desc.length > 105 ? desc.slice(0, 102).replace(/\s+\S*$/, '') + '…' : desc)
+                : desc.length > 42 ? desc.substring(0, 40) + '……' : desc;
             cy = para(cn, 12, cy, cw, short, { size: Theme.fs.small, color: Theme.textInkDim });
             cy += 8;
             button(cn, 12, cy, cw, 34, '批  阅', () => ui.openEvent(pending.uid), { kind: 'stamp', size: Theme.fs.body });

@@ -40,8 +40,8 @@ export class BottomBar {
 
         const s = gm.state;
         const ended = s.phase !== 'playing';
-        text(node, 16, 10, '本月待办', { size: Theme.fs.small, color: Theme.copperLight, bold: true });
-        text(node, 16, 32, ended ? '执政已结束' : `${gm.ctx.date.year}年${gm.ctx.date.month}月`, { size: Theme.fs.tiny, color: Theme.textDim });
+        text(node, 16, 10, '本月待办', { size: Theme.fs.small, color: Theme.copperLight, bold: true, width: 86, wrap: false, shrink: true, height: 20 });
+        text(node, 16, 32, ended ? '执政已结束' : `${gm.ctx.date.year}年${gm.ctx.date.month}月`, { size: Theme.fs.tiny, color: Theme.textDim, width: 86, wrap: false, shrink: true, height: 16 });
 
         const todos: Todo[] = [];
         const pending = s.pendingEvents.length;

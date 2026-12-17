@@ -54,8 +54,9 @@ export class TopBar {
         }
 
         const sc = gm.scenario.meta;
-        text(node, 16, 8, sc.name, { size: Theme.fs.h3, color: Theme.copperLight, bold: true });
-        text(node, 16, 32, gm.ctx.mode.subtitle || sc.subtitle, { size: Theme.fs.tiny, color: Theme.textDim });
+        // Fixed width so a longer (English) title shrinks instead of running into the date.
+        text(node, 16, 8, sc.name, { size: Theme.fs.h3, color: Theme.copperLight, bold: true, width: 146, wrap: false, shrink: true, height: 24 });
+        text(node, 16, 32, gm.ctx.mode.subtitle || sc.subtitle, { size: Theme.fs.tiny, color: Theme.textDim, width: 146, wrap: false, shrink: true, height: 16 });
 
         // 日期与回合
         const d = gm.ctx.date;

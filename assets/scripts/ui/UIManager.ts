@@ -1,3 +1,4 @@
+import { isEnglish, setEnglish, setLocaleScenario, LANGUAGE_KEY } from '../core/Locale';
 /**
  * UIManager：界面总调度。
  *  - 持有 GameManager，只调用它的公开接口（读状态 / 发操作），不做任何经济或政治计算；
@@ -63,7 +64,9 @@ export class UIManager {
     private layerToast!: Node;
 
     gm: GameManager | null = null;
-    scenario: Scenario | null = null;
+    private _scenario: Scenario | null = null;
+    get scenario(): Scenario | null { return this._scenario; }
+    set scenario(s: Scenario | null) { this._scenario = s; setLocaleScenario(s ? s.meta.id : ''); }
     scenarioIndex: ScenarioIndexEntry[] = [];
     readonly saves = new SaveSystem(new CocosStorage());
 
@@ -124,7 +127,15 @@ export class UIManager {
         for (const r of modals) r();
     }
 
+    toggleLanguage(): void {
+        setEnglish(!isEnglish());
+        new CocosStorage().setItem(LANGUAGE_KEY, isEnglish() ? 'en' : 'zh');
+        if (this.onTitle || !this.gm) this.showTitle();
+        else this.buildFrame();
+    }
+
     async boot(): Promise<void> {
+        setEnglish(new CocosStorage().getItem(LANGUAGE_KEY) === 'en');
         this.saves.migrateLegacy(AUTO_SLOT);
         this.saves.migrateLegacy(MANUAL_SLOT);
         text(this.layerMain, 0, this.H / 2 - 12, '正在调阅档案……', { size: Theme.fs.h3, color: Theme.textDim, width: this.W, align: 'center', wrap: false });

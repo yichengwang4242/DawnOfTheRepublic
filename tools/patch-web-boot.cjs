@@ -1,7 +1,7 @@
 /**
  * 网页版启动提示：Cocos 的网页模板在引擎下载、启动完成前只有一块空白画布，
  * 加载慢或出错时玩家只看到灰屏，也无从反馈。本脚本在构建产物中注入：
- *   - “正在加载……N 秒”的提示；
+ *   - “正在加载……N 秒”的提示（玩家选了英文时显示 “Loading… N s”）；
  *   - 加载出错或超过 40 秒仍未进入游戏时，在屏幕上显示错误、浏览器型号和已加载的文件，便于截图反馈；
  *   - 游戏启动后（GameRoot.start 调用 window.__dotrBooted）提示自动移除。
  *
@@ -22,6 +22,11 @@ const SNIPPET = `
   var el = document.getElementById('${MARK}');
   var t0 = Date.now();
   var done = false;
+  // 与游戏内的语言设置（Locale.LANGUAGE_KEY）一致
+  var en = false;
+  try { en = localStorage.getItem('dotr.language') === 'en'; } catch (e) { /* 隐私模式可能禁用存储 */ }
+  function L(zh, enText) { return en ? enText : zh; }
+  if (en && el) el.innerHTML = 'Loading…';
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'; }); }
   function files() {
     var out = [];
@@ -46,22 +51,22 @@ const SNIPPET = `
     el.style.pointerEvents = 'auto';
     el.innerHTML = '<div style="font:bold 16px/1.6 serif;color:#e8a08a">' + esc(title) + '</div>'
       + (detail ? esc(detail).slice(0, 600) + '<br><br>' : '<br>')
-      + '浏览器：' + esc(navigator.userAgent) + '<br><br>'
-      + '已加载的文件：<br>' + esc(files().join('\\n')).replace(/\\n/g, '<br>')
-      + '<br><br><span style="font:14px/1.6 serif;color:#c9b48a">请截图发给开发者。</span>';
+      + L('浏览器：', 'Browser: ') + esc(navigator.userAgent) + '<br><br>'
+      + L('已加载的文件：', 'Files loaded:') + '<br>' + esc(files().join('\\n')).replace(/\\n/g, '<br>')
+      + '<br><br><span style="font:14px/1.6 serif;color:#c9b48a">' + L('请截图发给开发者。', 'Please send a screenshot to the developer.') + '</span>';
   }
   var timer = setInterval(function () {
     var s = Math.round((Date.now() - t0) / 1000);
-    if (s >= ${TIMEOUT_S}) report('加载超过 ${TIMEOUT_S} 秒仍未进入游戏', '');
-    else if (!done && el) el.innerHTML = '正在加载……' + s + ' 秒';
+    if (s >= ${TIMEOUT_S}) report(L('加载超过 ${TIMEOUT_S} 秒仍未进入游戏', 'The game has not started after ${TIMEOUT_S} seconds'), '');
+    else if (!done && el) el.innerHTML = L('正在加载……' + s + ' 秒', 'Loading… ' + s + ' s');
   }, 1000);
   window.__dotrBootError = function (err) {
-    report('加载失败', err && (err.stack || err.message) ? (err.message || '') + '\\n' + (err.stack || '') : String(err));
+    report(L('加载失败', 'Failed to load'), err && (err.stack || err.message) ? (err.message || '') + '\\n' + (err.stack || '') : String(err));
   };
   window.addEventListener('error', function (e) {
     var t = e && e.target;
-    if (t && t !== window && (t.src || t.href)) report('文件加载失败', t.src || t.href);
-    else report('脚本错误', (e.message || '') + '  @ ' + (e.filename || '').replace(location.origin, '') + ':' + (e.lineno || ''));
+    if (t && t !== window && (t.src || t.href)) report(L('文件加载失败', 'A file failed to load'), t.src || t.href);
+    else report(L('脚本错误', 'Script error'), (e.message || '') + '  @ ' + (e.filename || '').replace(location.origin, '') + ':' + (e.lineno || ''));
   }, true);
   window.addEventListener('unhandledrejection', function (e) { window.__dotrBootError(e && e.reason); });
   window.__dotrBooted = function () {

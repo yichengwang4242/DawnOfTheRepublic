@@ -1,7 +1,7 @@
 {
   "name": "dawn-of-the-republic",
   "productName": "共和国的黎明·内阁版",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "共和国的黎明：三剧本历史政治模拟（桌面版外壳）",
   "private": true,
   "main": "main.js",

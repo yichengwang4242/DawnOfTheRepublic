@@ -8,6 +8,7 @@ import { Theme } from '../Theme';
 import { clearChildren, drawRect, text, hotspot, makeNode, scroll, meter, setRect, paintOf } from '../UIKit';
 import { lastDelta, lastFactionDelta, deltaGood, colorFor, arrow, valueText, supportLabel } from '../Present';
 import { INDICATOR_MAP } from '../../core/Indicators';
+import { isEnglish } from '../../core/Locale';
 
 const KEYS = ['stability', 'adminCapacity', 'internationalRelations', 'parliamentSupport', 'industrialOutput', 'foodSupply', 'currencyCredibility', 'debt', 'strikeIntensity'];
 
@@ -91,15 +92,16 @@ export const StatusBlocks = {
         y = StatusBlocks.title(c, x, y, w, '派系支持', '支持度 / 激进');
         const inner = w - 28;
         const x0 = x + 14;
-        const nameW = Math.round(inner * 0.28);
-        const supW = Math.round(inner * 0.42);
+        // English group names are longer ("Middle class", "Civil servants"): give them more room.
+        const nameW = Math.round(inner * (isEnglish() ? 0.34 : 0.28));
+        const supW = Math.round(inner * (isEnglish() ? 0.36 : 0.42));
         const dW = Math.round(inner * 0.15);
         const rowH = Theme.fs.small + 18;
         for (const f of gm.scenario.factions) {
             const st = s.factions[f.id];
             const d = lastFactionDelta(gm, f.id);
             const col = st.support >= 55 ? Theme.goodOnDark : st.support >= 40 ? Theme.textOnDark : Theme.badOnDark;
-            text(c, x0, y, f.shortName, { size: Theme.fs.small, color: Theme.textOnDark, width: nameW, wrap: false, shrink: true });
+            text(c, x0, y, f.shortName, { size: Theme.fs.small, color: Theme.textOnDark, width: nameW - 4, wrap: false, shrink: true });
             text(c, x0 + nameW, y, `${st.support.toFixed(0)} ${supportLabel(st.support)}`, { size: Theme.fs.small, color: col, width: supW, wrap: false, shrink: true });
             text(c, x0 + nameW + supW, y, Math.abs(d) >= 0.5 ? arrow(d) + Math.abs(d).toFixed(0) : '—', { size: Theme.fs.tiny, color: colorFor(Math.abs(d) >= 0.5 ? d > 0 : null, true), width: dW, wrap: false, align: 'right' });
             text(c, x0 + nameW + supW + dW, y, st.radicalism.toFixed(0), { size: Theme.fs.tiny, color: st.radicalism >= 55 ? Theme.badOnDark : Theme.textDim, width: inner - nameW - supW - dW, wrap: false, align: 'right' });

@@ -137,30 +137,30 @@ function buildMenu() {
         template.push({
             label: app.name,
             submenu: [
-                { role: 'about', label: `关于${TITLE}` },
+                { role: 'about', label: `关于${TITLE} / About` },
                 { type: 'separator' },
-                { role: 'hide', label: `隐藏${TITLE}` },
-                { role: 'hideOthers', label: '隐藏其他' },
-                { role: 'unhide', label: '全部显示' },
+                { role: 'hide', label: `隐藏${TITLE} / Hide` },
+                { role: 'hideOthers', label: '隐藏其他 / Hide Others' },
+                { role: 'unhide', label: '全部显示 / Show All' },
                 { type: 'separator' },
-                { role: 'quit', label: `退出${TITLE}` },
+                { role: 'quit', label: `退出${TITLE} / Quit` },
             ],
         });
     } else {
-        template.push({ label: '游戏', submenu: [{ role: 'quit', label: '退出' }] });
+        template.push({ label: '游戏 / Game', submenu: [{ role: 'quit', label: '退出 / Quit' }] });
     }
-    const viewMenu = [{ role: 'togglefullscreen', label: '切换全屏' }];
+    const viewMenu = [{ role: 'togglefullscreen', label: '切换全屏 / Toggle Full Screen' }];
     if (DEV) {
-        viewMenu.push({ type: 'separator' }, { role: 'reload', label: '重新载入' }, { role: 'toggleDevTools', label: '开发者工具' });
+        viewMenu.push({ type: 'separator' }, { role: 'reload', label: '重新载入 / Reload' }, { role: 'toggleDevTools', label: '开发者工具 / Developer Tools' });
     }
-    template.push({ label: '显示', submenu: viewMenu });
+    template.push({ label: '显示 / View', submenu: viewMenu });
     template.push({
-        label: '窗口',
+        label: '窗口 / Window',
         submenu: [
-            { role: 'minimize', label: '最小化' },
-            ...(isMac ? [{ role: 'zoom', label: '缩放' }] : []),
+            { role: 'minimize', label: '最小化 / Minimize' },
+            ...(isMac ? [{ role: 'zoom', label: '缩放 / Zoom' }] : []),
             { type: 'separator' },
-            { role: 'close', label: '关闭窗口' },
+            { role: 'close', label: '关闭窗口 / Close Window' },
         ],
     });
     Menu.setApplicationMenu(Menu.buildFromTemplate(template));

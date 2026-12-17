@@ -1,0 +1,114 @@
+# English text: style guide and glossary
+
+The English version is a display layer. The simulation, saves and scenario JSON stay in Chinese; `assets/scripts/core/English.ts` maps each Chinese string to English, and `Locale.ts` looks strings up when they are drawn. Translate by hand from the Chinese. Do not run text through machine translation.
+
+## How lookup works
+
+1. **Whole string.** Most strings (event descriptions, options, news, history notes) are looked up whole.
+2. **Templates.** Entries may contain placeholders such as `{date}`, `{unemployment}`, `{policy}`, `{remaining}`. When the game fills them in, the filled text is still matched to the whole entry, and the values are inserted into the English in whatever position the translation puts them. So write natural English word order, and keep every placeholder exactly once per occurrence in the Chinese (same spelling, same count).
+3. **Per scenario.** `englishScoped[scenarioId]` overrides the shared table when the same Chinese needs different English in different scenarios (国会: “Reichstag” in Germany, “National Assembly” in Korea).
+4. **Fallback.** Anything else is taken apart and each part looked up again, in this order:
+   - leading marks the code adds (“□ ”, “! ”, “• ”) and trailing arrows (“ ▾”) are kept and the text between them is translated;
+   - text inside “ ”, 「 」, 《 》 or （ ） is translated and rewrapped;
+   - lines;
+   - parts joined by “ · ” or a full-width space (they come out joined by “ · ”), unless the text before the first full-width space is itself an entry such as `"诉求　": "Demands: "`;
+   - “label：text” pairs;
+   - sentences;
+   - finally, short entries pieced together. That last step reads badly, so any composite string players see often should get a whole-string or template entry.
+
+What placeholders become on screen: `{date}` → “Mar 1848”; percentages → “12.3%”; money → “40M francs”, “1.5B gold marks”, “$2.1M”; `{policy}` → the policy’s English name; `{remaining}` → a number of months.
+
+- A year and month written as two placeholders, `{a}年{b}月`, are filled with the year and the month’s abbreviation: write them as “{b} {a}” (→ “Mar 1848”).
+- After a template is filled, “1 months”, “1 more turns”, “1 briefs” and the like are turned into the singular automatically.
+- Interface text that code assembles from parts can be given a whole-sentence entry with named placeholders, e.g. `"危机：{a}（{b} 个月内）": "Crisis: {a} (within {b} months)"`. Placeholders need at least two Chinese characters of fixed text around them and cannot sit side by side.
+- A template is used only if every value it captures translates with no Chinese left; otherwise the lookup moves on. So a short template such as `"{a}支持度": "{a} support"` cannot swallow a longer sentence that merely ends the same way.
+
+## Style
+
+- **American spelling** (labor, center, defense, -ize). Curly quotes “ ” and apostrophes ’.
+- **Plain, sober, period-aware English.** Government memos, newspapers and archive notes of the time, written for a modern reader. No modern jargon (stakeholders, optics, narrative), no clichés, no slang, no exclamation marks unless the Chinese shouts.
+- **Say exactly what the Chinese says.** Do not add facts, drop facts, soften or sharpen. Keep numbers, dates and names. Chinese often omits the subject; supply the natural one.
+- **Tense and voice by field:**
+  - Event description: present tense, as a situation report (“Thousands of unemployed workers rally in the Lustgarten.”).
+  - Historical note: past tense, factual (“The rising was crushed by 12 January 1919.”).
+  - Option text: a short imperative decision (“Send in the Freikorps”, “Negotiate with the Independents”). Aim for 45 characters or fewer.
+  - Option hint: a short consequence note, sentences or semicolon-separated clauses, under about 120 characters where the Chinese allows.
+  - Effect labels and modifier labels: short noun phrases (“Memory of the bloody repression”).
+  - Event, ending and newspaper titles and headlines: Title Case, concise. Policy names, buttons, menu items: sentence case.
+- **Numbers in prose:** “1919年1月” → “January 1919”; “1.5亿金马克” → “150 million gold marks”; “4000万法郎” → “40 million francs”; “十万” → “100,000”; “六成” → “60 percent” or “three in five”.
+- **Length.** Labels and buttons have fixed widths and shrink to fit; keep them short. Long prose wraps freely.
+- **Leading or trailing spaces and punctuation** in a source string are there because code joins it to other text: keep the English equivalent (a trailing “（” becomes “ (”, a leading “，” becomes “, ”).
+
+## Shared terms (all scenarios)
+
+| Chinese | English |
+|---|---|
+| 公文 / 待批公文 | brief / pending briefs |
+| 批阅 | Review |
+| 结束本月 | End month |
+| 政治资本 | political capital |
+| 推行 / 撤销 | enact / repeal |
+| 紧急法令 / 政府法令 / 紧急命令 | emergency decree / government decree / emergency order |
+| 实施中 | In force |
+| 号外 | Extra |
+| 国势 (tab) | Nation |
+| 办公室 (tab) | Office |
+| 派系 (tab) | Groups |
+| 史料 / 历史 | Historical note / History |
+| 短局 / 完整 | Short / Full |
+| 新的执政 | New game |
+| 自动存档 / 手动存档 | autosave / manual save |
+| 回合 | turn (on screen “Turn 3”) |
+| 支持度 | support |
+| 合法性 | legitimacy |
+| 社会稳定度 | social stability |
+| 政变风险 | coup risk |
+| 议会支持率 | parliamentary support |
+| 国库 | treasury |
+| 赤字 | deficit |
+| 银行垫款 | central-bank advances (France: Bank of France advances) |
+| 印钞 | printing money |
+| 通胀 / 通货膨胀 | inflation |
+| 失业率 | unemployment |
+| 实际工资 | real wages |
+| 结局 | ending |
+
+## Germany 1919 (`weimar1919`)
+
+Currency 金马克 gold marks, 纸马克 paper marks. Newspaper 共和国日报 *The Republic Daily*. Player: the Chancellor (总理) of the Reich government.
+
+Groups: 产业工人 Industrial workers · 农民 Farmers · 工商资本家 Business owners · 城市中产阶级 Urban middle class · 军官集团 Officer corps · 公务员与传统官僚 Civil servants and traditional elites.
+
+Names: 国会 Reichstag · 国民议会 National Assembly · 总统 Reich President · 总理 Chancellor · 国防军 Reichswehr · 自由军团 Freikorps · 帝国银行 Reichsbank · 协约国 the Allies · 凡尔赛和约 Treaty of Versailles · 赔款委员会 Reparation Commission · 鲁尔 the Ruhr · 上西里西亚 Upper Silesia · 莱茵兰 Rhineland · 斯巴达克同盟 Spartacist League · 工人士兵委员会 workers’ and soldiers’ councils · 社会民主党 / 社民党 Social Democrats (SPD) · 独立社会民主党 / 独立社民党 Independent Social Democrats (USPD) · 共产党 Communists (KPD) · 中央党 Center Party · 民主党 Democrats (DDP) · 人民党 People’s Party (DVP) · 民族人民党 Nationalists (DNVP) · 艾伯特 Ebert · 谢德曼 Scheidemann · 诺斯克 Noske · 埃茨贝格尔 Erzberger · 拉特瑙 Rathenau · 施特雷泽曼 Stresemann · 卡普 Kapp · 吕特维茨 Lüttwitz · 兴登堡 Hindenburg · 鲁登道夫 Ludendorff · 李卜克内西 Karl Liebknecht · 罗莎·卢森堡 Rosa Luxemburg · 卢斯特花园 Lustgarten · 镜厅 Hall of Mirrors.
+
+## South Korea 1960 (`korea1960`)
+
+Currency 圜 hwan; amounts mostly in 美元 US dollars. Newspaper 汉城日报 *The Seoul Daily*. Player: the Prime Minister (总理) of the Second Republic. Romanize Korean names in McCune–Reischauer style as used in the period English press, family name first.
+
+Groups: 农民 Farmers · 城市劳工 Urban workers · 学生与市民 Students and citizens · 企业家 Business · 军队 Military · 官僚与警察 Bureaucrats and police.
+
+Names: 国会 National Assembly · 民议院 House of Representatives · 参议院 House of Councillors · 总理府 Prime Minister’s Office · 总统 President · 四月革命 April Revolution · 3·15 舞弊选举 rigged March 15 election · 民主党 Democratic Party · 新派 / 旧派 New Faction / Old Faction · 新民党 New Democratic Party · 自由党 Liberal Party · 汉城 Seoul · 美援 US aid · 对等资金 counterpart funds · 美国剩余农产品 US surplus farm goods (PL 480) · 春荒 spring hunger · 高利债 usurious debt · 不正蓄财 illicit wealth · 教员工会 teachers’ union · 张勉 Chang Myon · 尹潽善 Yun Po-sun · 李承晚 Syngman Rhee · 朴正熙 Park Chung-hee · 金钟泌 Kim Jong-pil · 张都暎 Chang Do-yong · 许政 Huh Chung · 陆军参谋总长 Army Chief of Staff · 少壮派军官 young officers · 整军运动 the purification-of-the-army movement · 板门店 Panmunjom · 韩日会谈 Korea–Japan talks.
+
+Indicator names: 圜的信用 Confidence in the hwan (short: Hwan) · 美国援助 US aid · 对美关系 Relations with the US (short: US ties) · 国会支持率 Assembly support · 战后复兴进度 Postwar reconstruction.
+
+## France 1848 (`france1848`)
+
+Currency 法郎 francs, 生丁 centimes. Newspaper 总汇通报 *Le Moniteur universel*. Player: the head of the Provisional Government (政府首脑), later of the government of the Republic.
+
+戒严 is the French *état de siège*: write “state of siege” (“Paris is under a state of siege”, “Declare a state of siege”), never “martial law”. In Korea 戒严 (비상계엄) stays “martial law”.
+
+Groups: 农民 Farmers · 巴黎与城市工人 Paris and urban workers · 小资产者与国民自卫军 Small proprietors and the National Guard · 银行家与名流 Bankers and notables · 军队 Army · 官员与教士 Officials and clergy.
+
+Names: 临时政府 Provisional Government · 执行委员会 Executive Commission · 国民议会 / 制宪议会 National Assembly / Constituent Assembly · 立法议会 Legislative Assembly · 国家工场 National Workshops · 卢森堡委员会 Luxembourg Commission · 45 生丁（附加税） the 45-centime surtax · 法兰西银行 Bank of France · 银行券 banknotes · 国民自卫军 National Guard · 机动国民卫队 Mobile Guard · 六月起义 / 六月事件 June Days · 街垒 barricades · 俱乐部 clubs · 秩序党 Party of Order · 山岳派 the Mountain · 民主社会党 Democratic Socialists · 正统派 Legitimists · 奥尔良派 Orléanists · 波拿巴派 Bonapartists · 路易-拿破仑 Louis-Napoléon (Bonaparte) · 亲王 the Prince · 亲王总统 the Prince-President · 拉马丁 Lamartine · 赖德律-洛兰 Ledru-Rollin · 路易·勃朗 Louis Blanc · 阿尔贝 Albert · 卡芬雅克 Cavaignac · 梯也尔 Thiers · 尚加尼耶 Changarnier · 法卢 Falloux · 奥迪隆·巴罗 Odilon Barrot · 格雷维 Grévy · 庇护九世 Pius IX · 罗马共和国 Roman Republic · 爱丽舍宫 the Élysée · 市政厅 Hôtel de Ville · 拿破仑传奇 the Napoleonic legend.
+
+Indicator names: 路易-拿破仑的声望 Louis-Napoléon’s popularity (short: Bonaparte) · 工人骚动 Worker unrest (short: Unrest) · 列强关系 Relations with the Powers (short: Powers) · 共和制度巩固度 Republican consolidation (short: Republic) · 国家信用 Public credit (short: Credit) · 工商业信用恢复 Recovery of business credit.
+
+## Further names used in the translation
+
+- Germany: 全德工会联合会 General German Trade Union Federation · 德国工业联合会 Reich Association of German Industry · 协约国军事监督委员会 Inter-Allied Military Control Commission · 共和国保护法 Law for the Protection of the Republic · 比勒费尔德协议 Bielefeld Agreement · 地产抵押马克 Rentenmark · 拉帕洛条约 Treaty of Rapallo · 履约政策 policy of fulfillment · 十一月罪人 November criminals · 工厂代表会 works councils · 容克 Junkers.
+- South Korea: 釜山 Pusan · 大邱 Taegu · 光州 Kwangju · 仁川 Inchon · 光化门 Kwanghwamun · 社会大众党 Socialist Mass Party · 反谍部队 Counter Intelligence Corps · 军事革命委员会 Military Revolutionary Committee · 产业银行 Korea Reconstruction Bank · 内务部 Home Ministry · 财务部 Finance Ministry · 文教部 Ministry of Education.
+- France: 十二月十日会 Society of December 10 · 非洲军团 Army of Africa · 年金 rentes · 指券 assignats · 入市税 octroi · 保证金 caution money · 混合委员会 mixed commissions · 财务官 questors · 法兰西土地信贷银行 Crédit Foncier · 《致欧洲宣言》 Manifesto to Europe · 乌迪诺 Oudinot · 巴尔贝斯 Barbès · 布朗基 Blanqui · 拉斯拜尔 Raspail · 莫尔尼 Morny · 尚博尔伯爵 Count of Chambord · 尚加尼耶 Changarnier.
+
+## Checking
+
+`npm test` fails if any displayed string keeps Chinese characters or loses a placeholder.

@@ -1,3 +1,4 @@
+import { isEnglish, localize } from '../core/Locale';
 /**
  * UIKit：纯代码构建界面所需的基础部件。
  *
@@ -213,14 +214,14 @@ export function text(parent: Node, x: number, y: number, str: string, o: TextOpt
     } else if (o.width !== undefined) {
         lab.verticalAlign = Label.VerticalAlign.CENTER;
         lab.enableWrapText = false;
-        lab.overflow = o.shrink ? Label.Overflow.SHRINK : Label.Overflow.CLAMP;
+        lab.overflow = o.shrink || isEnglish() ? Label.Overflow.SHRINK : Label.Overflow.CLAMP;
         tr.setContentSize(o.width * s, (o.height || lh) * s);
     } else {
         lab.verticalAlign = Label.VerticalAlign.TOP;
         lab.enableWrapText = false;
         lab.overflow = Label.Overflow.NONE;
     }
-    lab.string = str;
+    lab.string = localize(str);
     lab.updateRenderData(true);
     n.setScale(1 / s, 1 / s, 1);
     return { node: n, label: lab, w: tr.width / s, h: tr.height / s };
@@ -229,7 +230,7 @@ export function text(parent: Node, x: number, y: number, str: string, o: TextOpt
 /** 估算单行文字宽度（中文按 1 个字号，数字与拉丁字母约 0.55 个字号） */
 export function textWidth(str: string, size: number): number {
     let w = 0;
-    for (const ch of str) w += ch.charCodeAt(0) > 0x2e7f ? size : size * 0.55;
+    for (const ch of localize(str)) w += ch.charCodeAt(0) > 0x2e7f ? size : size * 0.55;
     return w;
 }
 
@@ -250,7 +251,7 @@ export function textCentered(parent: Node, x: number, top: number, w: number, bo
 
 /** 改写已有文字（保持缩放约定），返回新高度 */
 export function setText(r: TextResult, str: string, color?: Color): number {
-    r.label.string = str;
+    r.label.string = localize(str);
     if (color) r.label.color = color;
     r.label.updateRenderData(true);
     const tr = r.node.getComponent(UITransform)!;
