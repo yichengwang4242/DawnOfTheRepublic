@@ -1,4 +1,5 @@
 import { isEnglish, localize } from '../core/Locale';
+import { breakLatinLines } from '../core/LineBreak';
 /**
  * UIKit：纯代码构建界面所需的基础部件。
  *
@@ -7,7 +8,7 @@ import { isEnglish, localize } from '../core/Locale';
  */
 import {
     Node, UITransform, Label, Color, Layers, ScrollView, Mask, EventTouch, BlockInputEvents, UIOpacity,
-    Sprite, SpriteFrame, Texture2D, game,
+    Sprite, SpriteFrame, Texture2D, game, view,
 } from 'cc';
 import { Theme } from './Theme';
 
@@ -190,6 +191,64 @@ export interface TextOpts {
 
 export interface TextResult { node: Node; label: Label; w: number; h: number }
 
+/* English line breaks. The engine's wrapper treats “ ‘ ( and ’ as words of their own, so a wrapped line can
+ * end on an opening quote or split “President’s” at the apostrophe. In English a wrapping label therefore gets
+ * its lines broken here, at spaces and dashes only (see LineBreak.ts), and assigned with explicit \n. Lines are
+ * measured as the engine measures them and kept a little narrower than the label, so the engine never breaks
+ * them again. Chinese text, and a platform without a canvas to measure with, keep the engine's own wrapping. */
+
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+
+/** A 2D context for measuring text: the web page's canvas, or on WeChat the adapter's (or wx's own) canvas. */
+function measureContext(): CanvasRenderingContext2D | null {
+    if (measureCtx !== undefined) return measureCtx;
+    measureCtx = null;
+    const g = globalThis as any;
+    const makers = [
+        () => g.document && typeof g.document.createElement === 'function' ? g.document.createElement('canvas') : null,
+        () => g.wx && typeof g.wx.createCanvas === 'function' ? g.wx.createCanvas() : null,
+    ];
+    for (const make of makers) {
+        try {
+            const canvas = make();
+            const ctx = canvas && typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+            if (ctx && typeof ctx.measureText === 'function' && ctx.measureText('Republic').width > 0) {
+                measureCtx = ctx as CanvasRenderingContext2D;
+                break;
+            }
+        } catch (e) { /* try the next one */ }
+    }
+    return measureCtx;
+}
+
+const brokenCache = new Map<string, string>();
+
+/** The string a label displays: localized and, for a wrapping label in English, already broken into lines. */
+function displayString(lab: Label, str: string): string {
+    const shown = localize(str);
+    if (!isEnglish() || !lab.enableWrapText || lab.overflow !== Label.Overflow.RESIZE_HEIGHT || !shown) return shown;
+    const width = lab.node.getComponent(UITransform)!.width;
+    const ctx = width > 0 ? measureContext() : null;
+    if (!ctx) return shown;
+    // The engine measures at the screen scale (ttfUtils: view.getScaleX()), with the font capped at 100px
+    // (TextProcessing._getStyleFontScale), using the font description from TextProcessing._getFontDesc.
+    let scale = view.getScaleX();
+    if (scale * lab.fontSize > 100 && lab.fontSize < 100) scale = 100 / lab.fontSize;
+    if (!(scale >= 1)) scale = 1;
+    const font = (lab.isItalic ? 'italic ' : '') + (lab.isBold ? 'bold ' : '') + (lab.fontSize * scale) + 'px ' + lab.fontFamily;
+    // A small margin: a very tall label makes the engine measure at a smaller scale (its canvas is capped at
+    // 2048px), where a platform that rounds glyph widths could come out a little wider.
+    const limit = width * scale * 0.995 - 1;
+    const key = font + '|' + limit + '|' + shown;
+    const hit = brokenCache.get(key);
+    if (hit !== undefined) return hit;
+    ctx.font = font;
+    const out = breakLatinLines(shown, limit, t => ctx.measureText(t).width) ?? shown;
+    if (brokenCache.size > 2000) brokenCache.clear();
+    brokenCache.set(key, out);
+    return out;
+}
+
 export function text(parent: Node, x: number, y: number, str: string, o: TextOpts = {}): TextResult {
     const s = UI.textScale;
     const size = o.size || Theme.fs.body;
@@ -221,7 +280,7 @@ export function text(parent: Node, x: number, y: number, str: string, o: TextOpt
         lab.enableWrapText = false;
         lab.overflow = Label.Overflow.NONE;
     }
-    lab.string = localize(str);
+    lab.string = displayString(lab, str);
     lab.updateRenderData(true);
     n.setScale(1 / s, 1 / s, 1);
     return { node: n, label: lab, w: tr.width / s, h: tr.height / s };
@@ -251,7 +310,7 @@ export function textCentered(parent: Node, x: number, top: number, w: number, bo
 
 /** 改写已有文字（保持缩放约定），返回新高度 */
 export function setText(r: TextResult, str: string, color?: Color): number {
-    r.label.string = localize(str);
+    r.label.string = displayString(r.label, str);
     if (color) r.label.color = color;
     r.label.updateRenderData(true);
     const tr = r.node.getComponent(UITransform)!;
