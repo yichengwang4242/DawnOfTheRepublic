@@ -30,7 +30,7 @@ function fixture() {
     return {buttons, screen:mod.TitleScreen};
 }
 for(const [layout,W,H] of [['portrait',356,631],['portrait',400,711],['portrait',433,938],['landscape',741,417],['landscape',938,433],['desktop',1280,720]]) {
-    test(layout+' '+W+'×'+H+' · 三国入口、模式和存档按钮',()=>{
+    test(layout+' '+W+'×'+H+' · 各剧本入口、模式和存档按钮',()=>{
         views.setLayoutMode(layout,{l:0,r:0,t:H===938?48:0,b:H===938?34:0});
         const {buttons,screen}=fixture();
         const ui={scenarioIndex:index, scenario:loadScenario(index[0].id),

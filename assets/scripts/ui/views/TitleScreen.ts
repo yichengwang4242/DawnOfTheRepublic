@@ -37,25 +37,28 @@ export class TitleScreen {
         return sc ? (m && m.subtitle) || sc.meta.subtitle : '';
     }
 
-    /** 三种布局共用同一个入口。小屏将国名和年份分行，保留足够的触控区域。 */
+    /** 三种布局共用同一个入口。小屏将国名和年份分行，保留足够的触控区域；按钮太窄时排成两行。 */
     private static scenarioRow(ui: UIManager, parent: Node, x: number, y: number, w: number): number {
         const list = ui.scenarioIndex;
         if (list.length < 2) return 0;
         const gap = 6;
-        const bw = (w - gap * (list.length - 1)) / list.length;
+        let cols = list.length;
+        if ((w - gap * (cols - 1)) / cols < 96 && cols > 3) cols = Math.ceil(cols / 2);
+        const bw = (w - gap * (cols - 1)) / cols;
         const h = LAYOUT.compact ? 52 : 42;
         list.forEach((e, i) => {
             const selected = ui.scenario?.meta.id === e.id;
             // Split after translating, so the short English name ("France", "1848") is the one shown.
             const parts = localize(e.name).split(/\s*·\s*/);
             const split = bw < 145 && parts.length === 2;
-            button(parent, x + i * (bw + gap), y, bw, h, split ? parts[0] : e.name,
+            button(parent, x + (i % cols) * (bw + gap), y + Math.floor(i / cols) * (h + gap), bw, h, split ? parts[0] : e.name,
                 () => { void ui.selectScenario(e.id); }, {
                     kind: selected ? 'stamp' : 'paper', size: Theme.fs.body,
                     sub: split ? parts[1] : undefined,
                 });
         });
-        return h + 10;
+        const rows = Math.ceil(list.length / cols);
+        return rows * h + (rows - 1) * gap + 10;
     }
 
     /** 标题页简介随可用高度滚动，操作区始终留在屏内。 */

@@ -57,6 +57,17 @@ export class OfficeView {
                     } else if (farmers) note('外省民意', '农民支持度 ' + farmers.support.toFixed(0) +
                         '。' + (s.turn <= 10 ? '巴黎的街垒能推翻政府，乡村的选票能决定谁执政。' :
                         '议会支持率 ' + c.parliamentSupport.toFixed(0) + '%。'));
+                } else if (s.scenarioId === 'colombia1948') {
+                    // 自由党弃选的门槛与总统选举事件中的判定一致（见 docs/scenario-colombia1948.md §3）。
+                    const level = '乡间暴力 ' + (c.violence || 0).toFixed(0) + ' / 100。';
+                    const limit = 45 + 10 * Math.min(2, s.flags.guarantees || 0);
+                    const cabinet = s.flags.liberal_coalition ? '自由党人仍在内阁。' : '自由党人不在内阁。';
+                    if (s.flags.free_election) note('选举之后', '总统选举已在两党参加下举行。' + level);
+                    else if (s.flags.unopposed) note('选举之后', '自由党没有参加总统选举。' + level, true);
+                    else if (s.flags.congress_closed) note('国会与选举', '国会已被关闭，自由党不会参加总统选举。' + level, true);
+                    else note('乡间暴力', (s.flags.election_postponed ? '总统选举改在1950年5月举行。' : '') + level +
+                        '总统选举时暴力达到 ' + limit + '，或自由党人支持度低于 25，自由党就会撤回候选人。' + cabinet,
+                        (c.violence || 0) >= limit - 8);
                 } else if (s.scenarioId === 'korea1960') {
                     const plot = s.flags.coup_plot || 0;
                     const situation = plot >= 3 ? '军中密谋已迫在眉睫。' : plot >= 2 ? '军中已有具体密谋。' :

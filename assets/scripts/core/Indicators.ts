@@ -60,6 +60,8 @@ export const INDICATORS: IndicatorDef[] = [
         description: '每月到账的外国经济援助。计入财政收入，同时带来援助粮与原料进口。' },
     { key: 'challenger', name: '挑战者声望', short: '挑战者', kind: 'percent', unit: '% 预计得票', min: 0, max: 100, higherIsBetter: false, visible: false,
         description: '体制外挑战者（如法国剧本中的路易-拿破仑）若现在参选，预计能拿到的选票比例。由剧本的 dynamics 驱动。' },
+    { key: 'violence', name: '派系暴力', short: '暴力', kind: 'score', unit: '/100', min: 0, max: 100, higherIsBetter: false, visible: false,
+        description: '乡间与城镇中党派之间的仇杀、袭击与报复的烈度。暴力越高，社会越不稳定，政府的合法性也越低。' },
     { key: 'strikeIntensity', name: '罢工强度', short: '罢工', kind: 'score', unit: '/100', min: 0, max: 100, higherIsBetter: false, visible: true,
         description: '劳资冲突的激烈程度。取决于工人支持度、组织能力与激进程度。' },
     { key: 'demobilization', name: '复员压力', short: '', kind: 'percent', unit: '%', min: 0, max: 20, higherIsBetter: false, visible: false,

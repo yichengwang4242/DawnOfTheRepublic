@@ -67,7 +67,8 @@ export const StatusBlocks = {
         const custom = gm.scenario.meta.sidePanel;
         const allKeys = custom && custom.length ? custom.filter(k => INDICATOR_MAP[k])
             : INDICATOR_MAP['foreignAid'].visible ? KEYS.map(k => k === 'debt' ? 'foreignAid' : k) : KEYS;
-        const focus = s.scenarioId === 'france1848' ? (s.flags.prince_return && s.turn <= 10 ? 'challenger' : 'parliamentSupport') : '';
+        const focus = s.scenarioId === 'france1848' ? (s.flags.prince_return && s.turn <= 10 ? 'challenger' : 'parliamentSupport')
+            : s.scenarioId === 'colombia1948' ? 'violence' : '';
         const keys = allKeys.filter(k => k !== 'stability' && k !== focus);
         for (const k of keys) {
             const def = INDICATOR_MAP[k];

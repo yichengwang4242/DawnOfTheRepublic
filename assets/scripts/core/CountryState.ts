@@ -36,6 +36,7 @@ const DEFAULT_COUNTRY: CountryStateData = {
     parliamentSupport: 76,
     democraticNorms: 45,
     challenger: 0,
+    violence: 0,
 };
 
 /** 旧存档缺少后来新增的指标时，用默认值补齐 */

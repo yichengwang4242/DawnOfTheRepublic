@@ -16,7 +16,8 @@ import { currencyName } from '../../core/ScenarioTerms';
 function topKeys(s: import('../../core/types').GameState): string[] {
     const focus = s.scenarioId === 'france1848'
         ? (s.flags.prince_return && s.turn <= 10 ? 'challenger' : 'parliamentSupport')
-        : s.scenarioId === 'korea1960' ? 'unemployment' : 'inflation';
+        : s.scenarioId === 'korea1960' ? 'unemployment'
+        : s.scenarioId === 'colombia1948' ? 'violence' : 'inflation';
     return ['treasury', 'stability', focus, 'legitimacy', 'politicalCapital'];
 }
 

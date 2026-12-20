@@ -1,0 +1,1531 @@
+{
+  "policyEnacted": {
+    "headline": "总统府宣布实施{policy}",
+    "body": "本报今日刊登关于{policy}的法令全文。政府发言人说，这是共和国走出困境的必要之举；两党的报纸对此各执一词。"
+  },
+  "policyRevoked": {
+    "headline": "政府撤销{policy}",
+    "body": "总统府宣布终止{policy}。此前从中受益的人表示不满，反对者则说这一天来得太晚。"
+  },
+  "rules": [
+    {
+      "id": "violence_rising",
+      "condition": {
+        "all": [
+          {
+            "var": "state.violence",
+            "gte": 30
+          },
+          {
+            "var": "state.violence",
+            "lt": 45
+          }
+        ]
+      },
+      "priority": 60,
+      "section": "国内",
+      "headline": [
+        "乡间又传来仇杀的消息",
+        "“红”“蓝”村庄之间的夜晚"
+      ],
+      "body": [
+        "各省的电报说，又有几处村庄在夜里遭到袭击，房屋被烧，农户逃往邻镇。乡间暴力指数为{violence}。两党的报纸都只报道对方的罪行。",
+        "在博亚卡与桑坦德的一些市镇，自由党人和保守党人已经不去同一个集市，也不走同一条路。地方官员说，报复往往只隔几天就会到来。乡间暴力指数为{violence}。"
+      ]
+    },
+    {
+      "id": "violence_spreading",
+      "condition": {
+        "all": [
+          {
+            "var": "state.violence",
+            "gte": 45
+          },
+          {
+            "var": "state.violence",
+            "lt": 60
+          }
+        ]
+      },
+      "priority": 74,
+      "section": "国内",
+      "headline": [
+        "暴力蔓延到更多省份",
+        "托利马、考卡山谷与卡尔达斯：离开家园的农民"
+      ],
+      "body": [
+        "从托利马到考卡山谷，袭击、纵火与驱逐几乎每周都有发生。乡间暴力指数升至{violence}。许多农户丢下庄稼和牲口，连夜逃往省城。",
+        "省长们的报告越来越长，能派出去的警察和士兵却越来越不够。乡间暴力指数为{violence}。两党的领袖互相指责，各自的村庄则在自行武装。"
+      ]
+    },
+    {
+      "id": "violence_extreme",
+      "condition": {
+        "var": "state.violence",
+        "gte": 60
+      },
+      "priority": 88,
+      "section": "国内",
+      "headline": [
+        "“这已经不是治安问题了”",
+        "多个省份的乡间几近失控"
+      ],
+      "body": [
+        "乡间暴力指数高达{violence}。在一些市镇，政府的命令出不了镇公所，夜里的道路属于持枪的人。有人开始公开谈论内战。",
+        "成批的家庭离开了世代耕种的土地，咖啡园与牧场无人照管。乡间暴力指数为{violence}。军官们私下说，照这样下去，现有的兵力已经守不住。"
+      ]
+    },
+    {
+      "id": "violence_falls",
+      "condition": {
+        "var": "delta.violence",
+        "lt": -1.5
+      },
+      "priority": 58,
+      "section": "国内",
+      "headline": [
+        "乡间的夜晚安静了一些",
+        "逃难的农户开始返乡"
+      ],
+      "body": [
+        "各省报告，本月的袭击与纵火比上月减少，乡间暴力指数降至{violence}。在几处市镇，两党人士坐到了同一张桌子旁。",
+        "在暴力稍息的地方，逃到省城的农户开始结伴回乡，修补被烧的房屋，赶在下一季播种之前。乡间暴力指数为{violence}。"
+      ]
+    },
+    {
+      "id": "police_chulavitas",
+      "condition": {
+        "var": "flag.police_partisan",
+        "eq": 2
+      },
+      "priority": 68,
+      "section": "国内",
+      "headline": [
+        "“朱拉维塔”警察开进了自由党的村庄",
+        "新招的乡村警察引起恐慌"
+      ],
+      "body": [
+        "从博亚卡保守党村庄招募的乡村警察被派往各省。保守党人说他们“可靠”，自由党的村庄则说，夜里来敲门的往往就是穿制服的人。乡间暴力指数为{violence}。",
+        "自由党的报纸刊登了各地寄来的申诉信，指控新警察只抓一个党的人。内政部回应说，所有指控都将调查。"
+      ]
+    },
+    {
+      "id": "state_of_siege",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.state_of_siege",
+            "gte": 1
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 50,
+      "section": "国内",
+      "headline": [
+        "戒严之下的首都",
+        "第121条：戒严仍在继续"
+      ],
+      "body": [
+        "依宪法第121条宣布的戒严仍然有效。首都入夜后行人稀少，集会须经批准。商人说生意安稳了些，自由党人则质问戒严还要持续多久。",
+        "戒严令下，政府可以用法令代替法律。保守党人说秩序第一；自由党人与不少报人则认为，选举不能在戒严中举行。"
+      ]
+    },
+    {
+      "id": "censorship",
+      "condition": {
+        "var": "flag.censorship",
+        "gte": 1
+      },
+      "priority": 40,
+      "section": "国内",
+      "headline": [
+        "本报说明",
+        "新闻检查官进驻编辑部"
+      ],
+      "body": [
+        "依照戒严法令，本报每晚的版样须送新闻检查官审阅。读者今日看到的空白栏位，并非印刷错误。",
+        "新闻检查之下，两党的报纸都开了“天窗”。咖啡馆里传阅的油印传单，倒比报纸说得更多。"
+      ]
+    },
+    {
+      "id": "guerrillas_small",
+      "condition": {
+        "var": "flag.guerrillas",
+        "eq": 1
+      },
+      "priority": 64,
+      "section": "国内",
+      "headline": [
+        "山里出现了武装的自由党农民",
+        "“自卫队”还是游击队？"
+      ],
+      "body": [
+        "在托利马与东部平原，一些自由党农民带着猎枪和砍刀上了山。他们自称是在“自卫”，军方称之为“匪帮”。",
+        "边远市镇的警察哨所报告遭到武装人员袭扰。逃进山里的人说，他们是被逼着离开家的。"
+      ]
+    },
+    {
+      "id": "guerrillas_large",
+      "condition": {
+        "var": "flag.guerrillas",
+        "gte": 2
+      },
+      "priority": 80,
+      "section": "国内",
+      "headline": [
+        "游击队控制了东部平原的大片地区",
+        "政府军在平原上疲于奔命"
+      ],
+      "body": [
+        "东部平原的自由党游击队已经能成群活动，截断道路、袭击兵站。牧场主们赶着牛群离开，一些城镇与外界的道路已经断了好几个星期。",
+        "军队宣布在托利马与东部平原展开清剿，但游击队熟悉地形，打完就散。乡间暴力指数为{violence}。"
+      ]
+    },
+    {
+      "id": "military_plot",
+      "condition": {
+        "any": [
+          {
+            "var": "flag.military_plot",
+            "gte": 1
+          },
+          {
+            "var": "derived.coupRisk",
+            "gt": 55
+          }
+        ]
+      },
+      "priority": 70,
+      "section": "国内",
+      "headline": [
+        "军官俱乐部里的议论",
+        "首都驻军调动频繁"
+      ],
+      "body": [
+        "陆军部重申，军队“不属于任何政党”。但在军官俱乐部里，越来越多的人抱怨政客们把军队派去收拾他们留下的烂摊子。",
+        "几个营的调动没有事先公布。陆军部说这是“例行换防”，政界却有人要求总统亲自说明。"
+      ]
+    },
+    {
+      "id": "coalition_on",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.liberal_coalition",
+            "eq": 1
+          },
+          {
+            "var": "turn",
+            "gte": 2
+          }
+        ]
+      },
+      "priority": 40,
+      "section": "政治",
+      "headline": [
+        "全国联合政府：同一张内阁桌旁的两党",
+        "自由党部长们的处境"
+      ],
+      "body": [
+        "自由党与保守党的部长们每周在总统府一同开会。自由党的报纸说，入阁是为了“守住共和国”；保守党的报纸则提醒总统，不要把政府交到对手手里。",
+        "自由党部长们两面受压：党内有人指责他们为一个保守党政府背书，保守党强硬派则不相信他们。国会中支持政府的议员占{parliament}。"
+      ]
+    },
+    {
+      "id": "coalition_off",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.liberal_coalition",
+            "eq": 0
+          },
+          {
+            "var": "turn",
+            "gte": 2
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 48,
+      "section": "政治",
+      "headline": [
+        "自由党人不在内阁",
+        "一党内阁与自由党国会"
+      ],
+      "body": [
+        "内阁里如今只剩保守党人。自由党控制的国会对政府的每一项提案都要逐条审查，支持政府的议员只占{parliament}。",
+        "自由党的报纸称这是一个“少数派的政府”，保守党的报纸则说，自由党人“只想批评，不肯分担责任”。国会中支持政府的议员占{parliament}。"
+      ]
+    },
+    {
+      "id": "parliament_low",
+      "condition": {
+        "all": [
+          {
+            "var": "state.parliamentSupport",
+            "lt": 40
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 66,
+      "section": "政治",
+      "headline": [
+        "国会里的弹劾之声",
+        "政府在国会节节失利"
+      ],
+      "body": [
+        "支持政府的议员只剩{parliament}。走廊里有人谈论在参议院对总统提出控诉，保守党议员则警告，那将“把国家推向深渊”。",
+        "政府的法案接连在委员会里搁浅，预算辩论一拖再拖。支持政府的议员占{parliament}。"
+      ]
+    },
+    {
+      "id": "congress_closed",
+      "condition": {
+        "var": "flag.congress_closed",
+        "gte": 1
+      },
+      "priority": 70,
+      "section": "政治",
+      "headline": [
+        "国会大厦的门关上了",
+        "没有国会的共和国"
+      ],
+      "body": [
+        "国会、省议会与市议会都已停止开会，政府以戒严法令施政。自由党的领袖们说，国会一天不重开，他们就一天不参加选举。",
+        "国会大厦前站着士兵。保守党的报纸说，这是为了阻止一场“议会政变”；自由党人则称之为“共和国的停摆”。"
+      ]
+    },
+    {
+      "id": "congress_vote_fear",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "eq": 15
+          },
+          {
+            "var": "state.violence",
+            "gte": 45
+          }
+        ]
+      },
+      "priority": 78,
+      "section": "政治",
+      "headline": [
+        "在恐惧中投票",
+        "国会选举：许多村庄的投票站冷冷清清"
+      ],
+      "body": [
+        "6月5日，全国投票选举国会。城市里队伍很长，可在暴力最重的乡间，不少选民不敢走上通往镇上的路。两党都指控对方恐吓选民。",
+        "士兵守着投票站，计票在夜里进行。在一些市镇，一个党的选民几乎全都没有出现。乡间暴力指数为{violence}。"
+      ]
+    },
+    {
+      "id": "congress_vote_calm",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "eq": 15
+          },
+          {
+            "var": "state.violence",
+            "lt": 45
+          }
+        ]
+      },
+      "priority": 72,
+      "section": "政治",
+      "headline": [
+        "国会选举大体平静",
+        "两党选民走进投票站"
+      ],
+      "body": [
+        "6月5日的国会选举在大多数地方平静进行。两党都宣称自己是真正的多数，也都列出了对方的违规。",
+        "城里的投票站前排着长队，乡间也有不少人走了几个小时的山路去投票。观察者说，这次投票是下一次总统选举的预演。"
+      ]
+    },
+    {
+      "id": "campaign",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "in": [
+              17,
+              18,
+              19
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 54,
+      "section": "政治",
+      "headline": [
+        "总统竞选在各省展开",
+        "两党的集会与标语"
+      ],
+      "body": [
+        "两党的候选人在各省巡回演说。城市的墙上贴满了红色与蓝色的标语，乡间的集会则常常要有士兵护送。",
+        "竞选集会上的人群越来越多，相互的谩骂也越来越凶。各省省长被要求保证两党都能自由集会。"
+      ]
+    },
+    {
+      "id": "abstention_talk",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "in": [
+              16,
+              17,
+              18,
+              19
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          },
+          {
+            "any": [
+              {
+                "var": "faction.liberals.support",
+                "lt": 30
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "eq": 0
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 40
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "eq": 1
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 50
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "gte": 2
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "priority": 76,
+      "section": "政治",
+      "headline": [
+        "自由党人议论退出选举",
+        "“没有保障，就没有选举”"
+      ],
+      "body": [
+        "自由党的领导层连日开会，讨论是否撤回总统候选人。他们说，在警察偏袒、暴力不止的地方，自由党选民去投票就是拿性命冒险。",
+        "自由党的报纸列出了参加选举的条件：中立的警察、对等的地方任命、可靠的选民登记。保守党的报纸说，这只是在为失败找借口。"
+      ]
+    },
+    {
+      "id": "free_vote_after",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.free_election",
+            "gte": 1
+          },
+          {
+            "var": "turn",
+            "lte": 23
+          }
+        ]
+      },
+      "priority": 58,
+      "section": "政治",
+      "headline": [
+        "两党都参加了投票",
+        "一场两党都参加的选举之后"
+      ],
+      "body": [
+        "两党的候选人都坚持到了投票日。败选一方的报纸抗议了几处计票，同时呼吁支持者保持克制。",
+        "选举过后，两党的报纸都在清点各地的违规与暴力事件。观察者说，不论结果如何，两党都参加了投票，这本身就不容易。"
+      ]
+    },
+    {
+      "id": "unopposed_after",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.unopposed",
+            "gte": 1
+          },
+          {
+            "var": "turn",
+            "lte": 23
+          }
+        ]
+      },
+      "priority": 62,
+      "section": "政治",
+      "headline": [
+        "只有一个候选人的选举",
+        "自由党人没有去投票"
+      ],
+      "body": [
+        "自由党撤回候选人后，保守党候选人在无人竞争中当选。自由党的报纸称当选人是“少数派的总统”；保守党的报纸说，自由党人“自己放弃了选举”。",
+        "许多自由党选民留在了家里。投票站前没有了争吵，也没有了另一方的监票员。"
+      ]
+    },
+    {
+      "id": "election_postponed",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "gte": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 64,
+      "section": "政治",
+      "headline": [
+        "总统选举推迟",
+        "“选举还要等多久？”"
+      ],
+      "body": [
+        "政府以戒严与乡间暴力为由推迟了总统选举。保守党人说，在这种局面下投票只会带来更多流血；自由党人说，推迟就是不想让人民说话。",
+        "总统任期将在8月7日届满，新的选举日期却还没有着落。国内外的观察者都在问：届时把权力交给谁？"
+      ]
+    },
+    {
+      "id": "handover",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "gte": 24
+          },
+          {
+            "any": [
+              {
+                "var": "flag.free_election",
+                "gte": 1
+              },
+              {
+                "var": "flag.unopposed",
+                "gte": 1
+              }
+            ]
+          }
+        ]
+      },
+      "priority": 48,
+      "section": "政治",
+      "headline": [
+        "8月7日的交接",
+        "当选总统的班子"
+      ],
+      "body": [
+        "总统任期将在8月7日届满。当选总统正在挑选部长，两党都在为交接以后的日子盘算。",
+        "新总统将在8月7日宣誓就职。各国使馆已开始为就职典礼做准备，首都的旅馆陆续接到了预订。"
+      ]
+    },
+    {
+      "id": "inflation_high",
+      "condition": {
+        "var": "state.inflation",
+        "gt": 1.8
+      },
+      "priority": 68,
+      "section": "经济",
+      "headline": [
+        "物价飞涨：本月上涨{inflationMonthly}",
+        "比索在主妇的菜篮子里缩水"
+      ],
+      "body": [
+        "物价指数升至{priceIndex}，年化涨幅达{inflation}。工人们说，领到工资的当天就得去买米、面粉和煤油。",
+        "市场里的土豆、肉和红糖块都在涨价，实际工资指数降至{realWage}。商人说是进口太贵，主妇们则说是有人囤积。"
+      ]
+    },
+    {
+      "id": "cost_of_living",
+      "condition": {
+        "all": [
+          {
+            "var": "state.inflation",
+            "gte": 1.0
+          },
+          {
+            "var": "state.inflation",
+            "lte": 1.8
+          },
+          {
+            "var": "turn",
+            "gte": 2
+          }
+        ]
+      },
+      "priority": 44,
+      "section": "经济",
+      "headline": [
+        "生活费用继续上涨",
+        "工资与物价的赛跑"
+      ],
+      "body": [
+        "本月物价上涨{inflationMonthly}，物价指数为{priceIndex}。工会要求调整工资，雇主们说原料与运费都在涨。",
+        "城里的生活费用一月高过一月。公务员与教师的薪俸几个月没有调整，实际工资指数为{realWage}。"
+      ]
+    },
+    {
+      "id": "bogota_rebuilding",
+      "condition": {
+        "var": "policy.bogota_reconstruction",
+        "eq": 1
+      },
+      "priority": 38,
+      "section": "经济",
+      "headline": [
+        "第七大道上的脚手架",
+        "市中心的重建工地"
+      ],
+      "body": [
+        "4月9日被焚的街区里，清理废墟的工人换成了砌墙的工人。商户们说，只要店面修好，顾客就会回来。工业生产指数为{output}。",
+        "重建工地每天都在招工，城里的砖瓦厂和木材行订单不断。失业率为{unemployment}。"
+      ]
+    },
+    {
+      "id": "peso_weak",
+      "condition": {
+        "var": "state.currencyCredibility",
+        "lt": 30
+      },
+      "priority": 70,
+      "section": "财政",
+      "headline": [
+        "外汇储备告急",
+        "黑市上的美元越来越贵"
+      ],
+      "body": [
+        "中央银行的外汇储备在减少，进口商申请外汇要等上好几个星期。比索与外汇指数降至{credibility}。",
+        "在首都的咖啡馆里，美元的黑市价格一天一个样。进口商品开始缺货，药品与机器零件尤甚。比索与外汇指数为{credibility}。"
+      ]
+    },
+    {
+      "id": "peso_recover",
+      "condition": {
+        "all": [
+          {
+            "var": "delta.currencyCredibility",
+            "gt": 1.5
+          },
+          {
+            "var": "turn",
+            "gte": 3
+          },
+          {
+            "var": "state.currencyCredibility",
+            "lt": 60
+          }
+        ]
+      },
+      "priority": 40,
+      "section": "财政",
+      "headline": [
+        "外汇储备回升",
+        "比索站稳了脚跟"
+      ],
+      "body": [
+        "咖啡出口的收入陆续回到中央银行，外汇储备有所回升。比索与外汇指数为{credibility}。",
+        "进口商说，申请外汇的等待时间短了；黑市上的美元价格也回落了一些。比索与外汇指数为{credibility}。"
+      ]
+    },
+    {
+      "id": "treasury_low",
+      "condition": {
+        "all": [
+          {
+            "var": "state.treasury",
+            "lt": 8
+          },
+          {
+            "var": "derived.runwayMonths",
+            "lt": 3
+          }
+        ]
+      },
+      "priority": 52,
+      "section": "财政",
+      "headline": [
+        "国库告急",
+        "财政部为下月的薪俸发愁"
+      ],
+      "body": [
+        "国库余额只剩{treasury}。财政部长承认，政府正在“从一个月熬到下一个月”。",
+        "本月财政收入{revenue}，支出{expenditure}。国库只剩{treasury}，内债的认购却越来越冷清。"
+      ]
+    },
+    {
+      "id": "strikes_high",
+      "condition": {
+        "var": "state.strikeIntensity",
+        "gt": 42
+      },
+      "priority": 62,
+      "section": "劳工",
+      "headline": [
+        "罢工与示威此起彼伏",
+        "码头、油田与运输线上的罢工"
+      ],
+      "body": [
+        "从巴兰卡韦梅哈的油田到马格达莱纳河的码头，工人们停工要求加薪。罢工与骚乱指数为{strikes}。劳工联合会说，工资赶不上物价。",
+        "首都的公共汽车与电车司机举行了罢工，学生与工人上街示威。罢工与骚乱指数达到{strikes}。"
+      ]
+    },
+    {
+      "id": "unemployment_high",
+      "condition": {
+        "var": "state.unemployment",
+        "gt": 11
+      },
+      "priority": 54,
+      "section": "劳工",
+      "headline": [
+        "失业者在城里找活干",
+        "失业率升至{unemployment}"
+      ],
+      "body": [
+        "失业与半失业者占城市劳动力的{unemployment}（较上月{unemploymentDelta}个百分点）。工地门口每天清早都站满了等活的人。",
+        "被烧毁的作坊没有重开，逃难来的农民又在找工作。失业率为{unemployment}。"
+      ]
+    },
+    {
+      "id": "coffee_harvest_fear",
+      "condition": {
+        "all": [
+          {
+            "var": "month",
+            "in": [
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "var": "state.violence",
+            "gte": 35
+          }
+        ]
+      },
+      "priority": 52,
+      "section": "农业",
+      "headline": [
+        "咖啡收获季的恐惧",
+        "采摘工不敢上山"
+      ],
+      "body": [
+        "卡尔达斯与考卡山谷的咖啡已经成熟，可是外地的采摘工不敢进山。园主们担心，熟透的咖啡果会烂在树上。乡间暴力指数为{violence}。",
+        "在咖啡产区，收获季往往也是算旧账的季节。运咖啡的骡队要有人护送，收购站前的队伍比往年短。"
+      ]
+    },
+    {
+      "id": "land_titles",
+      "condition": {
+        "var": "policy.land_titles",
+        "eq": 1
+      },
+      "priority": 40,
+      "section": "农业",
+      "headline": [
+        "垦荒者领到了地契",
+        "土地法的落实：庄园主与垦荒者"
+      ],
+      "body": [
+        "依照1936年的土地法，法官与测量员开始为多年耕种荒地的垦荒者确权。托利马与昆迪纳马卡的一些庄园主提起了诉讼。",
+        "领到地契的农户说，这是他们第一次不必担心被赶走。庄园主们则指责政府“鼓励占地”。"
+      ]
+    },
+    {
+      "id": "us_relations_low",
+      "condition": {
+        "var": "state.internationalRelations",
+        "lt": 12
+      },
+      "priority": 52,
+      "section": "国际",
+      "headline": [
+        "华盛顿的冷淡",
+        "对美关系转冷"
+      ],
+      "body": [
+        "美国国务院对哥伦比亚的局势表示“关切”。纽约的银行家说，在局势明朗之前，他们不会再放新的贷款。对美关系为{intl}。",
+        "美方推迟了几项贷款与技术合作的谈判。咖啡出口商担心，政治上的冷淡迟早会传到生意上。"
+      ]
+    },
+    {
+      "id": "delegates_leave",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "eq": 2
+          },
+          {
+            "var": "flag.oas_charter",
+            "gte": 1
+          }
+        ]
+      },
+      "priority": 30,
+      "section": "国际",
+      "headline": [
+        "泛美会议的代表们离开了",
+        "宪章签署之后"
+      ],
+      "body": [
+        "签署美洲国家组织宪章之后，各国代表团陆续离开波哥大。会议期间临时征用的会场与旅馆，正在恢复原来的样子。",
+        "各国代表团在骚乱之后坚持开完了会议。离开时，不少人说，他们会记得波哥大的这个四月。"
+      ]
+    },
+    {
+      "id": "refugees_in_cities",
+      "condition": {
+        "var": "state.demobilization",
+        "gt": 1.5
+      },
+      "priority": 55,
+      "section": "社会",
+      "headline": [
+        "逃难农民涌进城里",
+        "城边的新棚户区"
+      ],
+      "body": [
+        "从托利马、博亚卡和桑坦德逃出来的农户，带着包袱和孩子来到波哥大、麦德林与卡利。他们在城边搭起棚屋，挨家挨户找活干。",
+        "市政府说，收容所已经住满。逃难来的人说，村子回不去了，城里又没有工作。失业率为{unemployment}。"
+      ]
+    },
+    {
+      "id": "bogota_ruins",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "lte": 3
+          },
+          {
+            "var": "policy.bogota_reconstruction.active",
+            "eq": 0
+          }
+        ]
+      },
+      "priority": 44,
+      "section": "社会",
+      "headline": [
+        "焦黑的市中心",
+        "废墟中的商户"
+      ],
+      "body": [
+        "4月9日之后，市中心的许多街区只剩下焦黑的墙壁。店主们在废墟里翻找账簿和保险单，等着政府说明要不要重建、怎样重建。",
+        "被焚的商店、旅馆与电车残骸还没有清理完。不少店员和工匠一夜之间失去了工作。"
+      ]
+    },
+    {
+      "id": "april_anniversary",
+      "condition": {
+        "all": [
+          {
+            "var": "month",
+            "eq": 4
+          },
+          {
+            "var": "turn",
+            "gte": 13
+          }
+        ]
+      },
+      "priority": 50,
+      "section": "社会",
+      "headline": [
+        "又到4月9日",
+        "4月9日的纪念"
+      ],
+      "body": [
+        "4月9日那天下午，首都的市中心燃起了大火。今年的这一天，自由党人在遇刺领袖倒下的地方献花；保守党的报纸则回顾了那一夜的抢劫与纵火。",
+        "纪念日这天，首都加强了戒备。有人去墓地，有人去教堂，也有人整天关着店门。"
+      ]
+    }
+  ],
+  "fillers": [
+    {
+      "headline": "电车部分线路恢复通车",
+      "body": "电车公司修复了一批在4月里损毁的车厢，几条线路恢复通车。早晚上下班时，车厢里仍然挤得满满当当。"
+    },
+    {
+      "headline": "广播连续剧的听众",
+      "body": "晚饭以后，首都的许多人家围在收音机旁收听广播连续剧。电台说，听众来信一周比一周多。"
+    },
+    {
+      "headline": "周日下午的斗牛",
+      "body": "圣玛丽亚斗牛场的周日下午座无虚席。看台上的观众为一位年轻斗牛士的表现争论了一整个晚上。"
+    },
+    {
+      "headline": "埃尔坎平体育场的足球赛",
+      "body": "两支首都球队在埃尔坎平体育场相遇，看台上挤满了观众。报纸的体育版说，足球正在成为这座城市最热门的话题。"
+    },
+    {
+      "headline": "墨西哥电影受到欢迎",
+      "body": "一部墨西哥电影在市中心的影院上映，门前排起了长队。影院经理说，观众最爱看的还是歌舞片与爱情片。"
+    },
+    {
+      "headline": "天气：高原连日阴雨",
+      "body": "波哥大高原连日阴雨，城里的街道泥泞难行，通往城外的公路有几处塌方。气象站说，阴雨天气还要持续一段时间。"
+    },
+    {
+      "headline": "马尼萨莱斯的咖啡收购价",
+      "body": "马尼萨莱斯的收购站前，骡队驮着一袋袋咖啡排成长队。收购价跟着纽约的行情上下浮动，种植者们每天都要打听电报里的消息。"
+    },
+    {
+      "headline": "马格达莱纳河上的汽船",
+      "body": "从巴兰基亚上溯的汽船又一次因为水位变化在河上耽搁。内地的商人抱怨，货物在河上耽搁的日子往往比预计的长。"
+    },
+    {
+      "headline": "高原上的星期日集市",
+      "body": "星期日的集市上，高原的农民赶着骡子送来土豆、奶酪和鲜花。主妇们挑挑拣拣，和摊主讨价还价。"
+    },
+    {
+      "headline": "国家图书馆的阅览室",
+      "body": "国家图书馆的阅览室里坐满了学生。管理员说，每到考试的时候，座位总是不够。"
+    }
+  ],
+  "advisors": [
+    {
+      "id": "violence_extreme",
+      "condition": {
+        "var": "state.violence",
+        "gte": 62
+      },
+      "priority": 97,
+      "speaker": "陆军部长",
+      "text": "乡间暴力已到{violence}。超过75并持续三个月，我们面对的就是内战，而不再是治安问题。需要立刻见效的办法：派军队隔开冲突地区、撤回党派警察、把两党领袖请到同一张桌子旁——三件事最好同时做。"
+    },
+    {
+      "id": "first_month_interior",
+      "condition": {
+        "var": "turn",
+        "lte": 1
+      },
+      "priority": 96,
+      "speaker": "内政部长",
+      "text": "首都的大火还没有扑灭，一部分警察已经倒向暴动的人群，自由党领袖们正在来总统府的路上。请他们入阁，可以换来国会与街头的喘息，但党内强硬派会说您把政府交了出去；只靠军队恢复秩序更快，却会把四月的怒火带到乡间。"
+    },
+    {
+      "id": "first_month_finance",
+      "condition": {
+        "var": "turn",
+        "lte": 1
+      },
+      "priority": 94,
+      "speaker": "财政部长",
+      "text": "国库只有{treasury}，每月入不敷出，市中心的商铺和仓库还在冒烟，关税与印花税收入一定会减少。重建的钱从哪里来要尽早定：所得税、内债，还是中央银行信贷——最后一项最省事，也最伤比索。"
+    },
+    {
+      "id": "parliament_danger",
+      "condition": {
+        "all": [
+          {
+            "var": "state.parliamentSupport",
+            "lt": 36
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 93,
+      "speaker": "总统秘书长",
+      "text": "支持政府的议员只剩{parliament}。低于28%并持续三个月，国会就能在参议院罢免您。把自由党人请回内阁、给出选举保障是最直接的办法；关闭国会能躲过弹劾，但自由党人一定会拒绝参加选举。"
+    },
+    {
+      "id": "abstention_danger",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "gte": 10
+          },
+          {
+            "any": [
+              {
+                "var": "turn",
+                "lte": 20
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.election_postponed",
+                    "gte": 1
+                  },
+                  {
+                    "var": "turn",
+                    "lte": 26
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          },
+          {
+            "any": [
+              {
+                "var": "faction.liberals.support",
+                "lt": 28
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "eq": 0
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 40
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "eq": 1
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 50
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.guarantees",
+                    "gte": 2
+                  },
+                  {
+                    "var": "state.violence",
+                    "gte": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "priority": 92,
+      "speaker": "内政部长",
+      "text": "照现在的局势，自由党人随时可能宣布不参加总统选举：乡间暴力{violence}，自由党人对政府的支持度{support_liberals}，都已接近或越过他们的门槛。要么压低暴力，要么给出更多选举保障；离投票日越近，能做的就越少。"
+    },
+    {
+      "id": "budget",
+      "condition": {
+        "var": "derived.runwayMonths",
+        "lt": 4
+      },
+      "priority": 90,
+      "speaker": "财政部长",
+      "text": "按目前的赤字，国库只能支撑{runway}。内债越来越难卖，剩下的只有中央银行信贷——那会推高物价、削弱比索。加征所得税来钱快，但咖啡商与实业家会反对；削减公共工程省钱，失业的人却会更多。"
+    },
+    {
+      "id": "coup",
+      "condition": {
+        "var": "derived.coupRisk",
+        "gt": 45
+      },
+      "priority": 89,
+      "speaker": "陆军部长",
+      "text": "军中的不满在上升（政变风险{coupRisk}）。军队替政客维持秩序的时间越长，军官们就越觉得自己更懂得治国。少让军队接管乡间治安、撤换带头议论的军官，都能降温；风险超过80并持续两个月，就来不及了。"
+    },
+    {
+      "id": "violence_high",
+      "condition": {
+        "all": [
+          {
+            "var": "state.violence",
+            "gte": 45
+          },
+          {
+            "var": "state.violence",
+            "lt": 62
+          }
+        ]
+      },
+      "priority": 88,
+      "speaker": "内政部长",
+      "text": "乡间暴力已到{violence}，各省都在要兵。暴力的根子在党派化的警察、两党的强硬派和国家在乡间的缺席：撤换党派警察、两党对等任命地方官员、成立和平委员会，比单纯派兵更持久。暴力越高，自由党人越可能拒绝参加选举。"
+    },
+    {
+      "id": "peso_low",
+      "condition": {
+        "var": "state.currencyCredibility",
+        "lt": 30
+      },
+      "priority": 87,
+      "speaker": "财政部长",
+      "text": "比索与外汇只有{credibility}。低于12并持续三个月，比索就守不住了。外汇管制与进口许可见效最快，但进口商与实业家会抱怨；压缩中央银行信贷、修好对美关系也有帮助。咖啡的价格不由我们决定。"
+    },
+    {
+      "id": "congress_closed",
+      "condition": {
+        "var": "flag.congress_closed",
+        "gte": 1
+      },
+      "priority": 87,
+      "speaker": "总统秘书长",
+      "text": "国会关闭以后，弹劾的威胁没有了，可只要国会不重开，自由党人就不会参加任何选举。每多关一个月，宪政秩序就弱一分，军官们的分量也重一分。"
+    },
+    {
+      "id": "military_plot",
+      "condition": {
+        "var": "flag.military_plot",
+        "gte": 1
+      },
+      "priority": 86,
+      "speaker": "警察总监",
+      "text": "我们的人报告，几位校级军官私下聚会，谈论“必要时”接管政府。情报还零散，但密谋每升级一次，政变风险就高一大截。可以逮捕带头的人，也可以把可疑的部队调离首都；不予理会最省事，也最危险。"
+    },
+    {
+      "id": "guarantees_0",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.guarantees",
+            "eq": 0
+          },
+          {
+            "var": "turn",
+            "gte": 8
+          },
+          {
+            "any": [
+              {
+                "var": "turn",
+                "lte": 20
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.election_postponed",
+                    "gte": 1
+                  },
+                  {
+                    "var": "turn",
+                    "lte": 26
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 86,
+      "speaker": "总统秘书长",
+      "text": "选举保障目前为零：乡间暴力只要达到45，自由党人就会撤回总统候选人（现在是{violence}）。选举登记处、接受自由党的保障要求、撤换党派警察，每一项都能把保障提高一级——一级时门槛是55，两级时是65。"
+    },
+    {
+      "id": "liberal_support_low",
+      "condition": {
+        "all": [
+          {
+            "var": "faction.liberals.support",
+            "lt": 32
+          },
+          {
+            "any": [
+              {
+                "var": "turn",
+                "lte": 20
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.election_postponed",
+                    "gte": 1
+                  },
+                  {
+                    "var": "turn",
+                    "lte": 26
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 85,
+      "speaker": "内政部长",
+      "text": "自由党人对政府的支持度只有{support_liberals}。跌破25，他们就会认定这次选举不值得参加。对等任命、劳动法典与土地确权最能打动他们；扩充乡村警察、扶持天主教工会则会让支持继续流失。"
+    },
+    {
+      "id": "guarantees_1",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.guarantees",
+            "eq": 1
+          },
+          {
+            "var": "turn",
+            "gte": 8
+          },
+          {
+            "any": [
+              {
+                "var": "turn",
+                "lte": 20
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.election_postponed",
+                    "gte": 1
+                  },
+                  {
+                    "var": "turn",
+                    "lte": 26
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 85,
+      "speaker": "总统秘书长",
+      "text": "选举保障为一级：乡间暴力达到55，自由党人就会撤回候选人（现在是{violence}）。再给一级保障，门槛就提到65；没有保障时，门槛是45。另外别忘了，国会被关闭，他们无论如何都不会参选。"
+    },
+    {
+      "id": "guerrillas",
+      "condition": {
+        "var": "flag.guerrillas",
+        "gte": 1
+      },
+      "priority": 84,
+      "speaker": "陆军部长",
+      "text": "东部平原和托利马山区的自由党武装已经成形，只要他们还在，乡间暴力就降不下来。军事清剿能收复城镇，但会把更多农民赶进山里；大赦与谈判见效慢，却能让一部分人放下武器。"
+    },
+    {
+      "id": "stability_low",
+      "condition": {
+        "var": "state.stability",
+        "lt": 20
+      },
+      "priority": 83,
+      "speaker": "陆军部长",
+      "text": "社会稳定只有{stability}。低于12并持续三个月，局势就可能演变成内战。城里要靠就业与物价，乡间要靠中立的警察和压低暴力，单靠军队撑不了多久。"
+    },
+    {
+      "id": "partisan_police",
+      "condition": {
+        "var": "flag.police_partisan",
+        "eq": 2
+      },
+      "priority": 82,
+      "speaker": "警察总监",
+      "text": "从保守党村庄招来的乡村警察确实听话，可自由党的村庄把他们当成敌人。警察的党派化每升一级，乡间暴力的目标值就高9点。要降下来，只能撤销乡村警察、推行警察国家化——改组四个月后才见效，这期间警察里会怨声不断。"
+    },
+    {
+      "id": "legitimacy_low",
+      "condition": {
+        "var": "state.legitimacy",
+        "lt": 25
+      },
+      "priority": 81,
+      "speaker": "总统秘书长",
+      "text": "人们对政府的信任正在流失（合法性{legitimacy}）。低于12并持续三个月，您就不得不辞职。乡间暴力会持续侵蚀合法性，以戒严法令施政、绕过国会也会。"
+    },
+    {
+      "id": "inflation_high",
+      "condition": {
+        "var": "state.inflation",
+        "gt": 1.8
+      },
+      "priority": 80,
+      "speaker": "财政部长",
+      "text": "物价本月上涨{inflationMonthly}，年化{inflation}。月涨幅超过2.5%，市场就会开始怀疑比索；超过5%并持续三个月，比索就会崩溃。最直接的办法是少靠中央银行垫款，压缩赤字。"
+    },
+    {
+      "id": "guarantees_2",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.guarantees",
+            "gte": 2
+          },
+          {
+            "var": "turn",
+            "gte": 8
+          },
+          {
+            "any": [
+              {
+                "var": "turn",
+                "lte": 20
+              },
+              {
+                "all": [
+                  {
+                    "var": "flag.election_postponed",
+                    "gte": 1
+                  },
+                  {
+                    "var": "turn",
+                    "lte": 26
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "flag.liberal_abstention",
+            "lt": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 79,
+      "speaker": "总统秘书长",
+      "text": "选举保障已经到了最高的两级。只要乡间暴力保持在65以下（现在是{violence}）、国会照常开会、自由党人的支持度不跌破25，他们就会参加总统选举。"
+    },
+    {
+      "id": "strikes",
+      "condition": {
+        "var": "state.strikeIntensity",
+        "gt": 42
+      },
+      "priority": 76,
+      "speaker": "劳工部长",
+      "text": "罢工与骚乱指数{strikes}。工人们要的首先是追得上物价的工资。劳动法典与社会保险局能把冲突引向谈判桌；扶持天主教工会能分化工会运动，但自由党人会说政府拉偏架；宣布罢工非法见效快，怨气却会留下来。"
+    },
+    {
+      "id": "handover",
+      "condition": {
+        "all": [
+          {
+            "var": "turn",
+            "gte": 24
+          },
+          {
+            "any": [
+              {
+                "var": "flag.free_election",
+                "gte": 1
+              },
+              {
+                "var": "flag.unopposed",
+                "gte": 1
+              }
+            ]
+          }
+        ]
+      },
+      "priority": 75,
+      "speaker": "总统秘书长",
+      "text": "离8月7日的交接只剩几个月。宪法不许连任，您留给继任者的国家是什么样子，取决于这几个月里的乡间暴力、国会与两党的关系。请与当选总统保持沟通，也让各部早做交接的准备。"
+    },
+    {
+      "id": "coalition_gone",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.liberal_coalition",
+            "eq": 0
+          },
+          {
+            "var": "turn",
+            "gte": 2
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "priority": 74,
+      "speaker": "总统秘书长",
+      "text": "自由党人不在内阁，政府在国会只剩保守党的少数（支持率{parliament}）。需要国会批准的法案只能以戒严法令推行，每用一次，宪政秩序和自由党人的信任都会再降一点。"
+    },
+    {
+      "id": "police_first",
+      "condition": {
+        "all": [
+          {
+            "var": "flag.police_partisan",
+            "eq": 1
+          },
+          {
+            "var": "turn",
+            "lte": 4
+          }
+        ]
+      },
+      "priority": 72,
+      "speaker": "警察总监",
+      "text": "各地警察由省长和市长按党派任命，4月9日首都有一部分警察倒向了暴动的人群。改组是迟早的事：交给两党委员会建立职业化的国家警察，乡间会慢慢平静；从保守党村庄招人眼下更可靠，长远看会让暴力升级。"
+    },
+    {
+      "id": "us_relations",
+      "condition": {
+        "var": "state.internationalRelations",
+        "lt": 12
+      },
+      "priority": 72,
+      "speaker": "外交部长",
+      "text": "对美关系降到{intl}。咖啡主要卖给美国，贷款也要从纽约和华盛顿来。欢迎美方与国际机构的考察、在外交上谨慎行事，都能挽回一些；石油国营之类的举措会让美方不快。"
+    },
+    {
+      "id": "unemployment",
+      "condition": {
+        "any": [
+          {
+            "var": "state.unemployment",
+            "gt": 10
+          },
+          {
+            "var": "state.demobilization",
+            "gt": 1.5
+          }
+        ]
+      },
+      "priority": 70,
+      "speaker": "劳工部长",
+      "text": "城市失业率{unemployment}，每个月都有逃难的农户来到城里。重建首都、修路修铁路能直接吸收劳动力；逃难农民的救济与安置花钱不多，还能让一部分人回乡。"
+    },
+    {
+      "id": "first_month_foreign",
+      "condition": {
+        "var": "turn",
+        "lte": 1
+      },
+      "priority": 60,
+      "speaker": "外交部长",
+      "text": "第九届泛美会议的各国代表团还在波哥大，骚乱让会议中断了。在首都继续开完会议，等于告诉世界政府仍然掌控局面；休会更安全，但会被看作失控的信号。"
+    },
+    {
+      "id": "default",
+      "condition": {
+        "var": "turn",
+        "gte": 1
+      },
+      "priority": 1,
+      "speaker": "总统秘书长",
+      "text": "请审阅本月公文并决定施政方向。政治资本有限，每月能推行的改革数量也受行政能力限制。"
+    }
+  ]
+}

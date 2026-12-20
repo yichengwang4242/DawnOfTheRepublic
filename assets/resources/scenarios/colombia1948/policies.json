@@ -1,0 +1,1103 @@
+{
+  "policies": [
+    {
+      "id": "bogota_reconstruction",
+      "name": "波哥大重建",
+      "brief": [
+        "清理废墟、重建市中心",
+        "就业与秩序回升，花费不小"
+      ],
+      "category": "economy",
+      "description": "清理第七大道一带被焚毁的街区，重建政府大楼、商店与电车线路，同时拓宽街道。重建工地能吸收大批失业者，也让首都的商人重新开门。（历史：4月9日后，波哥大市中心大片建筑被焚，重建延续了多年）",
+      "pcCost": 2,
+      "upfrontCost": 8,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.publicWorks": 1.2,
+        "jobs": -0.8,
+        "demand": 0.01,
+        "stability": 2
+      },
+      "factionReactions": {
+        "middle": 6,
+        "business": 5,
+        "liberals": 2
+      },
+      "sideEffects": [
+        "每月约120万比索，开工时另需800万",
+        "城市中产与商界欢迎",
+        "首都秩序与就业逐步恢复"
+      ],
+      "summary": {
+        "immediate": [
+          "开工费800万比索"
+        ],
+        "ongoing": [
+          "每月约120万比索",
+          "失业下降，产出回升",
+          "社会稳定目标提高"
+        ],
+        "longTerm": [
+          "市中心重新开门营业，商业信用恢复得更快"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布重建波哥大市中心",
+        "body": "推土机开进了第七大道的废墟。工程处说，被焚毁的街区将在两年内重建，街道也要拓宽。工地门口排起了长队，一位泥瓦匠说：“烧房子的是我们这样的人，盖房子的也是。”"
+      }
+    },
+    {
+      "id": "public_works",
+      "name": "公路与铁路网",
+      "brief": [
+        "修路连通各省市场",
+        "吸收失业，长期提高生产潜力"
+      ],
+      "category": "economy",
+      "description": "修建和铺装连接波哥大、麦德林、卡利与马格达莱纳河港口的公路，延伸国营铁路。各省都想要自己的路，工程合同也是两党政客争夺的肥肉。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.publicWorks": 1.8,
+        "jobs": -1.0,
+        "potentialGrowth": 0.05,
+        "demand": 0.008
+      },
+      "factionReactions": {
+        "conservatives": 3,
+        "liberals": 2,
+        "business": 3
+      },
+      "sideEffects": [
+        "每月约180万比索",
+        "需要国会批准",
+        "工程合同各省都想要"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "每月约180万比索",
+          "失业下降",
+          "生产潜力逐月提高"
+        ],
+        "longTerm": [
+          "公路把咖啡与工业品更快地送到港口"
+        ]
+      },
+      "news": {
+        "headline": "国会通过公路与铁路计划",
+        "body": "新的公路计划要把首都与马格达莱纳河的港口连起来。各省议员争相把自己的城镇写进路线图；一位议员说，在哥伦比亚，一条路比一篇演说更能赢得选票。"
+      }
+    },
+    {
+      "id": "paz_del_rio",
+      "name": "帕斯德尔里奥钢铁厂",
+      "brief": [
+        "在博亚卡建国家钢铁厂",
+        "长期提高工业潜力，见效很慢"
+      ],
+      "category": "economy",
+      "description": "依1947年第45号法，在博亚卡的帕斯德尔里奥利用当地的铁矿、煤和石灰石建设钢铁厂。支持者说，没有钢铁就没有工业；怀疑者说，这么一大笔钱，更该花在公路上。（历史：钢铁厂1954年才投产）",
+      "pcCost": 3,
+      "upfrontCost": 10,
+      "delay": 6,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.publicWorks": 0.6,
+        "potentialGrowth": 0.06,
+        "jobs": -0.3
+      },
+      "factionReactions": {
+        "conservatives": 4,
+        "middle": 3,
+        "business": -2
+      },
+      "sideEffects": [
+        "开工需1000万比索，此后每月约60万",
+        "半年后才开始见效",
+        "博亚卡的保守党人格外欢迎"
+      ],
+      "summary": {
+        "immediate": [
+          "开工费1000万比索",
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "每月约60万比索",
+          "六个月后生产潜力逐月提高"
+        ],
+        "longTerm": [
+          "工业化的长远基础，但在本届任期内看不到钢"
+        ]
+      },
+      "news": {
+        "headline": "政府拨款建设帕斯德尔里奥钢铁厂",
+        "body": "勘探队已在博亚卡的山谷里找到铁矿、煤和石灰石。工程师说，第一炉钢至少要等几年；博亚卡的报纸已经在头版写上了“钢铁之乡”。"
+      }
+    },
+    {
+      "id": "national_oil",
+      "name": "国家石油公司",
+      "brief": [
+        "筹建国营石油公司",
+        "长期增加国家收入，美国石油商不快"
+      ],
+      "category": "economy",
+      "description": "依1948年第165号法，筹建国营石油公司，准备在外国石油公司的特许权到期后接手油田与炼油厂。巴兰卡韦梅哈的石油工人和民族主义者欢迎；美国的石油公司与国务院则在看政府是否尊重合同。",
+      "pcCost": 3,
+      "upfrontCost": 3,
+      "delay": 6,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "enterpriseIncome": 0.8,
+        "intl": -0.15
+      },
+      "factionReactions": {
+        "liberals": 4,
+        "middle": 4,
+        "business": -3,
+        "army": 2
+      },
+      "sideEffects": [
+        "开办费300万比索",
+        "六个月后国营收入逐月增加",
+        "对美关系缓慢下降"
+      ],
+      "summary": {
+        "immediate": [
+          "开办费300万比索",
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "六个月后每月增加约80万比索国营收入",
+          "对美关系每月略降"
+        ],
+        "longTerm": [
+          "历史上，国家石油公司在1951年特许权到期后成立"
+        ]
+      },
+      "news": {
+        "headline": "政府筹建国家石油公司",
+        "body": "法案规定，外国公司的特许权到期后，油田与炼油厂交还国家。巴兰卡韦梅哈的石油工人在工会门口挂出了国旗；一位美国石油公司的代表说，他们“相信哥伦比亚会尊重合同”。"
+      }
+    },
+    {
+      "id": "income_tax",
+      "name": "提高所得税与超额利润税",
+      "brief": [
+        "向高收入者与大公司加税",
+        "收入增加，商界强烈反对"
+      ],
+      "category": "fiscal",
+      "description": "提高所得税的累进税率与超额利润税。这是自由党1930年代改革留下的税种，富人们一直想废掉它。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "incomeTaxRate": 0.025,
+        "corporateTaxRate": 0.03,
+        "investment": -1
+      },
+      "factionReactions": {
+        "business": -10,
+        "liberals": 4,
+        "middle": -2
+      },
+      "sideEffects": [
+        "每月多收约350万比索",
+        "商界强烈反对，投资意愿下降",
+        "自由党人支持"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "所得税与超额利润税收入增加",
+          "投资信心下降"
+        ],
+        "longTerm": [
+          "财政更宽裕，但咖啡商与实业家会记住这笔账"
+        ]
+      },
+      "news": {
+        "headline": "国会通过所得税加税案",
+        "body": "新税率下，年收入最高的那一档要多交将近三成。工业家协会发表声明，说加税会“赶走资本”；自由党的报纸则说，烧掉的市中心总得有人出钱重建。"
+      }
+    },
+    {
+      "id": "coffee_levy",
+      "name": "咖啡出口附加税",
+      "brief": [
+        "对咖啡出口加征附加税",
+        "收入增加，种植者不满"
+      ],
+      "category": "fiscal",
+      "description": "在出口环节对每袋咖啡加征附加税。咖啡是国家最大的外汇来源，也是成千上万个小咖啡农的生计，其中许多是保守党人。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "consumptionTaxRate": 0.025,
+        "export": -0.006
+      },
+      "factionReactions": {
+        "business": -8,
+        "conservatives": -4
+      },
+      "sideEffects": [
+        "每月多收约250万比索",
+        "咖啡商与小咖啡农不满",
+        "出口略受影响"
+      ],
+      "summary": {
+        "immediate": [
+          "咖啡商与保守党农民不满"
+        ],
+        "ongoing": [
+          "关税与出口税收入增加",
+          "出口略降"
+        ],
+        "longTerm": [
+          "咖啡价格下跌时，这笔税会格外招人恨"
+        ]
+      },
+      "news": {
+        "headline": "政府对咖啡出口加征附加税",
+        "body": "财政部宣布，每袋出口的咖啡要多交一笔附加税。卡尔达斯的种植者协会说，这等于“从咖啡农的口袋里掏钱去养波哥大的官僚”。"
+      }
+    },
+    {
+      "id": "protective_tariff",
+      "name": "工业保护关税",
+      "brief": [
+        "提高进口工业品关税",
+        "工业扩张，物价略涨"
+      ],
+      "category": "fiscal",
+      "description": "提高纺织品、日用品与部分机器的进口关税，保护麦德林与波哥大的工厂。厂主欢迎；城市的消费者要为更贵的布和鞋买单。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "consumptionTaxRate": 0.015,
+        "investment": 2,
+        "inflation": 0.15,
+        "intl": -0.1
+      },
+      "factionReactions": {
+        "business": 6,
+        "liberals": -3,
+        "middle": -3
+      },
+      "sideEffects": [
+        "关税收入增加",
+        "工业投资增加",
+        "物价略涨，对美关系略降"
+      ],
+      "summary": {
+        "immediate": [
+          "实业家欢迎"
+        ],
+        "ongoing": [
+          "关税收入与工业投资增加",
+          "月通胀约多0.15个百分点"
+        ],
+        "longTerm": [
+          "本国工业扩张，但城市生活费用更高"
+        ]
+      },
+      "news": {
+        "headline": "政府提高工业品进口关税",
+        "body": "新关税表公布后，麦德林的纺织厂主们举杯庆祝；波哥大的一位家庭主妇在报上写信说，她家孩子的鞋又要涨价了。"
+      }
+    },
+    {
+      "id": "exchange_controls",
+      "name": "外汇管制与进口许可",
+      "brief": [
+        "进口须先申请外汇许可",
+        "外汇储备回升，商界抱怨"
+      ],
+      "category": "monetary",
+      "description": "进口商须向外汇管理委员会申请许可，奢侈品进口受限，咖啡出口所得的美元须卖给中央银行。外汇储备能守住，许可证也成了托关系的门路。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "credibility": 0.4,
+        "investment": -1,
+        "spending.admin": 0.2,
+        "intl": -0.05
+      },
+      "factionReactions": {
+        "business": -6,
+        "middle": -1
+      },
+      "sideEffects": [
+        "比索与外汇每月回升",
+        "商界抱怨，投资略降",
+        "行政开支略增"
+      ],
+      "summary": {
+        "immediate": [
+          "进口商与商界不满"
+        ],
+        "ongoing": [
+          "比索与外汇每月回升",
+          "投资信心略降"
+        ],
+        "longTerm": [
+          "许可证会滋生腐败与黑市"
+        ]
+      },
+      "news": {
+        "headline": "外汇管理委员会收紧进口许可",
+        "body": "进口商们从清早就在外汇管理委员会门口排队。委员会说，汽车、威士忌与丝绸要等一等；一位进口商说，现在最值钱的不是美元，是认识委员会里的人。"
+      }
+    },
+    {
+      "id": "development_credit",
+      "name": "中央银行开发信贷",
+      "brief": [
+        "由中央银行向工业与公共工程放款",
+        "产出上升，物价上涨"
+      ],
+      "category": "monetary",
+      "description": "授权中央银行通过开发银行与农业信贷银行向工业、公共工程放款，也就是扩大货币发行。见效快，但会推高本来就在上涨的物价。",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "moneyCredit": 1.5,
+        "demand": 0.015,
+        "investment": 2,
+        "credibility": -0.25
+      },
+      "factionReactions": {
+        "business": 5
+      },
+      "sideEffects": [
+        "每月约150万比索的银行信贷",
+        "产出与投资上升",
+        "物价上涨，比索与外汇缓慢下降"
+      ],
+      "summary": {
+        "immediate": [
+          "不需要国会批准"
+        ],
+        "ongoing": [
+          "每月约150万比索的信贷进入国库",
+          "产出上升，物价上涨"
+        ],
+        "longTerm": [
+          "长期依赖信贷，会把物价和比索推向危险区"
+        ]
+      },
+      "news": {
+        "headline": "中央银行扩大开发信贷",
+        "body": "中央银行宣布向工业与公共工程放款。商会欢迎；一位经济学家在报上提醒说，城市生活费用一年已经涨了一成多。"
+      }
+    },
+    {
+      "id": "caja_agraria",
+      "name": "农业信贷银行贷款",
+      "brief": [
+        "向小农发放低息贷款",
+        "两党农民都欢迎"
+      ],
+      "category": "agriculture",
+      "description": "扩大农业信贷银行的低息小额贷款，让小农买种子、农具与牲口。“红色”村庄和“蓝色”村庄的农民都要贷款，至于贷款员先去哪个村子，就看他是哪个党的人了。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.subsidies": 1.0,
+        "food": 3,
+        "potentialGrowth": 0.01
+      },
+      "factionReactions": {
+        "conservatives": 5,
+        "liberals": 4,
+        "business": 1
+      },
+      "sideEffects": [
+        "每月约100万比索",
+        "粮食供应改善",
+        "两党农民都欢迎"
+      ],
+      "summary": {
+        "immediate": [
+          "两党农民都欢迎"
+        ],
+        "ongoing": [
+          "每月约100万比索",
+          "粮食供应改善"
+        ],
+        "longTerm": [
+          "小农的处境略有改善"
+        ]
+      },
+      "news": {
+        "headline": "农业信贷银行扩大放款",
+        "body": "农业信贷银行在各省开设了新的营业所。一位托利马的农民说，这是他第一次不用找放高利贷的人就买到了一头牛。"
+      }
+    },
+    {
+      "id": "land_titles",
+      "name": "落实1936年土地法",
+      "brief": [
+        "给垦荒者确权，征收荒废庄园",
+        "土地纠纷减少，地主与保守党人反对"
+      ],
+      "category": "agriculture",
+      "description": "依1936年第200号法，给在公地与荒废庄园上垦荒的农民发放地契，长期闲置的大庄园可以收归国有。土地纠纷是乡间仇杀的燃料之一；地主们则说，这是在奖励“占地的人”。",
+      "pcCost": 4,
+      "upfrontCost": 0,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.landReform": 0.6,
+        "violence": -3,
+        "food": 1
+      },
+      "factionReactions": {
+        "liberals": 9,
+        "conservatives": -4,
+        "business": -7,
+        "police": -3
+      },
+      "sideEffects": [
+        "每月约60万比索",
+        "三个月后乡间暴力下降",
+        "地主、商界与保守党人反对"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准",
+          "自由党人大力支持"
+        ],
+        "ongoing": [
+          "三个月后生效",
+          "乡间暴力目标降低",
+          "粮食供应略增"
+        ],
+        "longTerm": [
+          "土地纠纷减少，乡间仇杀少了一种燃料"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布落实1936年土地法",
+        "body": "土地局的测量员带着地图下乡了。托利马的一位垦荒者说，他在这块地上种了十二年咖啡，现在终于有了一张纸；隔壁庄园的主人说，他要去法院。"
+      }
+    },
+    {
+      "id": "refugee_relief",
+      "name": "逃难农民救济与安置",
+      "brief": [
+        "救济逃离暴力的农民，安置他们回乡或在城里就业",
+        "暴力略降，城市压力减轻"
+      ],
+      "category": "agriculture",
+      "description": "为逃离乡间仇杀的家庭设立救济站，安排他们在公共工程里做工，或在军队护送下回到自己的土地。",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.social": 1.0,
+        "violence": -1.5,
+        "jobs": -0.3
+      },
+      "immediate": [
+        {
+          "target": "state.demobilization",
+          "add": -1,
+          "label": "逃难农民得到安置"
+        }
+      ],
+      "factionReactions": {
+        "liberals": 4,
+        "middle": 2
+      },
+      "sideEffects": [
+        "每月约100万比索",
+        "流入城市的逃难农民减少",
+        "乡间暴力略降"
+      ],
+      "summary": {
+        "immediate": [
+          "一部分逃难农民立即得到安置"
+        ],
+        "ongoing": [
+          "每月约100万比索",
+          "乡间暴力目标略降"
+        ],
+        "longTerm": [
+          "城市的贫民窟扩张得慢一些"
+        ]
+      },
+      "news": {
+        "headline": "政府为逃难农民设立救济站",
+        "body": "波哥大南边的救济站第一天就来了三百多户人家。一位妇女说，她只带出了一口锅和两个孩子；登记员问她是哪个党的，她说：“我是没有家的那个党。”"
+      }
+    },
+    {
+      "id": "labor_code",
+      "name": "劳动法典与社会保险局",
+      "brief": [
+        "统一劳动法，开办社会保险",
+        "自由党人与工会支持，商界反对"
+      ],
+      "category": "social",
+      "description": "把散乱的劳动法规编成法典，规定工时、集体合同与解雇补偿，并让新成立的社会保险局开始收费、看病。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "strikeDampening": 0.25,
+        "spending.social": 0.5,
+        "organization.liberals": 5
+      },
+      "factionReactions": {
+        "liberals": 7,
+        "business": -6,
+        "middle": 1
+      },
+      "sideEffects": [
+        "罢工减弱",
+        "每月约50万比索",
+        "商界反对，工会组织更强"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "罢工与骚乱减弱",
+          "每月约50万比索",
+          "自由党人的组织能力上升"
+        ],
+        "longTerm": [
+          "劳资纠纷更多地在谈判桌上解决"
+        ]
+      },
+      "news": {
+        "headline": "劳动法典颁布",
+        "body": "新法典规定了工时、集体合同与解雇补偿，社会保险局也开始为工人看病。劳工联合会称之为“盖坦的遗产”；工业家协会说，成本又要涨了。"
+      }
+    },
+    {
+      "id": "catholic_unions",
+      "name": "扶持天主教工会",
+      "brief": [
+        "扶持教会支持的工会联合会",
+        "罢工减弱，自由党工会被削弱"
+      ],
+      "category": "social",
+      "description": "在劳资纠纷中优先承认天主教工会联合会，让它的会员在公共工程与国营企业里优先就业。教会与保守党人欢迎；自由党与共产党人领导的劳工联合会说，这是在用神父拆散工人。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "strikeDampening": 0.2,
+        "organization.liberals": -5,
+        "radicalism.liberals": 3
+      },
+      "factionReactions": {
+        "conservatives": 6,
+        "liberals": -6,
+        "business": 3
+      },
+      "sideEffects": [
+        "罢工减弱",
+        "自由党工会被削弱，自由党人更激进",
+        "保守党人与教会欢迎"
+      ],
+      "summary": {
+        "immediate": [
+          "保守党人与教会欢迎"
+        ],
+        "ongoing": [
+          "罢工与骚乱减弱",
+          "自由党人组织能力下降、激进程度上升"
+        ],
+        "longTerm": [
+          "工人被分成两个阵营"
+        ]
+      },
+      "news": {
+        "headline": "政府承认天主教工会联合会",
+        "body": "劳工部宣布，天主教工会联合会的会员将在国营企业里优先就业。主教们为新工会祝福；劳工联合会的一位领袖说：“他们要我们先领圣体，再领工资。”"
+      }
+    },
+    {
+      "id": "rural_schools",
+      "name": "农村学校与识字运动",
+      "brief": [
+        "在乡村开办学校，扫除文盲",
+        "长期提高行政能力与宪政秩序"
+      ],
+      "category": "social",
+      "description": "在乡村开办小学，派出识字教员，用广播开课。乡村一半以上的人不识字；教会担心学校的教材，两党都在争当地教员的任命权。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.other": 0.8,
+        "admin": 1,
+        "norms": 0.05
+      },
+      "factionReactions": {
+        "liberals": 3,
+        "middle": 3,
+        "conservatives": -1
+      },
+      "sideEffects": [
+        "每月约80万比索",
+        "三个月后行政能力与宪政秩序缓慢提高"
+      ],
+      "summary": {
+        "immediate": [
+          "城市中产与自由党人欢迎"
+        ],
+        "ongoing": [
+          "每月约80万比索",
+          "行政能力目标略升",
+          "宪政秩序每月略升"
+        ],
+        "longTerm": [
+          "识字的选民更难被地方头面人物操纵"
+        ]
+      },
+      "news": {
+        "headline": "政府开展农村识字运动",
+        "body": "第一批识字教员背着黑板下乡了。一位老农民在夜校里写下了自己的名字，然后问老师：选票上的字是不是也这么写。"
+      }
+    },
+    {
+      "id": "police_reform",
+      "name": "警察国家化与去党派化",
+      "brief": [
+        "把警察从党派手里收归国家",
+        "四个月后警察降一级党派化，暴力下降"
+      ],
+      "category": "order",
+      "description": "依1948年第93号法改组警察：警察由国家统一招募、训练与调动，警官不得参加政党活动，各省党派任命的警员逐步裁撤。警察和保守党人会把它看成对自己的背叛。",
+      "pcCost": 4,
+      "upfrontCost": 2,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 2,
+      "requiresParliament": true,
+      "exclusive": [
+        "rural_police"
+      ],
+      "levers": {
+        "admin": -2,
+        "violence": -1.5
+      },
+      "delayed": [
+        {
+          "delay": 4,
+          "requiresActive": true,
+          "label": "警察改组完成一个阶段",
+          "effects": [
+            {
+              "type": "if",
+              "condition": {
+                "var": "flag.police_partisan",
+                "gte": 1
+              },
+              "effects": [
+                {
+                  "target": "flag.police_partisan",
+                  "add": -1
+                },
+                {
+                  "type": "news",
+                  "headline": "新一期国家警察学员毕业",
+                  "body": "一百多名新警员在波哥大宣誓：效忠宪法，不效忠任何政党。一位老警官在台下嘟囔：等他们下了乡，就知道谁在发饷了。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "factionReactions": {
+        "police": -12,
+        "conservatives": -6,
+        "liberals": 8,
+        "middle": 4,
+        "army": -2
+      },
+      "sideEffects": [
+        "四个月后警察的党派化降一级",
+        "短期行政能力下降",
+        "警察与保守党人强烈不满"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准",
+          "开办费200万比索",
+          "警察与保守党人强烈不满"
+        ],
+        "ongoing": [
+          "行政能力目标短期下降",
+          "乡间暴力目标略降"
+        ],
+        "longTerm": [
+          "四个月后警察的党派化降一级（每级约压低乡间暴力9点）"
+        ]
+      },
+      "news": {
+        "headline": "国会通过警察改组法",
+        "body": "新法规定，警察由国家统一招募和训练，警官不得参加政党活动。自由党的报纸说“终于”；保守党的报纸说，这是要把警察交给“四月九日的那些人”。"
+      }
+    },
+    {
+      "id": "army_patrols",
+      "name": "军队接管乡间治安",
+      "brief": [
+        "派军队驻防冲突地区",
+        "暴力下降，军队的分量变重"
+      ],
+      "category": "order",
+      "description": "在仇杀最严重的地区由军队驻防，军官兼任当地的军事长官。军队比党派警察更受两党信任，但它越习惯管理地方，就越觉得自己比政客更会治国。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "violence": -4,
+        "coupRisk": 5,
+        "influence.army": 15,
+        "spending.military": 0.8,
+        "stability": 2
+      },
+      "factionReactions": {
+        "army": 4,
+        "liberals": 2,
+        "conservatives": -2,
+        "police": -4
+      },
+      "sideEffects": [
+        "乡间暴力下降",
+        "政变风险上升，军队影响力上升",
+        "每月约80万比索"
+      ],
+      "summary": {
+        "immediate": [
+          "军队欢迎，地方警察不满"
+        ],
+        "ongoing": [
+          "乡间暴力目标降低4点",
+          "政变风险提高5点",
+          "每月约80万比索"
+        ],
+        "longTerm": [
+          "军官们越来越习惯治理地方"
+        ]
+      },
+      "news": {
+        "headline": "军队进驻冲突地区",
+        "body": "一个营开进了博亚卡与桑坦德交界的山区。营长召集两党的村长开会，说从今天起，这里只有一种颜色：军装的颜色。"
+      }
+    },
+    {
+      "id": "rural_police",
+      "name": "从保守党村庄扩充乡村警察",
+      "brief": [
+        "从可靠的保守党村庄招募警员",
+        "秩序上升，自由党人视之为党卫队"
+      ],
+      "category": "order",
+      "description": "从博亚卡等地的保守党村庄大批招募乡村警察，派往自由党占优的地区“恢复秩序”。他们忠诚、肯拼命；在自由党村庄看来，来的不是警察，是敌人。（历史：来自博亚卡朱拉维塔村的警员后来成了这类警察的代称）",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "exclusive": [
+        "police_reform"
+      ],
+      "levers": {
+        "stability": 3,
+        "admin": 2,
+        "spending.military": 0.6,
+        "radicalism.liberals": 8
+      },
+      "immediate": [
+        {
+          "target": "flag.police_partisan",
+          "set": 2
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.police_partisan",
+          "set": 1
+        }
+      ],
+      "factionReactions": {
+        "conservatives": 7,
+        "police": 8,
+        "liberals": -10,
+        "middle": -3
+      },
+      "sideEffects": [
+        "警察党派化升到最高一级，乡间暴力大幅上升",
+        "短期秩序与行政能力上升",
+        "自由党人激进化"
+      ],
+      "summary": {
+        "immediate": [
+          "警察党派化升为“朱拉维塔”一级",
+          "保守党人与警察欢迎"
+        ],
+        "ongoing": [
+          "社会稳定与行政能力目标提高",
+          "自由党人激进程度上升",
+          "乡间暴力目标提高约9点"
+        ],
+        "longTerm": [
+          "历史上，这类警察成了暴力时期最可怕的名字之一"
+        ]
+      },
+      "news": {
+        "headline": "政府扩充乡村警察",
+        "body": "一卡车一卡车的新警员从博亚卡的山村开往托利马与桑坦德。保守党的报纸称他们是“上帝与秩序的卫士”；一个自由党村庄的人连夜搬空了。"
+      }
+    },
+    {
+      "id": "press_censorship",
+      "name": "新闻审查",
+      "brief": [
+        "报纸发稿前须送审",
+        "稳定略升，宪政秩序受损"
+      ],
+      "category": "order",
+      "description": "在戒严的名义下，报纸与电台的稿件须先送内政部审查，禁止“煽动仇恨与暴乱”的文字。两党的报纸都在煽动，审查员却是总统任命的。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 2,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "stability": 2,
+        "norms": -0.25,
+        "radicalism.middle": 5
+      },
+      "immediate": [
+        {
+          "target": "flag.censorship",
+          "set": 1
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.censorship",
+          "set": 0
+        }
+      ],
+      "factionReactions": {
+        "middle": -2,
+        "conservatives": 2,
+        "liberals": -3
+      },
+      "sideEffects": [
+        "社会稳定略升",
+        "宪政秩序每月下降",
+        "城市中产与报界强烈不满"
+      ],
+      "summary": {
+        "immediate": [
+          "报纸与电台须送审"
+        ],
+        "ongoing": [
+          "社会稳定目标略升",
+          "宪政秩序每月下降",
+          "城市中产更激进"
+        ],
+        "longTerm": [
+          "报纸开天窗的日子，谣言跑得比新闻还快"
+        ]
+      },
+      "news": {
+        "headline": "政府实行新闻审查",
+        "body": "今天有两家报纸的头版留下了大片空白。审查员说，那是“为了和平”；一位读者把空白处剪下来寄给了报社，上面写着：“我读懂了。”"
+      }
+    },
+    {
+      "id": "parity_appointments",
+      "name": "两党对等任命地方官员",
+      "brief": [
+        "省长、市长两党对半任命",
+        "暴力下降，保守党人与警察不满"
+      ],
+      "category": "politics",
+      "description": "省长、市长与警长按两党对半任命，一个省的省长若是保守党人，警察局长就由自由党人担任。两党各自的地方头面人物都觉得自己吃了亏。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "violence": -2.5,
+        "admin": -1
+      },
+      "immediate": [
+        {
+          "target": "state.parliamentSupport",
+          "add": 5,
+          "label": "自由党议员欢迎对等任命"
+        }
+      ],
+      "factionReactions": {
+        "liberals": 7,
+        "conservatives": -7,
+        "police": -6
+      },
+      "sideEffects": [
+        "乡间暴力下降",
+        "国会支持立即上升",
+        "保守党人与警察不满"
+      ],
+      "summary": {
+        "immediate": [
+          "国会支持率立即上升5点",
+          "保守党人与警察不满"
+        ],
+        "ongoing": [
+          "乡间暴力目标降低2.5点",
+          "行政能力目标略降"
+        ],
+        "longTerm": [
+          "两党在地方上互相盯着，谁也不能独霸警察"
+        ]
+      },
+      "news": {
+        "headline": "政府宣布两党对等任命地方官员",
+        "body": "新的省长名单一半是红的、一半是蓝的。保守党的省委会说他们被出卖了；自由党的一位议员说，这是四月九日以来他第一次愿意在总统府喝咖啡。"
+      }
+    },
+    {
+      "id": "peace_committees",
+      "name": "两党和平委员会",
+      "brief": [
+        "各地由两党人士组成调解委员会",
+        "暴力下降，两党强硬派都不满"
+      ],
+      "category": "politics",
+      "description": "在冲突最严重的市镇成立由两党人士、神父与商人组成的和平委员会，调解土地与财产纠纷，交换被掳的人，劝逃难者回家。委员会需要总统不断出面撑腰。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 3,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.other": 0.4,
+        "violence": -3,
+        "radicalism.liberals": -3,
+        "radicalism.conservatives": -3
+      },
+      "factionReactions": {
+        "liberals": 3,
+        "middle": 3,
+        "conservatives": -2
+      },
+      "sideEffects": [
+        "乡间暴力下降",
+        "两党的激进程度下降",
+        "每月约40万比索"
+      ],
+      "summary": {
+        "immediate": [
+          "城市中产与自由党人欢迎"
+        ],
+        "ongoing": [
+          "乡间暴力目标降低3点",
+          "两党激进程度下降"
+        ],
+        "longTerm": [
+          "委员会能化解一些仇恨，但化解不了全部"
+        ]
+      },
+      "news": {
+        "headline": "各地成立两党和平委员会",
+        "body": "在托利马的一个镇上，自由党的药剂师和保守党的神父坐在同一张桌子旁，第一件事是商量怎样把两家互相烧掉的房子重新盖起来。"
+      }
+    }
+  ]
+}

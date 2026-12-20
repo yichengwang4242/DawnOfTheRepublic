@@ -4,7 +4,7 @@
   "creator": {
     "version": "3.8.8"
   },
-  "description": "共和国的黎明 · 魏玛德国、韩国与法国历史政治模拟",
+  "description": "共和国的黎明 · 魏玛德国、韩国、法国与哥伦比亚历史政治模拟",
   "private": true,
   "scripts": {
     "test": "node --import tsx --test tests/*.test.ts tests/*.test.cjs",

@@ -48,6 +48,7 @@ export class NewsSystem {
             credibility: c.currencyCredibility.toFixed(0),
             coupRisk: d.coupRisk.toFixed(0),
             challenger: (c.challenger || 0).toFixed(0) + '%',
+            violence: (c.violence || 0).toFixed(0),
             runway: d.runwayMonths >= 99 ? '充裕' : d.runwayMonths.toFixed(1) + '个月',
             printed: fmtMoney((s.financing.printing || 0) + (s.financing.credit || 0)),
             bonds: fmtMoney(s.financing.bonds || 0),

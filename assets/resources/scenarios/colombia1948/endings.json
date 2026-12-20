@@ -1,0 +1,360 @@
+{
+  "endings": [
+    {
+      "id": "two_party_republic",
+      "name": "两党轮替的共和国",
+      "tone": "good",
+      "description": "两个互相仇杀的政党，在同一张选票上竞争，输的一方承认了结果。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.free_election",
+            "gte": 1
+          },
+          {
+            "var": "state.violence",
+            "lt": 45
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 45
+          },
+          {
+            "var": "state.legitimacy",
+            "gte": 38
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 40,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.violence",
+          "weight": 2,
+          "min": 50,
+          "max": 10,
+          "label": "乡间暴力平息"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 35,
+          "max": 70,
+          "label": "政府合法性"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "社会稳定"
+        },
+        {
+          "var": "derived.coupRisk",
+          "weight": 1,
+          "min": 60,
+          "max": 10,
+          "label": "军队服从文官"
+        }
+      ],
+      "epilogue": "{date}，哥伦比亚举行了一次两党都参加的总统选举。败选的一方没有上山拉队伍，胜选的一方也没有忙着清洗警察。乡间仍有人记着血仇，波哥大市中心的废墟也还没有清理完；但两党的领袖在国会里吵架，而不是在村子里。历史上，这样的选举没有出现：1949年11月，自由党撤回了候选人，劳雷亚诺·戈麦斯无人竞争地当选，暴力时期又持续了将近十年；两党直到1958年，才以轮流执政的“民族阵线”重新分享权力。"
+    },
+    {
+      "id": "national_concord",
+      "name": "两党和解",
+      "tone": "good",
+      "description": "两党签下了和平协议，又一起走进了投票站。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.free_election",
+            "gte": 1
+          },
+          {
+            "var": "flag.peace_pact",
+            "gte": 1
+          },
+          {
+            "var": "state.violence",
+            "lt": 40
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.violence",
+          "weight": 3,
+          "min": 50,
+          "max": 10,
+          "label": "乡间暴力平息"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 2,
+          "min": 40,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "faction.liberals.support",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "自由党人的支持"
+        },
+        {
+          "var": "faction.conservatives.support",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "保守党人的支持"
+        }
+      ],
+      "epilogue": "{date}，两党的和平协议仍然有效：地方官职两党分享，警察不再只听一个党的话，和平委员会还在一个镇一个镇地调解旧账。两党的强硬派都骂这份协议是出卖，但签字的人没有一个被自己的选民抛弃。历史上，哥伦比亚也走到了这一步，只是晚了十年：1957年，两党领袖在西班牙签约，组成“民族阵线”，此前的暴力时期常被估计夺去了约二十万人的生命。"
+    },
+    {
+      "id": "reform_republic",
+      "name": "改革的共和国",
+      "tone": "good",
+      "description": "共和国没有只靠戒严撑过危机，而是把土地和工资问题摆上了桌面。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.free_election",
+            "gte": 1
+          },
+          {
+            "var": "state.violence",
+            "lt": 50
+          },
+          {
+            "var": "faction.liberals.support",
+            "gte": 48
+          },
+          {
+            "var": "faction.conservatives.support",
+            "gte": 42
+          },
+          {
+            "any": [
+              {
+                "var": "policy.land_titles.active",
+                "eq": 1
+              },
+              {
+                "var": "policy.labor_code.active",
+                "eq": 1
+              }
+            ]
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.liberals.support",
+          "weight": 2,
+          "min": 40,
+          "max": 75,
+          "label": "自由党人的支持"
+        },
+        {
+          "var": "faction.conservatives.support",
+          "weight": 2,
+          "min": 35,
+          "max": 70,
+          "label": "保守党人的支持"
+        },
+        {
+          "var": "state.potentialOutput",
+          "weight": 1,
+          "min": 100,
+          "max": 125,
+          "label": "生产潜力"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": 1,
+          "min": 12,
+          "max": 5,
+          "label": "就业"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 40,
+          "max": 75,
+          "label": "宪政秩序"
+        }
+      ],
+      "epilogue": "{date}，垦荒者手里有了地契，工人有了集体合同，两党也都派人参加了总统选举。大庄园主和工业家们抱怨税太重、法太多，但他们抱怨的地方是国会和报纸。乡间的仇杀没有完全停止，只是少了一些可以争夺的东西。历史上，土地问题被暴力时期掩埋了下去，又在1960年代的游击战争里重新浮现。"
+    },
+    {
+      "id": "wounded_peace",
+      "name": "带着伤口的和平",
+      "tone": "mixed",
+      "description": "选举如期举行，两党都参加了；但乡间的血还没有止住。",
+      "requires": {
+        "var": "flag.free_election",
+        "gte": 1
+      },
+      "scoreScale": 0.7,
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 40,
+          "max": 70,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 25,
+          "max": 60,
+          "label": "社会稳定"
+        }
+      ],
+      "epilogue": "{date}，共和国守住了选举：两党都有候选人，选票也被如实点算了。可是在托利马、博亚卡和考卡山谷，“红色”村庄和“蓝色”村庄仍在互相烧房子，逃难的家庭仍在往城里走。新总统继承的是一个仍在流血的国家，他能不能止住它，谁也说不准。"
+    },
+    {
+      "id": "unopposed_president",
+      "name": "无人竞争的总统",
+      "tone": "bad",
+      "description": "自由党撤回了候选人。选票上只有一个名字。",
+      "requires": {
+        "var": "flag.unopposed",
+        "gte": 1
+      },
+      "factors": [
+        {
+          "var": "state.violence",
+          "weight": 1,
+          "min": 10,
+          "max": 80,
+          "label": "暴力的蔓延"
+        }
+      ],
+      "epilogue": "{date}，保守党候选人在无人竞争中当选总统。自由党的选民大多没有去投票，他们的村庄在选举日前后遭到了袭击；东部平原和托利马的山里，第一批自由党游击队已经拉起了队伍。这就是历史的走向：1949年11月27日，劳雷亚诺·戈麦斯无人竞争地当选，国会被关闭，此后两年里没有开会；暴力时期持续到1950年代末，1953年军人发动政变，两党直到1958年才以“民族阵线”重新分享权力。"
+    },
+    {
+      "id": "siege_republic",
+      "name": "戒严下的共和国",
+      "tone": "bad",
+      "description": "总统选举被推迟了，国家在戒严法令下运转。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.election_postponed",
+            "gte": 1
+          },
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 50,
+          "max": 10,
+          "label": "宪政秩序丧失"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 20,
+          "max": 60,
+          "label": "表面的秩序"
+        }
+      ],
+      "epilogue": "{date}，总统选举还没有举行。国会大门紧锁，报纸开着天窗，省长们以戒严法令治理各省。政府说，等暴力平息了再选；自由党人说，政府就是暴力。在这样的共和国里，下一次权力交接，很可能不是在投票站，而是在兵营里决定的。历史上，戒严从1949年11月一直延续到1958年，其间发生了1953年的军人政变。"
+    },
+    {
+      "id": "muddling_through",
+      "name": "风雨飘摇的共和国",
+      "tone": "mixed",
+      "description": "共和国还在，但每一个问题都只是被推迟了。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.free_election",
+            "lt": 1
+          },
+          {
+            "var": "flag.unopposed",
+            "lt": 1
+          },
+          {
+            "var": "flag.election_postponed",
+            "lt": 1
+          }
+        ]
+      },
+      "scoreScale": 0.5,
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "政府合法性"
+        }
+      ],
+      "epilogue": "{date}，共和国还在：没有政变，也没有内战。可是两党仍然互不信任，乡间仍在流血，下一次选举的规则也还没有谈拢。下一次危机来临时，这个共和国能否经受得住，谁也说不准。"
+    },
+    {
+      "id": "military_rule",
+      "name": "军人执政",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "军队认定政客已经无力治国，接管了政权。",
+      "factors": [],
+      "epilogue": "{date}，军队接管了总统府。新的军政府宣布解散两党的地方委员会，许诺“和平、正义与自由”，并给放下武器的游击队大赦。两党的领袖起初都松了一口气，很快又发现，将军并不打算按期离开。历史上，这一幕发生在1953年6月13日：古斯塔沃·罗哈斯·皮尼利亚将军推翻了劳雷亚诺·戈麦斯，执政到1957年。"
+    },
+    {
+      "id": "government_collapse",
+      "name": "总统下台",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "总统失去了国会和民众的信任，被迫交出权力。",
+      "factors": [],
+      "epilogue": "{date}，总统离开了圣卡洛斯宫。国会选出的临时总统宣布组织新的两党政府，可是两党的强硬派都不承认它：保守党人说国家被交给了“四月九日的暴徒”，自由党的激进派说换一个人什么也解决不了。乡间的仇杀没有因为总统府换了主人而停止。"
+    },
+    {
+      "id": "civil_war",
+      "name": "内战",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "两党的村庄武装起来，共和国陷入了内战。",
+      "factors": [],
+      "epilogue": "{date}，政府的命令已经出不了省城。自由党的游击队控制了东部平原和托利马的山区，保守党的乡村警察与“公民卫队”在另一些地方清洗自由党村庄，军队在两者之间疲于奔命。哥伦比亚并没有正式宣战，但它已经是一场内战。历史上的暴力时期正是这样：没有战线，只有一个个被烧掉的村庄，死者常被估计为约二十万人。"
+    },
+    {
+      "id": "peso_collapse",
+      "name": "比索崩溃",
+      "tone": "bad",
+      "earlyOnly": true,
+      "description": "外汇耗尽，比索崩溃，物价飞涨。",
+      "factors": [],
+      "epilogue": "{date}，中央银行宣布停止按官方汇率出售美元。进口商品一夜之间涨价，工厂因为买不到原料而停工，城市里排起了买米和买药的长队。两党都把账算在总统头上；在一个本已流血的国家，经济崩溃让每一方都更相信，只有枪才靠得住。"
+    }
+  ]
+}

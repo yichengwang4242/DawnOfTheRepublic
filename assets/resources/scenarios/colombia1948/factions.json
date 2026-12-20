@@ -1,0 +1,388 @@
+{
+  "factions": [
+    {
+      "id": "liberals",
+      "role": "labor",
+      "name": "自由党人",
+      "shortName": "自由党人",
+      "description": "盖坦的追随者、劳工联合会的工会会员与“红色”村庄的农民。自由党人占选民的多数，也控制着国会。4月9日，他们失去了自己的领袖；在许多人看来，凶手背后站着的就是政府和保守党。",
+      "populationShare": 36,
+      "initial": {
+        "support": 24,
+        "influence": 45,
+        "organization": 36,
+        "radicalism": 68
+      },
+      "baseSupport": 32,
+      "baseRadicalism": 32,
+      "baseOrganization": 45,
+      "baseInfluence": 45,
+      "interests": [
+        "惩办杀害盖坦的凶手与幕后主使",
+        "警察中立、选举自由",
+        "工资、工作与土地",
+        "在内阁与地方政府中有一席之地"
+      ],
+      "note": "自由党人占选民与国会的多数。他们越不满，国会越难合作；总统选举时，他们也越可能弃选。",
+      "noteRadical": "自由党民众怒火未消：罢工、暴动，以及乡间的“自卫队”随时可能出现。",
+      "sensitivities": [
+        {
+          "var": "flag.liberal_coalition",
+          "weight": 8,
+          "ref": 0,
+          "min": 0,
+          "max": 8,
+          "label": "自由党人在内阁"
+        },
+        {
+          "var": "flag.police_partisan",
+          "weight": -5,
+          "ref": 0,
+          "min": -10,
+          "max": 0,
+          "label": "党派化的警察"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.3,
+          "ref": 20,
+          "min": -15,
+          "max": 3,
+          "label": "乡间的仇杀"
+        },
+        {
+          "var": "flag.state_of_siege",
+          "weight": -4,
+          "ref": 0,
+          "min": -4,
+          "max": 0,
+          "label": "戒严"
+        },
+        {
+          "var": "flag.congress_closed",
+          "weight": -12,
+          "ref": 0,
+          "min": -12,
+          "max": 0,
+          "label": "国会被关闭"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": -0.6,
+          "ref": 7,
+          "min": -6,
+          "max": 2,
+          "label": "失业"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -2.5,
+          "ref": 0.6,
+          "min": -6,
+          "max": 2,
+          "label": "生活费用"
+        }
+      ]
+    },
+    {
+      "id": "conservatives",
+      "role": "agrarian",
+      "name": "保守党人与教会",
+      "shortName": "保守党人",
+      "description": "“蓝色”村庄的农民与小咖啡农、教区神父、各省的保守党头面人物，以及追随劳雷亚诺·戈麦斯的强硬派。他们是总统自己的党。在他们看来，4月9日是一场“赤色暴动”，自由党人纵容了它。",
+      "populationShare": 38,
+      "initial": {
+        "support": 64,
+        "influence": 50,
+        "organization": 40,
+        "radicalism": 45
+      },
+      "baseSupport": 58,
+      "baseRadicalism": 28,
+      "baseOrganization": 40,
+      "baseInfluence": 50,
+      "interests": [
+        "天主教会与传统秩序",
+        "惩治“暴徒”与共产党人",
+        "保守党人的官职与警察",
+        "保护“蓝色”村庄"
+      ],
+      "note": "保守党人是你自己的基本盘，他们的配合也决定着乡间的收成。他们越强硬，越想“收复”警察与地方政府，乡间暴力就越高。",
+      "noteRadical": "保守党强硬派在各省串联：他们要的是清洗自由党人，而不是和解。",
+      "sensitivities": [
+        {
+          "var": "flag.liberal_coalition",
+          "weight": -5,
+          "ref": 0,
+          "min": -5,
+          "max": 0,
+          "label": "与自由党分享权力"
+        },
+        {
+          "var": "flag.police_partisan",
+          "weight": 3,
+          "ref": 0,
+          "min": 0,
+          "max": 6,
+          "label": "警察站在我们一边"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.15,
+          "ref": 45,
+          "min": -5,
+          "max": 3,
+          "label": "对暴动与“赤色分子”的恐惧"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.1,
+          "ref": 25,
+          "min": -5,
+          "max": 2,
+          "label": "“蓝色”村庄也在流血"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -1.5,
+          "ref": 0.6,
+          "min": -4,
+          "max": 2,
+          "label": "生活费用"
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "role": "middle",
+      "name": "城市中产与报界",
+      "shortName": "中产",
+      "description": "律师、医生、教师、学生、店主与报人。首都的中产多倾向自由党，麦德林的多倾向保守党，但他们都读报，都在乎宪法与新闻自由。4月9日烧掉的商店、报社和学校，很多是他们的。",
+      "populationShare": 18,
+      "initial": {
+        "support": 42,
+        "influence": 50,
+        "organization": 35,
+        "radicalism": 38
+      },
+      "baseSupport": 46,
+      "baseRadicalism": 28,
+      "baseOrganization": 35,
+      "baseInfluence": 50,
+      "interests": [
+        "宪法与新闻自由",
+        "秩序与城市重建",
+        "稳定的物价",
+        "不被两党的狂热绑架"
+      ],
+      "note": "城市中产与报界在乎宪政与新闻自由。他们激进化时，政府的合法性会被持续侵蚀。",
+      "noteRadical": "报纸与大学里，越来越多的人说这个政府已经不配统治。",
+      "sensitivities": [
+        {
+          "var": "flag.censorship",
+          "weight": -8,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "新闻审查"
+        },
+        {
+          "var": "flag.state_of_siege",
+          "weight": -3,
+          "ref": 0,
+          "min": -3,
+          "max": 0,
+          "label": "戒严"
+        },
+        {
+          "var": "flag.congress_closed",
+          "weight": -8,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "国会被关闭"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -2.5,
+          "ref": 0.6,
+          "min": -6,
+          "max": 2,
+          "label": "物价"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.2,
+          "ref": 45,
+          "min": -6,
+          "max": 4,
+          "label": "城市的秩序"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.15,
+          "ref": 50,
+          "min": -5,
+          "max": 4,
+          "label": "宪政秩序"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "role": "capital",
+      "name": "咖啡商与实业家",
+      "shortName": "商界",
+      "description": "咖啡种植者联合会的大庄园主与出口商、安蒂奥基亚的纺织厂主、进口商与银行家。他们两党都有，在私下里常常比在报纸上更容易谈拢：他们要的是秩序、外汇和低税。",
+      "populationShare": 3,
+      "initial": {
+        "support": 52,
+        "influence": 65,
+        "organization": 60,
+        "radicalism": 20
+      },
+      "baseSupport": 52,
+      "baseRadicalism": 18,
+      "baseOrganization": 60,
+      "baseInfluence": 65,
+      "interests": [
+        "秩序与财产安全",
+        "稳定的汇率与外汇",
+        "低税",
+        "咖啡价格"
+      ],
+      "note": "咖啡商与实业家的信心决定投资与产出。他们两党都有，只要秩序和外汇。",
+      "noteRadical": "商界开始私下议论：也许只有一位强人才能让生意重新做下去。",
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 45,
+          "min": -8,
+          "max": 5,
+          "label": "秩序"
+        },
+        {
+          "var": "state.strikeIntensity",
+          "weight": -0.15,
+          "ref": 20,
+          "min": -6,
+          "max": 2,
+          "label": "罢工"
+        },
+        {
+          "var": "state.currencyCredibility",
+          "weight": 0.15,
+          "ref": 50,
+          "min": -5,
+          "max": 4,
+          "label": "汇率与外汇"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.12,
+          "ref": 25,
+          "min": -6,
+          "max": 2,
+          "label": "咖啡产区的暴力"
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "role": "military",
+      "name": "军队",
+      "shortName": "军队",
+      "description": "一支一万多人的小军队，军官多出身中产，传统上远离政党，也很少干政。4月9日之后，他们被派上首都街头，又被派到各省“维持公共秩序”。替政客收拾残局的次数越多，军官们越看不起政客。",
+      "populationShare": 1,
+      "initial": {
+        "support": 58,
+        "influence": 30,
+        "organization": 70,
+        "radicalism": 24
+      },
+      "baseSupport": 56,
+      "baseRadicalism": 22,
+      "baseOrganization": 70,
+      "baseInfluence": 30,
+      "interests": [
+        "远离政党纷争",
+        "军饷与装备",
+        "职业军人的尊严",
+        "秩序"
+      ],
+      "note": "军队传统上远离政党，但被派去收拾政客的烂摊子越多，军官们就越看不起政客。政变风险目前 {coupRisk}。",
+      "noteRadical": "军官俱乐部里开始有人说：国家需要的是一位将军。",
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.2,
+          "ref": 45,
+          "min": -6,
+          "max": 4,
+          "label": "秩序"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.08,
+          "ref": 30,
+          "min": -5,
+          "max": 2,
+          "label": "替政客收拾残局"
+        }
+      ]
+    },
+    {
+      "id": "police",
+      "role": "bureaucracy",
+      "name": "警察与地方官员",
+      "shortName": "警察",
+      "description": "省长、市长、法官、税吏与各级警察，几乎全由执政党任命。4月9日，首都的一部分警察把枪交给了暴动的人群；政府正在给警察大换血。他们的配合决定政令能否出得了首都。",
+      "populationShare": 4,
+      "initial": {
+        "support": 58,
+        "influence": 40,
+        "organization": 45,
+        "radicalism": 38
+      },
+      "baseSupport": 52,
+      "baseRadicalism": 30,
+      "baseOrganization": 45,
+      "baseInfluence": 40,
+      "interests": [
+        "保住党派任命的职位",
+        "武器与经费",
+        "不受外人调查",
+        "上级的庇护"
+      ],
+      "note": "省长、市长与警察全由党派任命。他们的配合决定征税与政策执行；但他们越偏袒一党，乡间暴力越高。",
+      "noteRadical": "地方官员阳奉阴违，警察只听本党头面人物的话。",
+      "sensitivities": [
+        {
+          "var": "flag.police_partisan",
+          "weight": 5,
+          "ref": 0,
+          "min": 0,
+          "max": 10,
+          "label": "党派任命的职位"
+        },
+        {
+          "var": "flag.liberal_coalition",
+          "weight": -3,
+          "ref": 0,
+          "min": -3,
+          "max": 0,
+          "label": "自由党部长插手"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.1,
+          "ref": 45,
+          "min": -3,
+          "max": 2,
+          "label": "秩序"
+        }
+      ]
+    }
+  ]
+}

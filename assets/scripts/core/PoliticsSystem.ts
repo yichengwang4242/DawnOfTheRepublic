@@ -22,6 +22,7 @@ export class PoliticsSystem {
             { label: '通货膨胀', value: -Math.min(35, 1.2 * Math.max(0, c.inflation - 4)) },
             { label: '政府合法性', value: 0.15 * (c.legitimacy - 50) },
             { label: '政策与事件', value: L['stability'] || 0 },
+            ...this.feeds('stability'),
         ];
     }
 
@@ -39,6 +40,7 @@ export class PoliticsSystem {
             { label: '国际地位', value: 0.08 * c.internationalRelations },
             { label: '社会秩序', value: 0.1 * (c.stability - 50) },
             { label: '政策与事件', value: L['legitimacy'] || 0 },
+            ...this.feeds('legitimacy'),
         ];
     }
 
@@ -52,7 +54,25 @@ export class PoliticsSystem {
             { label: '社会秩序', value: 0.15 * c.stability },
             { label: '恶性通胀', value: -Math.min(25, 1.0 * Math.max(0, c.inflation - 10)) },
             { label: '政策与事件', value: L['admin'] || 0 },
+            ...this.feeds('admin'),
         ];
+    }
+
+    /** 剧本慢变量的反馈（如哥伦比亚剧本的乡间暴力压低稳定与合法性） */
+    private feeds(into: 'stability' | 'legitimacy' | 'admin'): { label: string; value: number }[] {
+        const out: { label: string; value: number }[] = [];
+        const c = this.ctx.state.country;
+        for (const d of this.ctx.scenario.meta.dynamics || []) {
+            const key = d.target.split('.')[1];
+            for (const f of d.feeds || []) {
+                if (f.into !== into) continue;
+                let v = f.weight * ((c[key] || 0) - (f.ref ?? 0));
+                if (f.min !== undefined) v = Math.max(f.min, v);
+                if (f.max !== undefined) v = Math.min(f.max, v);
+                out.push({ label: f.label, value: v });
+            }
+        }
+        return out;
     }
 
     private sum(xs: { value: number }[]): number {

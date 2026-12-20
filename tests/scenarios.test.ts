@@ -6,7 +6,7 @@ import { MemoryStorage, SaveSystem } from '../assets/scripts/core/SaveSystem';
 import { scenarioModes } from '../assets/scripts/core/Modes';
 import { setLayoutMode, navViews, AUTO_SLOT, MANUAL_SLOT } from '../assets/scripts/ui/ViewIds';
 
-const ids = ['weimar1919', 'korea1960', 'france1848'];
+const ids = ['weimar1919', 'korea1960', 'france1848', 'colombia1948'];
 for (const mode of ['short', 'full']) {
     test(mode + ' · 跨剧本切换、自动/手动存档与续玩', () => {
         const saves = new SaveSystem(new MemoryStorage());

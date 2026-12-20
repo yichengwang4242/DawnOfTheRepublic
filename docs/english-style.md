@@ -103,6 +103,20 @@ Names: 临时政府 Provisional Government · 执行委员会 Executive Commissi
 
 Indicator names: 路易-拿破仑的声望 Louis-Napoléon’s popularity (short: Bonaparte) · 工人骚动 Worker unrest (short: Unrest) · 列强关系 Relations with the Powers (short: Powers) · 共和制度巩固度 Republican consolidation (short: Republic) · 国家信用 Public credit (short: Credit) · 工商业信用恢复 Recovery of business credit.
 
+## Colombia 1948 (`colombia1948`)
+
+Currency 比索 pesos, 分 centavos. Newspaper 波哥大日报 *The Bogotá Daily* (fictional). Player: the President (总统) of the Republic. Keep Spanish accents in names (Gaitán, Bogotá, Medellín, Boyacá).
+
+戒严 is the Colombian *estado de sitio* under Article 121 of the constitution: write “state of siege”, never “martial law”; 戒严法令 → “state-of-siege decree”.
+
+Colombia’s provinces are *departamentos*: 省 → department, 省长 → governor, 省城 → departmental capital; 各省 in the general sense of “outside the capital” → the provinces. Dates with a day are written day first (“9 April 1948”). 总统府 as the office header → Presidential Palace.
+
+Groups: 自由党人 Liberals · 保守党人与教会 Conservatives and the Church (short: Conservatives) · 城市中产与报界 Urban middle class and press (short: Middle class) · 咖啡商与实业家 Coffee growers and industrialists (short: Business; 咖啡商 on its own → coffee merchants) · 军队 Army · 警察与地方官员 Police and local officials (short: Police).
+
+Names: 国会 Congress · 众议院 House of Representatives · 参议院 Senate · 圣卡洛斯宫 San Carlos Palace · 内政部（长） Ministry (Minister) of Government · 自由党 Liberal Party · 保守党 Conservative Party · “红色”/“蓝色”村庄 “red”/“blue” villages · 盖坦 Jorge Eliécer Gaitán · 盖坦派 Gaitanistas · 奥斯皮纳·佩雷斯 Ospina Pérez · 劳雷亚诺·戈麦斯 Laureano Gómez · 劳雷亚诺派 Laureanistas · 埃昌迪亚 Darío Echandía · 图尔瓦伊 Turbay · 罗亚·谢拉 Roa Sierra · 罗哈斯·皮尼利亚 Rojas Pinilla · 劳克林·柯里 Lauchlin Currie · 古斯塔沃·希门尼斯 Gustavo Jiménez · 埃利塞奥·贝拉斯克斯 Eliseo Velásquez · 瓜达卢佩·萨尔塞多 Guadalupe Salcedo · 波哥大事件 the Bogotazo · 暴力时期 La Violencia · 民族阵线 the National Front · 全国联合（政府） National Union (government) · 第七大道 Carrera Séptima · 第九届泛美会议 Ninth Pan-American Conference · 美洲国家组织 Organization of American States · 苏格兰场 Scotland Yard · 劳工联合会 Confederation of Colombian Workers (CTC) · 天主教工会联合会 Union of Colombian Workers (UTC) · 咖啡种植者联合会 National Federation of Coffee Growers · 工业家协会 National Association of Industrialists (ANDI) · 农业信贷银行 Caja Agraria · 国际复兴开发银行 International Bank for Reconstruction and Development (World Bank) · 选举登记处 national electoral registry · 新身份证 new identity card (cédula) · 朱拉维塔（警察） chulavitas · 自卫队 self-defense groups · 游击队 guerrillas · 公民卫队 civil guards · 东部平原 the Llanos (Eastern Plains) · 巴兰卡韦梅哈 Barrancabermeja · 博亚卡 Boyacá · 托利马 Tolima · 桑坦德 Santander · 考卡山谷 Valle del Cauca · 卡尔达斯 Caldas · 安蒂奥基亚 Antioquia · 麦德林 Medellín · 卡利 Cali · 马尼萨莱斯 Manizales · 帕斯德尔里奥 Paz del Río · 苏马帕斯 Sumapaz · 马格达莱纳河 Magdalena River · 比亚维森西奥 Villavicencio.
+
+Indicator names: 乡间暴力 Rural violence (short: Violence) · 比索与外汇 Peso and reserves (short: Reserves) · 对美关系 Relations with the US (short: US ties) · 罢工与骚乱 Strikes and unrest (short: Unrest) · 宪政秩序 Constitutional order (short: Constitution) · 国会支持率 Congressional support · 波哥大重建与商业恢复 Rebuilding Bogotá and business recovery · 流入城市的逃难农民 Displaced peasants in the cities.
+
 ## Further names used in the translation
 
 - Germany: 全德工会联合会 General German Trade Union Federation · 德国工业联合会 Reich Association of German Industry · 协约国军事监督委员会 Inter-Allied Military Control Commission · 共和国保护法 Law for the Protection of the Republic · 比勒费尔德协议 Bielefeld Agreement · 地产抵押马克 Rentenmark · 拉帕洛条约 Treaty of Rapallo · 履约政策 policy of fulfillment · 十一月罪人 November criminals · 工厂代表会 works councils · 容克 Junkers.

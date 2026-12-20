@@ -325,6 +325,8 @@ export interface ScenarioMeta {
  * 构成项要么是常数（value），要么读取一个变量路径：weight ×（变量 − ref），可设上下限。
  */
 export interface DynamicComponent { label: string; value?: number; var?: string; weight?: number; ref?: number; min?: number; max?: number }
+/** 慢变量反过来影响稳定度、合法性或行政能力的目标值：weight ×（慢变量 − ref），可设上下限 */
+export interface DynamicFeed { into: 'stability' | 'legitimacy' | 'admin'; label: string; weight: number; ref?: number; min?: number; max?: number }
 export interface DynamicDef {
     /** 目标指标，如 state.challenger */
     target: string;
@@ -333,6 +335,8 @@ export interface DynamicDef {
     /** 启用条件（不满足时该指标不变） */
     when?: Condition;
     components: DynamicComponent[];
+    /** 反馈：进入社会稳定度、政府合法性或行政能力的目标构成 */
+    feeds?: DynamicFeed[];
 }
 
 export interface IndicatorOverride {

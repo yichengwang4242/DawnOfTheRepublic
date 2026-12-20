@@ -1,0 +1,697 @@
+{
+  "id": "colombia1948",
+  "name": "共和国的黎明",
+  "subtitle": "哥伦比亚共和国 · 1948—1950",
+  "country": "哥伦比亚共和国",
+  "description": "1948年4月9日下午，自由党领袖豪尔赫·埃列塞尔·盖坦在波哥大市中心被枪杀。他是下一次总统选举的头号热门。几个小时之内，首都的市中心燃起大火，部分警察把枪交给了暴动的人群。你是一位保守党总统：1946年你以不到半数的选票当选，因为自由党分裂成了两派；国会仍在自由党手里。今晚，自由党领袖们正走进总统府，要你辞职。",
+  "startYear": 1948,
+  "startMonth": 4,
+  "maxTurns": 29,
+  "defaultMode": "short",
+  "modes": [
+    {
+      "id": "short",
+      "name": "短局",
+      "label": "短局 · 20 个月",
+      "maxTurns": 20,
+      "subtitle": "哥伦比亚共和国 · 1948—1949",
+      "goal": "你将以共和国总统的身份，从1948年4月9日波哥大事件当天开始，直到1949年11月的总统选举。",
+      "finale": "最后一个月是总统选举。乡间暴力太高，或者国会被关闭，自由党就会撤回候选人，下一任总统将无人竞争地当选。",
+      "endTitle": "1949年总统选举"
+    },
+    {
+      "id": "full",
+      "name": "完整",
+      "label": "完整 · 29 个月",
+      "maxTurns": 29,
+      "subtitle": "哥伦比亚共和国 · 1948—1950",
+      "goal": "你将以共和国总统的身份，从1948年4月9日波哥大事件当天开始，直到1950年8月7日任期届满、把总统绶带交给继任者。",
+      "finale": "1950年8月7日，你的任期届满，宪法不许连任。共和国能否把权力交给一位两党都承认的继任者，就看这一天。",
+      "endTitle": "1950年总统交接"
+    }
+  ],
+  "newspaperName": "波哥大日报",
+  "currencyName": "比索",
+  "newspaperPrice": {
+    "base": 5,
+    "unit": "分"
+  },
+  "sidePanel": [
+    "stability",
+    "violence",
+    "parliamentSupport",
+    "adminCapacity",
+    "industrialOutput",
+    "currencyCredibility",
+    "internationalRelations",
+    "foodSupply",
+    "strikeIntensity"
+  ],
+  "terms": {
+    "office": "总统府",
+    "memoHeader": "机密 · 呈总统阅",
+    "guideTitle": "总统施政须知",
+    "decree": "戒严法令",
+    "parliament": "国会",
+    "rev.incomeTax": "所得税与超额利润税",
+    "rev.corporateTax": "印花税与国内消费税",
+    "rev.consumptionTax": "关税与出口税",
+    "rev.stateEnterprises": "国营铁路、盐场与专卖",
+    "rev.foreignAid": "",
+    "exp.administration": "行政、司法、教育与公共工程",
+    "exp.military": "陆军与国家警察",
+    "exp.pensions": "退休金",
+    "exp.social": "公共卫生与救济",
+    "exp.foodSubsidy": "生活必需品价格补贴",
+    "exp.programs": "政策项目",
+    "exp.interest": "公债利息",
+    "exp.reparations": "",
+    "pi.money": "货币增发（中央银行信贷）",
+    "pi.demand": "货币需求变化",
+    "pi.reparations": "",
+    "util.recovery": "波哥大重建与商业恢复",
+    "util.exportFx": "",
+    "util.reparations": "",
+    "util.hyperinflation": "物价飞涨的混乱",
+    "util.aid": "",
+    "util.export": "咖啡出口（对美关系）",
+    "food.blockade": "",
+    "food.import": "进口（对美关系）",
+    "food.aid": "",
+    "food.paperMoney": "农民惜售",
+    "food.season": "季节（一年两季收成）",
+    "u.structural": "结构性失业（手工业与农村剩余劳动力）",
+    "u.demob": "流入城市的逃难农民",
+    "behavior.middle": "城市中产对政府失望",
+    "behavior.military": "军官们议论政客",
+    "behavior.bureaucracy": "地方官员与警察阳奉阴违",
+    "economy.unitNote": "金额单位：比索（当年价格）",
+    "economy.indexNote": "通货膨胀以月率表示（括号内为年化）。物价、货币与工资指数以 1948 年 3 月为 100。",
+    "guide.factions": "自由党人、保守党人与教会、城市中产与报界、咖啡商与实业家、军队、警察与地方官员各有诉求。自由党人占选民多数、控制国会；保守党人是你自己的党。讨好一方，几乎一定会得罪另一方；两党的村庄越恨对方，乡间暴力就越高。",
+    "guide.economy": "波哥大市中心被焚，城市物价在涨，财政收入大半来自关税和所得税，外汇几乎全靠咖啡。钱不够时先发内债，再不够就靠中央银行信贷——那会推高物价，而城市里的生活费用本来就是民怨的来源。"
+  },
+  "guide": {
+    "mission": "你是一位少数党总统：你的政党控制不了国会，乡间两党的村庄正在互相仇杀。带领共和国走完 {months} 个月，到 {endYear}年{endMonth}月。",
+    "pressures": [
+      [
+        "血",
+        "乡间的两党仇杀正在蔓延。党派化的警察、两党的强硬派和国家的缺席都会推高“乡间暴力”，暴力又会压低稳定与合法性。"
+      ],
+      [
+        "票",
+        "自由党占选民和国会的多数。暴力太高、选举没有保障，或者国会被关闭，他们就会拒绝参加总统选举。"
+      ],
+      [
+        "钱",
+        "首都要重建，物价在涨，外汇几乎全靠咖啡。"
+      ]
+    ],
+    "redLinesTitle": "五条红线",
+    "redLines": "总统下台、国会造反、比索崩溃、内战、军人政变——任何一条持续越线数月，共和国就会提前覆灭。"
+  },
+  "indicatorOverrides": {
+    "treasury": {
+      "description": "国库可动用的现金。财政赤字先消耗国库，低于安全线时发行内债；内债卖不出去的部分由中央银行垫款，也就是增发货币。"
+    },
+    "debt": {
+      "description": "国家的内外债存量。新增借款与银行垫款会增加债务。"
+    },
+    "revenue": {
+      "description": "上月财政收入：所得税与超额利润税、印花税、关税与出口税，以及国营铁路、盐场与专卖收入。征税效率取决于行政能力与地方官员的配合。"
+    },
+    "expenditure": {
+      "description": "上月财政支出：行政、司法、教育与公共工程，陆军与国家警察，退休金，公共卫生与救济，政策项目与公债利息。"
+    },
+    "industrialOutput": {
+      "unit": "1947年=100",
+      "max": 200,
+      "description": "工业与城市经济的产出相对于1947年的水平。4月9日首都市中心被焚，商店、作坊与仓库停业。受需求、生产潜力、罢工与投资信心影响。"
+    },
+    "potentialOutput": {
+      "unit": "1947年=100",
+      "max": 200,
+      "description": "需求充足时工业可以达到的产出水平。随公路、电力、钢铁与信贷逐步提高。"
+    },
+    "unemployment": {
+      "description": "城市劳动力中失业与半失业者的比例。逃难农民涌入城市会推高它；公共工程可以直接吸收失业者。"
+    },
+    "inflation": {
+      "description": "物价月度上涨率（界面同时显示年化值）。战后城市生活费用持续上涨；中央银行信贷与贬值会推高物价。"
+    },
+    "priceLevel": {
+      "unit": "1948年3月=100",
+      "description": "城市生活费用与批发物价指数。"
+    },
+    "wageIndex": {
+      "unit": "1948年3月=100"
+    },
+    "moneySupply": {
+      "unit": "1948年3月=100",
+      "description": "流通中的货币与银行存款。中央银行信贷使其增长。"
+    },
+    "currencyCredibility": {
+      "name": "比索与外汇",
+      "short": "外汇",
+      "description": "外汇储备与市场对比索汇率的信心。咖啡占出口收入约四分之三：咖啡价格、进口需求、财政赤字与银行信贷都会影响它。跌得太低，比索就要崩溃。"
+    },
+    "foodSupply": {
+      "description": "城市粮食与日用品供应（100=充足）。乡间暴力迫使农民逃离土地时，供应会下降。"
+    },
+    "reparations": {
+      "visible": false
+    },
+    "foreignAid": {
+      "visible": false
+    },
+    "challenger": {
+      "visible": false
+    },
+    "violence": {
+      "name": "乡间暴力",
+      "short": "暴力",
+      "visible": true,
+      "description": "乡间与小城镇里两党之间的仇杀、袭击、驱逐与报复的烈度（0-100）。党派化的警察、两党强硬派的激进、国家的缺席与秩序的崩坏会推高它；中立的警察、两党和解与土地纠纷的解决会压低它。它会反过来压低社会稳定与政府合法性。总统选举时，暴力太高，自由党就会撤回候选人：没有选举保障时门槛是45，一级保障55，两级保障65。"
+    },
+    "strikeIntensity": {
+      "name": "罢工与骚乱",
+      "short": "骚乱",
+      "description": "城市工会的罢工、示威与暴动的激烈程度。取决于自由党人的支持度、组织与激进程度。"
+    },
+    "demobilization": {
+      "description": "逃离乡间暴力、流入城市却找不到工作的农民对失业率的额外压力。"
+    },
+    "recovery": {
+      "name": "波哥大重建与商业恢复",
+      "description": "4月9日被焚毁的商业与信用的恢复程度（0-1）。社会稳定时恢复得快。"
+    },
+    "legitimacy": {
+      "description": "民众对总统与政府的认可。受各派支持、宪政秩序、经济表现、社会秩序与乡间暴力影响。决定政治资本收入。"
+    },
+    "internationalRelations": {
+      "name": "对美关系",
+      "short": "对美",
+      "description": "与美国及国际金融机构的关系。影响咖啡出口、进口、借款与外汇。"
+    },
+    "politicalCapital": {
+      "description": "推行政策和处理公文所需的政治筹码。每月按合法性、国会支持和稳定度获得，有上限，不能无限积累。"
+    },
+    "parliamentSupport": {
+      "name": "国会支持率",
+      "description": "国会中支持政府的议员比例。自由党人在内阁时，多数自由党议员与政府合作；他们退出后，政府只剩保守党少数。低于50%时，需要国会批准的政策只能以戒严法令推行。选举时按各派支持度重新计算。"
+    },
+    "democraticNorms": {
+      "name": "宪政秩序",
+      "short": "宪政",
+      "description": "选举、国会、法院与公民自由的运转程度。戒严、新闻审查、关闭国会与推迟选举会削弱它；如期自由选举与两党共处会巩固它。"
+    }
+  },
+  "initialState": {
+    "treasury": 25,
+    "debt": 750,
+    "revenue": 33,
+    "expenditure": 33.5,
+    "industrialOutput": 93,
+    "potentialOutput": 106,
+    "unemployment": 8,
+    "inflation": 0.9,
+    "expectedInflation": 0.8,
+    "priceLevel": 100,
+    "wageIndex": 100,
+    "realMoney": 650,
+    "moneySupply": 100,
+    "currencyCredibility": 50,
+    "foodSupply": 96,
+    "reparations": 0,
+    "foreignAid": 0,
+    "challenger": 0,
+    "violence": 24,
+    "strikeIntensity": 28,
+    "demobilization": 1,
+    "recovery": 0.82,
+    "stability": 26,
+    "legitimacy": 44,
+    "adminCapacity": 42,
+    "internationalRelations": 30,
+    "politicalCapital": 6,
+    "parliamentSupport": 46,
+    "democraticNorms": 48
+  },
+  "initialFlags": {
+    "liberal_coalition": 0,
+    "police_partisan": 1,
+    "state_of_siege": 0,
+    "congress_closed": 0,
+    "censorship": 0,
+    "guarantees": 0,
+    "guerrillas": 0,
+    "military_plot": 0,
+    "liberal_abstention": 0,
+    "free_election": 0,
+    "unopposed": 0,
+    "election_postponed": 0,
+    "peace_pact": 0
+  },
+  "dynamics": [
+    {
+      "target": "state.violence",
+      "label": "乡间暴力的变化",
+      "speed": 0.25,
+      "components": [
+        {
+          "label": "两党世仇",
+          "value": 14
+        },
+        {
+          "label": "党派化的警察",
+          "var": "flag.police_partisan",
+          "weight": 9,
+          "ref": 0,
+          "min": 0,
+          "max": 18
+        },
+        {
+          "label": "自由党民众的怒火",
+          "var": "faction.liberals.radicalism",
+          "weight": 0.3,
+          "ref": 40,
+          "min": -6,
+          "max": 15
+        },
+        {
+          "label": "保守党人的强硬",
+          "var": "faction.conservatives.radicalism",
+          "weight": 0.4,
+          "ref": 35,
+          "min": -5,
+          "max": 14
+        },
+        {
+          "label": "国家的缺席",
+          "var": "state.adminCapacity",
+          "weight": -0.3,
+          "ref": 50,
+          "min": -6,
+          "max": 9
+        },
+        {
+          "label": "秩序崩坏",
+          "var": "state.stability",
+          "weight": -0.2,
+          "ref": 50,
+          "min": -5,
+          "max": 8
+        },
+        {
+          "label": "政策与事件",
+          "var": "lever.violence",
+          "weight": 1
+        }
+      ],
+      "feeds": [
+        {
+          "into": "stability",
+          "label": "乡间暴力",
+          "weight": -0.3,
+          "ref": 20,
+          "max": 0
+        },
+        {
+          "into": "legitimacy",
+          "label": "乡间暴力",
+          "weight": -0.15,
+          "ref": 25,
+          "max": 0
+        }
+      ]
+    }
+  ],
+  "economy": {
+    "refOutput": 100,
+    "wageBase": 170,
+    "profitBase": 72,
+    "consumptionBase": 172,
+    "incomeTaxRate": 0.1,
+    "corporateTaxRate": 0.12,
+    "consumptionTaxRate": 0.12,
+    "stateEnterpriseBase": 4,
+    "taxLagMonths": 2,
+    "adminSpending": 18.5,
+    "militarySpending": 8,
+    "pensionSpending": 2,
+    "socialBaseSpending": 1.5,
+    "foodSubsidy": 0.2,
+    "interestRateAnnual": 0.05,
+    "treasuryFloor": 5,
+    "bondCapacityBase": 4,
+    "baseMoneyGrowth": 0.008,
+    "moneyDemandElasticity": 4,
+    "moneyAdjustSpeed": 0.35,
+    "potentialMax": 140,
+    "potentialRecovery": 0.004,
+    "naturalUnemployment": 5,
+    "okunCoefficient": 25,
+    "foodBase": 96,
+    "intlEquilibrium": 30,
+    "laborForceMillions": 3.8,
+    "moneyScale": 0.04,
+    "season": [
+      1,
+      0,
+      -1,
+      -2,
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      0,
+      1,
+      2
+    ]
+  },
+  "politics": {
+    "pcBase": 1,
+    "pcCap": 10,
+    "decreePcSurcharge": 2,
+    "baseReformsPerTurn": 1,
+    "revokeCooldown": 4,
+    "maxEventsPerTurn": 3
+  },
+  "scheduledEvents": [
+    {
+      "event": "april_9",
+      "turn": 1,
+      "force": true
+    },
+    {
+      "event": "pan_american_conference",
+      "turn": 1
+    },
+    {
+      "event": "barranca_commune",
+      "turn": 1
+    },
+    {
+      "event": "blame_question",
+      "turn": 2
+    },
+    {
+      "event": "gaitan_inquiry",
+      "turn": 2
+    },
+    {
+      "event": "april_9_trials",
+      "turn": 2
+    },
+    {
+      "event": "police_reorganization",
+      "turn": 3
+    },
+    {
+      "event": "insurance_claims",
+      "turn": 3
+    },
+    {
+      "event": "congress_opens",
+      "turn": 4
+    },
+    {
+      "event": "lift_siege",
+      "turn": 4
+    },
+    {
+      "event": "union_rivalry",
+      "turn": 5
+    },
+    {
+      "event": "coffee_zone_violence",
+      "turn": 6
+    },
+    {
+      "event": "governors_appointment",
+      "turn": 7
+    },
+    {
+      "event": "budget_1949",
+      "turn": 8
+    },
+    {
+      "event": "devaluation_1948",
+      "turn": 9
+    },
+    {
+      "event": "electoral_registry_law",
+      "turn": 10
+    },
+    {
+      "event": "bishops_pastoral",
+      "turn": 11
+    },
+    {
+      "event": "liberal_demands",
+      "turn": 12
+    },
+    {
+      "event": "liberal_exit",
+      "turn": 14
+    },
+    {
+      "event": "congressional_elections_1949",
+      "turn": 15,
+      "force": true
+    },
+    {
+      "event": "currie_mission",
+      "turn": 16
+    },
+    {
+      "event": "peace_talks",
+      "turn": 16
+    },
+    {
+      "event": "conservative_candidate",
+      "turn": 17
+    },
+    {
+      "event": "election_date_law",
+      "turn": 18
+    },
+    {
+      "event": "chamber_shooting",
+      "turn": 18
+    },
+    {
+      "event": "impeachment_crisis",
+      "turn": 19,
+      "force": true
+    },
+    {
+      "event": "liberal_candidacy",
+      "turn": 19,
+      "force": true
+    },
+    {
+      "event": "casa_liberal_cali",
+      "turn": 19
+    },
+    {
+      "event": "presidential_election_1949",
+      "turn": 20,
+      "force": true
+    },
+    {
+      "event": "llanos_insurrection",
+      "turn": 21
+    },
+    {
+      "event": "coffee_windfall",
+      "turn": 22
+    },
+    {
+      "event": "congress_question",
+      "turn": 23
+    },
+    {
+      "event": "president_elect",
+      "turn": 24
+    },
+    {
+      "event": "postponed_election_1950",
+      "turn": 26,
+      "force": true
+    },
+    {
+      "event": "korea_request",
+      "turn": 27
+    },
+    {
+      "event": "amnesty_debate",
+      "turn": 28
+    },
+    {
+      "event": "inauguration_1950",
+      "turn": 29,
+      "force": true
+    }
+  ],
+  "crisisRules": [
+    {
+      "id": "legitimacy_collapse",
+      "name": "总统下台危机",
+      "condition": {
+        "var": "state.legitimacy",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.legitimacy",
+        "lt": 25
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "民众与两党都不再承认这位总统。若持续{remaining}个月，总统将被迫辞职。",
+      "advice": "压低乡间暴力，争取城市中产与自由党人；避免以戒严法令施政。"
+    },
+    {
+      "id": "congress_revolt",
+      "name": "国会造反",
+      "condition": {
+        "all": [
+          {
+            "var": "state.parliamentSupport",
+            "lt": 28
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "warnCondition": {
+        "all": [
+          {
+            "var": "state.parliamentSupport",
+            "lt": 38
+          },
+          {
+            "var": "flag.congress_closed",
+            "lt": 1
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "国会多数已经与总统决裂，正在准备弹劾。若持续{remaining}个月，总统将被国会罢免。",
+      "advice": "请自由党人回到内阁，给出选举保障；不要再绕过国会。"
+    },
+    {
+      "id": "peso_crisis",
+      "name": "比索崩溃",
+      "condition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 12
+          },
+          {
+            "var": "state.inflation",
+            "gt": 5
+          }
+        ]
+      },
+      "warnCondition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 22
+          },
+          {
+            "var": "state.inflation",
+            "gt": 2.5
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "peso_collapse",
+      "warning": "外汇储备见底，黑市上的美元价格一天一变。若持续{remaining}个月，比索将无法维持。",
+      "advice": "停止中央银行信贷、压缩赤字与进口；修复对美关系。"
+    },
+    {
+      "id": "civil_war",
+      "name": "内战",
+      "condition": {
+        "any": [
+          {
+            "var": "state.stability",
+            "lt": 12
+          },
+          {
+            "var": "state.violence",
+            "gt": 75
+          }
+        ]
+      },
+      "warnCondition": {
+        "any": [
+          {
+            "var": "state.stability",
+            "lt": 22
+          },
+          {
+            "var": "state.violence",
+            "gt": 62
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "civil_war",
+      "warning": "两党的村庄已经武装起来，政府的命令出不了省城。若持续{remaining}个月，共和国将陷入内战。",
+      "advice": "让警察中立、给两党都有份的地方任命；派军队隔开冲突地区，并拿出和平谈判。"
+    },
+    {
+      "id": "military_takeover",
+      "name": "军事政变",
+      "condition": {
+        "var": "derived.coupRisk",
+        "gt": 80
+      },
+      "warnCondition": {
+        "var": "derived.coupRisk",
+        "gt": 60
+      },
+      "turnsToTrigger": 2,
+      "ending": "military_rule",
+      "warning": "军官们认定政客已经无力治国，首都驻军频繁调动。若持续{remaining}个月，军队将接管政权。",
+      "advice": "恢复秩序，减少让军队替政客收拾残局的任务；撤换参与密谋的军官。"
+    }
+  ],
+  "policyCategories": [
+    {
+      "id": "economy",
+      "name": "经济"
+    },
+    {
+      "id": "fiscal",
+      "name": "财政"
+    },
+    {
+      "id": "monetary",
+      "name": "外汇与信贷"
+    },
+    {
+      "id": "agriculture",
+      "name": "土地与农业"
+    },
+    {
+      "id": "social",
+      "name": "社会与劳工"
+    },
+    {
+      "id": "order",
+      "name": "警察与治安"
+    },
+    {
+      "id": "politics",
+      "name": "政治与选举"
+    }
+  ]
+}
