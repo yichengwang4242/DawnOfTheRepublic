@@ -1,7 +1,7 @@
 /** 数值与日期格式化工具（纯函数） */
 
 import { INDICATOR_MAP } from './Indicators';
-import { currencyName } from './ScenarioTerms';
+import { currencyName, moneyStep } from './ScenarioTerms';
 
 export function clamp(v: number, lo: number, hi: number): number {
     return v < lo ? lo : v > hi ? hi : v;
@@ -16,7 +16,7 @@ export function round(v: number, digits = 2): number {
 export function fmtMoney(m: number, withUnit = true): string {
     const sign = m < 0 ? '-' : '';
     const a = Math.abs(m);
-    if (a < 0.5) return '0';
+    if (a < moneyStep()) return '0';
     let s: string;
     if (a >= 999950) s = (a / 1e6).toFixed(2) + '万亿';
     else if (a >= 9995) s = (a / 100).toFixed(0) + '亿';

@@ -71,6 +71,8 @@ export class FactionSystem {
                 { label: '实际工资下降', value: Math.max(0, 95 - realWage) * 0.6 },
                 { label: '临时事件', value: levers['strikes'] || 0 },
             ];
+            const base = ctx.scenario.meta.economy.strikeBase || 0;
+            if (base) comps.unshift({ label: '新工会接连罢工', value: base });
             let t = 0;
             for (const x of comps) t += x.value;
             const damp = clamp(levers['strikeDampening'] || 0, 0, 0.8);

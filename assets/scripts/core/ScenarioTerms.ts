@@ -13,6 +13,7 @@ for (const d of INDICATORS) BASE[d.key] = Object.assign({}, d);
 
 let terms: Dict<string> = {};
 let currency = '金马克';
+let step = 0.5;
 let activeId = '';
 
 export function activateScenario(meta: ScenarioMeta): void {
@@ -20,6 +21,7 @@ export function activateScenario(meta: ScenarioMeta): void {
     activeId = meta.id;
     terms = meta.terms || {};
     currency = meta.currencyName || '金马克';
+    step = (meta.economy && meta.economy.moneyStep) || 0.5;
     const ov = meta.indicatorOverrides || {};
     for (const d of INDICATORS) {
         Object.assign(d, BASE[d.key], ov[d.key] || {});
@@ -37,4 +39,9 @@ export function term(key: string, fallback: string): string {
 /** 金额单位（如“金马克”“美元”） */
 export function currencyName(): string {
     return currency;
+}
+
+/** 值得显示的最小金额（百万），默认 0.5 */
+export function moneyStep(): number {
+    return step;
 }

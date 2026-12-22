@@ -62,6 +62,8 @@ export const INDICATORS: IndicatorDef[] = [
         description: '体制外挑战者（如法国剧本中的路易-拿破仑）若现在参选，预计能拿到的选票比例。由剧本的 dynamics 驱动。' },
     { key: 'violence', name: '派系暴力', short: '暴力', kind: 'score', unit: '/100', min: 0, max: 100, higherIsBetter: false, visible: false,
         description: '乡间与城镇中党派之间的仇杀、袭击与报复的烈度。暴力越高，社会越不稳定，政府的合法性也越低。' },
+    { key: 'conspiracy', name: '军中密谋', short: '密谋', kind: 'score', unit: '/100', min: 0, max: 100, higherIsBetter: false, visible: false,
+        description: '反对政府的将军、旧权贵与外国使节之间串联的紧密程度。密谋越深，政变风险越高。' },
     { key: 'strikeIntensity', name: '罢工强度', short: '罢工', kind: 'score', unit: '/100', min: 0, max: 100, higherIsBetter: false, visible: true,
         description: '劳资冲突的激烈程度。取决于工人支持度、组织能力与激进程度。' },
     { key: 'demobilization', name: '复员压力', short: '', kind: 'percent', unit: '%', min: 0, max: 20, higherIsBetter: false, visible: false,

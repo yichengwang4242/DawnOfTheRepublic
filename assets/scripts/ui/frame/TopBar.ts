@@ -11,13 +11,14 @@ import { lastDelta, deltaGood, colorFor, arrow, valueText } from '../Present';
 import { INDICATOR_MAP } from '../../core/Indicators';
 import { LAYOUT } from '../ViewIds';
 import { fmtIndicatorDelta } from '../../core/Format';
-import { currencyName } from '../../core/ScenarioTerms';
+import { currencyName, moneyStep } from '../../core/ScenarioTerms';
 
 function topKeys(s: import('../../core/types').GameState): string[] {
     const focus = s.scenarioId === 'france1848'
         ? (s.flags.prince_return && s.turn <= 10 ? 'challenger' : 'parliamentSupport')
         : s.scenarioId === 'korea1960' ? 'unemployment'
-        : s.scenarioId === 'colombia1948' ? 'violence' : 'inflation';
+        : s.scenarioId === 'colombia1948' ? 'violence'
+        : s.scenarioId === 'mexico1911' ? 'conspiracy' : 'inflation';
     return ['treasury', 'stability', focus, 'legitimacy', 'politicalCapital'];
 }
 
@@ -91,7 +92,7 @@ export class TopBar {
             } else {
                 const dd = lastDelta(gm, k);
                 const good = deltaGood(k, dd);
-                if (Math.abs(dd) > (def.kind === 'currency' ? 0.5 : 0.05)) {
+                if (Math.abs(dd) > (def.kind === 'currency' ? moneyStep() : 0.05)) {
                     sub = arrow(dd) + fmtIndicatorDelta(k, dd).replace(/^[+-]/, '').replace('个百分点/月', '').replace('个百分点', '');
                     subColor = colorFor(good, true);
                 }
@@ -139,7 +140,7 @@ export class TopBar {
                 subColor = Theme.goodOnDark;
             } else {
                 const dd = lastDelta(gm, k);
-                if (Math.abs(dd) > (def.kind === 'currency' ? 0.5 : 0.05)) {
+                if (Math.abs(dd) > (def.kind === 'currency' ? moneyStep() : 0.05)) {
                     sub = arrow(dd);
                     subColor = colorFor(deltaGood(k, dd), true);
                 }
@@ -225,7 +226,7 @@ export class TopBar {
                 subColor = Theme.goodOnDark;
             } else {
                 const dd = lastDelta(gm, k);
-                if (Math.abs(dd) > (def.kind === 'currency' ? 0.5 : 0.05)) {
+                if (Math.abs(dd) > (def.kind === 'currency' ? moneyStep() : 0.05)) {
                     sub = arrow(dd);
                     subColor = colorFor(deltaGood(k, dd), true);
                 }

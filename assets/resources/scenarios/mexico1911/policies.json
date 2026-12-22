@@ -1,0 +1,1084 @@
+{
+  "policies": [
+    {
+      "id": "irrigation_works",
+      "name": "灌溉与公共工程",
+      "brief": [
+        "修水渠、公路与港口",
+        "吸收失业与被遣散的士兵"
+      ],
+      "category": "economy",
+      "description": "在拉古纳、索诺拉和各州首府修水渠、公路与市政工程，优先雇用被遣散的革命军。工程由发展部主持，各州都来争预算。",
+      "pcCost": 2,
+      "upfrontCost": 0.5,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.publicWorks": 0.4,
+        "jobs": -0.9,
+        "potentialGrowth": 0.04,
+        "demand": 0.008
+      },
+      "factionReactions": {
+        "veterans": 4,
+        "workers": 3,
+        "landowners": 2
+      },
+      "sideEffects": [
+        "每月约40万比索，开工时另需50万",
+        "优先雇用被遣散的老兵",
+        "长期提高生产潜力"
+      ],
+      "summary": {
+        "immediate": [
+          "开工费50万比索"
+        ],
+        "ongoing": [
+          "每月约40万比索",
+          "失业下降",
+          "生产潜力逐月提高"
+        ],
+        "longTerm": [
+          "新水渠能把荒地变成棉田和麦田"
+        ]
+      },
+      "news": {
+        "headline": "政府开工修建水渠与公路",
+        "body": "发展部公布了第一批工程名单。拉古纳的工地上，昨天还扛着步枪的人排队领铁锹。一位工头说，他们干活很卖力，只是还不习惯听哨子。"
+      }
+    },
+    {
+      "id": "railway_mexicanization",
+      "name": "铁路墨西哥化",
+      "brief": [
+        "铁路改用西班牙语、起用墨西哥人",
+        "工人与中产支持，美国人不快"
+      ],
+      "category": "economy",
+      "description": "国营铁路公司是迪亚斯晚年由国家控股的，可是调度命令仍用英语书写，司机和列车长多是美国人。新规定要求改用西班牙语，并把这些职位逐步交给墨西哥人。",
+      "pcCost": 1,
+      "upfrontCost": 0.2,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "intl": -0.12,
+        "potentialGrowth": 0.01,
+        "spending.admin": 0.05
+      },
+      "factionReactions": {
+        "workers": 6,
+        "middle": 5,
+        "landowners": -2
+      },
+      "sideEffects": [
+        "对美关系每月略降",
+        "工人与中产支持"
+      ],
+      "summary": {
+        "immediate": [
+          "培训费20万比索"
+        ],
+        "ongoing": [
+          "对美关系缓慢下降"
+        ],
+        "longTerm": [
+          "铁路技术掌握在本国人手里"
+        ]
+      },
+      "news": {
+        "headline": "铁路调度改用西班牙语",
+        "body": "从本月起，国营铁路的调度命令一律用西班牙语书写。几位墨西哥司炉第一次坐上了司机的位置，站台上有人为他们鼓掌。"
+      }
+    },
+    {
+      "id": "land_tax_survey",
+      "name": "地籍清查与土地税",
+      "brief": [
+        "按实际面积向大庄园征税",
+        "收入增加，庄园主强烈反对"
+      ],
+      "category": "fiscal",
+      "description": "许多庄园上报的面积和地价只有实际的几分之一。清查队要重新丈量土地，按真实价值征税；那些说不清来历的土地，也会因此浮出水面。",
+      "pcCost": 3,
+      "upfrontCost": 0.3,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "incomeTaxRate": 0.018,
+        "corporateTaxRate": 0.01,
+        "investment": -1,
+        "admin": 1
+      },
+      "factionReactions": {
+        "landowners": -10,
+        "villagers": 5,
+        "middle": 2
+      },
+      "sideEffects": [
+        "需要国会批准",
+        "庄园主强烈反对",
+        "三个月后开始见效"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准",
+          "测量费30万比索"
+        ],
+        "ongoing": [
+          "三个月后每月增收约80万比索"
+        ],
+        "longTerm": [
+          "清楚的地籍是任何土地改革的前提"
+        ]
+      },
+      "news": {
+        "headline": "国会通过地籍清查法",
+        "body": "测量队带着标尺和地图下乡。一位庄园管家告诉记者，主人从来没有说过庄园到底有多大；邻村的老人说，他记得每一块界石原来在哪里。"
+      }
+    },
+    {
+      "id": "austerity",
+      "name": "裁减行政开支",
+      "brief": [
+        "裁员、停发津贴",
+        "支出下降，行政能力受损"
+      ],
+      "category": "fiscal",
+      "description": "财政部主张裁撤闲职、停发津贴、合并机关，把钱留给军费和利息。被裁的人当中，有旧政权的亲信，也有刚刚上任的革命者。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.admin": -0.55,
+        "admin": -4
+      },
+      "factionReactions": {
+        "middle": -4,
+        "veterans": -4,
+        "landowners": 3
+      },
+      "sideEffects": [
+        "每月节省约55万比索",
+        "行政能力下降",
+        "中产与老兵不满"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "每月节省约55万比索",
+          "行政能力目标下降"
+        ],
+        "longTerm": [
+          "省下来的钱有限，得罪的人不少"
+        ]
+      },
+      "news": {
+        "headline": "财政部公布裁员名单",
+        "body": "几百名职员收到了不再续聘的通知。财政部说，国家必须先把账算平；国民宫门前的长椅上，坐满了等着求情的人。"
+      }
+    },
+    {
+      "id": "customs_surcharge",
+      "name": "关税附加",
+      "brief": [
+        "对进口货加征附加税",
+        "收入增加，物价略涨"
+      ],
+      "category": "fiscal",
+      "description": "在海关对进口纺织品、机器和日用品加征附加税。海关是国库最可靠的收入来源，也是进口商最熟悉的走后门的地方。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "consumptionTaxRate": 0.02,
+        "inflation": 0.12,
+        "intl": -0.08
+      },
+      "factionReactions": {
+        "middle": -3,
+        "landowners": -2,
+        "workers": -2
+      },
+      "sideEffects": [
+        "每月多收约60万比索",
+        "物价略涨"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "关税收入增加",
+          "物价与对美关系略受影响"
+        ],
+        "longTerm": [
+          "进口商会想办法把货从边境小路运进来"
+        ]
+      },
+      "news": {
+        "headline": "海关开征附加税",
+        "body": "韦拉克鲁斯和坦皮科的海关贴出了新税率。进口商涌进海关大楼抗议，码头上的走私贩子倒是心情不错。"
+      }
+    },
+    {
+      "id": "gold_reserve",
+      "name": "汇兑基金与金本位",
+      "brief": [
+        "花钱维持比索与黄金的比价",
+        "储备信心回升"
+      ],
+      "category": "monetary",
+      "description": "1905年起，比索与黄金挂钩，由货币委员会用一笔汇兑基金维持。叛乱和资本外流让金币悄悄流出国境。补充基金要花真金白银，但银行家看得很重。",
+      "pcCost": 2,
+      "upfrontCost": 1,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "credibility": 0.6,
+        "spending.other": 0.2
+      },
+      "factionReactions": {
+        "landowners": 5,
+        "middle": 2
+      },
+      "sideEffects": [
+        "每月约20万比索，开始时另需100万",
+        "储备信心逐月回升"
+      ],
+      "summary": {
+        "immediate": [
+          "拨款100万比索"
+        ],
+        "ongoing": [
+          "每月约20万比索",
+          "比索与金银储备逐月改善"
+        ],
+        "longTerm": [
+          "金本位守得住，借外债就容易些"
+        ]
+      },
+      "news": {
+        "headline": "政府补充汇兑基金",
+        "body": "货币委员会宣布，任何人都可以按官价用纸币换到金币。银行柜台前的队伍两天后散了，经理们终于松了口气。"
+      }
+    },
+    {
+      "id": "bank_credit",
+      "name": "地方银行信贷",
+      "brief": [
+        "允许银行多发纸币放贷",
+        "产出上升，储备信心下降"
+      ],
+      "category": "monetary",
+      "description": "放宽各州发行银行的准备金要求，让它们多贷款给工厂、矿山和庄园。账面上钱多了，可金库里的金银并没有变多。",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "moneyCredit": 0.45,
+        "demand": 0.015,
+        "investment": 2,
+        "credibility": -0.3
+      },
+      "factionReactions": {
+        "landowners": 5,
+        "middle": 1
+      },
+      "sideEffects": [
+        "产出上升",
+        "储备信心下降，物价略涨"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "投资与产出上升",
+          "比索与金银储备逐月下降"
+        ],
+        "longTerm": [
+          "信贷一旦收紧，欠债的人会一起倒下"
+        ]
+      },
+      "news": {
+        "headline": "银行获准扩大放贷",
+        "body": "财政部放宽了发行银行的准备金要求。奇瓦瓦和拉古纳的几家公司当天就签了新的借款合同，老派的银行家则在摇头。"
+      }
+    },
+    {
+      "id": "agrarian_commission",
+      "name": "全国农业委员会",
+      "brief": [
+        "丈量、赎买土地分给村庄",
+        "见效慢，花费不小"
+      ],
+      "category": "agriculture",
+      "description": "成立全国农业委员会，核对村庄的旧地契，收买愿意出售的庄园土地，再分期转让给农民。工程师们估计，按现在的预算要很多年才能做完。",
+      "pcCost": 2,
+      "upfrontCost": 0.5,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.landReform": 0.35,
+        "violence": -2,
+        "radicalism.villagers": -3
+      },
+      "factionReactions": {
+        "villagers": 6,
+        "middle": 2,
+        "landowners": -3
+      },
+      "sideEffects": [
+        "每月约35万比索",
+        "农民支持，庄园主有戒心",
+        "两个月后开始见效"
+      ],
+      "summary": {
+        "immediate": [
+          "开办费50万比索"
+        ],
+        "ongoing": [
+          "每月约35万比索",
+          "各地叛乱缓慢下降"
+        ],
+        "longTerm": [
+          "土地问题第一次有了一个可以递状子的地方"
+        ]
+      },
+      "news": {
+        "headline": "全国农业委员会成立",
+        "body": "委员会的办公室设在发展部二楼。开门第一天，走廊里就坐满了从乡下来的老人，怀里抱着殖民地时代的地契，有的已经被虫蛀出了洞。"
+      }
+    },
+    {
+      "id": "ejido_restitution",
+      "name": "归还村社土地",
+      "brief": [
+        "把被吞并的公地还给村庄",
+        "农民大幅支持，庄园主强烈反对"
+      ],
+      "category": "agriculture",
+      "description": "村庄只要证明土地是被非法夺走的，就能先收回使用，由庄园主到法院举证。这是革命宣言里答应过的事，也是庄园主最害怕的事。",
+      "pcCost": 4,
+      "upfrontCost": 0.5,
+      "delay": 2,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "spending.landReform": 0.25,
+        "violence": -4,
+        "radicalism.villagers": -6,
+        "food": 1,
+        "investment": -2,
+        "conspiracy": 3
+      },
+      "factionReactions": {
+        "villagers": 11,
+        "veterans": 4,
+        "landowners": -12,
+        "army": -3,
+        "middle": -1
+      },
+      "sideEffects": [
+        "需要国会批准",
+        "农民大幅支持",
+        "庄园主强烈反对，旧势力密谋加深"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "各地叛乱明显下降",
+          "投资信心下降，旧势力密谋加深"
+        ],
+        "longTerm": [
+          "历史上，恢复村社土地要等到1915年的法令和1917年的宪法"
+        ]
+      },
+      "news": {
+        "headline": "国会授权归还村社土地",
+        "body": "法令公布的那天，莫雷洛斯几个村子的教堂敲了一上午的钟。糖厂主协会发表声明，说这是“用法律的名义抢劫”。"
+      }
+    },
+    {
+      "id": "national_lands",
+      "name": "国有荒地分售",
+      "brief": [
+        "把国有荒地分块卖给小农",
+        "北方老兵欢迎"
+      ],
+      "category": "agriculture",
+      "description": "把北方和海湾沿岸的国有荒地划成小块，低价分期卖给小农和被遣散的士兵。这些地方大多缺水、缺路，要靠买主自己开荒。",
+      "pcCost": 2,
+      "upfrontCost": 0.2,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.landReform": 0.12,
+        "violence": -1.5,
+        "enterpriseIncome": 0.08,
+        "potentialGrowth": 0.015
+      },
+      "factionReactions": {
+        "veterans": 6,
+        "villagers": 3
+      },
+      "sideEffects": [
+        "每月约12万比索",
+        "北方的老兵与小农欢迎"
+      ],
+      "summary": {
+        "immediate": [
+          "测量费20万比索"
+        ],
+        "ongoing": [
+          "各地叛乱略降",
+          "少量地价收入"
+        ],
+        "longTerm": [
+          "缺水的地方，光有地契还不够"
+        ]
+      },
+      "news": {
+        "headline": "国有荒地开始分块出售",
+        "body": "索诺拉和塔毛利帕斯的土地局前搭起了帐篷。登记的人里，十个有六个说自己跟着革命军打过仗。"
+      }
+    },
+    {
+      "id": "labor_office",
+      "name": "劳工司调解",
+      "brief": [
+        "派员调解罢工",
+        "工人支持，罢工减弱"
+      ],
+      "category": "social",
+      "description": "给劳工司增派调解员，常驻纺织、采矿和码头地区，收集工资数字，劝劳资双方坐下来谈。它没有权力强迫任何一方，只有一枚政府的印章。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "strikeDampening": 0.22,
+        "spending.social": 0.06,
+        "organization.workers": 4
+      },
+      "factionReactions": {
+        "workers": 6,
+        "middle": 2,
+        "landowners": -2
+      },
+      "sideEffects": [
+        "每月约6万比索",
+        "罢工减弱，工会更有组织"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "罢工减弱"
+        ],
+        "longTerm": [
+          "工会一旦有了会所，就不会再散了"
+        ]
+      },
+      "news": {
+        "headline": "劳工司派出调解员",
+        "body": "第一批调解员已经到达奥里萨巴。一位厂主说，他从来没有想过要跟自己的工人开会；一位织工说，他也没有想过。"
+      }
+    },
+    {
+      "id": "ten_hour_day",
+      "name": "十小时工作日与统一工资",
+      "brief": [
+        "统一工资表，限制工时",
+        "工人大幅支持，厂主反对"
+      ],
+      "category": "social",
+      "description": "把纺织业的统一工资表和十小时工作日推广到全国，守约的工厂可以减免一部分工厂税。工厂主说这会赶走资本，工人说这只是让人能活下去。",
+      "pcCost": 3,
+      "upfrontCost": 0,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "corporateTaxRate": -0.012,
+        "strikeDampening": 0.15,
+        "investment": -2,
+        "radicalism.workers": -4
+      },
+      "factionReactions": {
+        "workers": 10,
+        "landowners": -6,
+        "middle": 2
+      },
+      "sideEffects": [
+        "需要国会批准",
+        "工人大幅支持",
+        "厂主反对，投资意愿下降"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "罢工减弱",
+          "工厂税收入略减"
+        ],
+        "longTerm": [
+          "历史上，八小时工作日写进了1917年宪法"
+        ]
+      },
+      "news": {
+        "headline": "国会通过十小时工作日",
+        "body": "汽笛比往常早响了两个小时。普埃布拉的纱厂门口，天还没有黑，女工们站在街上，一时不知道该往哪里去。"
+      }
+    },
+    {
+      "id": "rudimentary_schools",
+      "name": "乡村初级学校",
+      "brief": [
+        "教村民读写与算术",
+        "长期提高行政能力"
+      ],
+      "category": "social",
+      "description": "依1911年6月的法律，联邦政府第一次直接在乡村办学，教说和写西班牙语与四则算术。全国有七成以上的成年人不识字，教师和校舍都不够。",
+      "pcCost": 2,
+      "upfrontCost": 0.2,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.other": 0.2,
+        "admin": 1,
+        "norms": 0.05
+      },
+      "factionReactions": {
+        "villagers": 3,
+        "middle": 4,
+        "veterans": 1
+      },
+      "sideEffects": [
+        "每月约20万比索",
+        "见效很慢"
+      ],
+      "summary": {
+        "immediate": [
+          "开办费20万比索"
+        ],
+        "ongoing": [
+          "行政能力与宪政秩序缓慢上升"
+        ],
+        "longTerm": [
+          "识字的选民，是“真正的选举”的前提"
+        ]
+      },
+      "news": {
+        "headline": "第一批乡村学校开学",
+        "body": "教室是借来的谷仓，黑板是漆过的木板。第一课，老师教学生写自己的名字；后排坐着几位胡子花白的父亲。"
+      }
+    },
+    {
+      "id": "veterans_settlement",
+      "name": "革命老兵安置",
+      "brief": [
+        "发遣散费与抚恤金",
+        "老兵支持，联邦军不快"
+      ],
+      "category": "social",
+      "description": "给革命军的老兵和遗属发放遣散费与抚恤金，优先录用他们当邮递员、铁路警卫和税警。联邦军的将军们觉得，这是在奖赏叛乱。",
+      "pcCost": 2,
+      "upfrontCost": 0.8,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.pensions": 0.3,
+        "jobs": -0.3,
+        "violence": -2,
+        "radicalism.veterans": -5
+      },
+      "factionReactions": {
+        "veterans": 9,
+        "army": -4,
+        "landowners": -2
+      },
+      "sideEffects": [
+        "每月约30万比索，开始时另需80万",
+        "老兵支持",
+        "联邦军不快"
+      ],
+      "summary": {
+        "immediate": [
+          "第一笔遣散费80万比索"
+        ],
+        "ongoing": [
+          "每月约30万比索",
+          "各地叛乱下降"
+        ],
+        "longTerm": [
+          "没有领到钱的人，会把步枪留在床底下"
+        ]
+      },
+      "news": {
+        "headline": "革命老兵领到遣散费",
+        "body": "托雷翁的领款处前，队伍排了三条街。一位骡夫点完钞票，把它塞进帽子里，说：“总算有人记得了。”"
+      }
+    },
+    {
+      "id": "army_expansion",
+      "name": "扩充联邦军",
+      "brief": [
+        "征兵、买炮、加军饷",
+        "平叛更快，将军更有分量"
+      ],
+      "category": "order",
+      "description": "把联邦军扩充到原来的两倍，购买新式火炮和机枪，提高军饷。国防部说，没有这些就谈不上平叛；另一些人问，这支军队到底听谁的。",
+      "pcCost": 2,
+      "upfrontCost": 1,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.military": 0.9,
+        "violence": -5,
+        "influence.army": 12,
+        "conspiracy": 3,
+        "stability": 2
+      },
+      "factionReactions": {
+        "army": 9,
+        "landowners": 5,
+        "veterans": -6,
+        "villagers": -4
+      },
+      "sideEffects": [
+        "每月约90万比索，开始时另需100万",
+        "各地叛乱下降",
+        "将军更有分量，密谋略升"
+      ],
+      "summary": {
+        "immediate": [
+          "装备费100万比索"
+        ],
+        "ongoing": [
+          "每月约90万比索",
+          "各地叛乱下降",
+          "联邦军影响力上升"
+        ],
+        "longTerm": [
+          "每一场胜仗都会让一位将军成名"
+        ]
+      },
+      "news": {
+        "headline": "政府拨款扩充联邦军",
+        "body": "新到的机枪在查普尔特佩克的靶场试射。国防部说，征兵进展顺利；监狱和集市上被抓去当兵的人，没有机会接受采访。"
+      }
+    },
+    {
+      "id": "rurales_veterans",
+      "name": "革命老兵编入乡村警备队",
+      "brief": [
+        "让老兵维持乡间治安",
+        "老兵支持，联邦军反对"
+      ],
+      "category": "order",
+      "description": "把信得过的革命军小队编进乡村警备队，由州长和内政部指挥，负责护路和剿匪。这是总统手里唯一不属于国防部的武装。",
+      "pcCost": 3,
+      "upfrontCost": 0.3,
+      "delay": 1,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "spending.military": 0.35,
+        "violence": -3.5,
+        "conspiracy": -2,
+        "admin": 1
+      },
+      "factionReactions": {
+        "veterans": 8,
+        "army": -7,
+        "middle": -1,
+        "landowners": -2
+      },
+      "sideEffects": [
+        "每月约35万比索",
+        "老兵支持",
+        "联邦军反对"
+      ],
+      "summary": {
+        "immediate": [
+          "装备费30万比索"
+        ],
+        "ongoing": [
+          "每月约35万比索",
+          "各地叛乱下降，密谋略降"
+        ],
+        "longTerm": [
+          "两支互不信任的军队，在同一条铁路上巡逻"
+        ]
+      },
+      "news": {
+        "headline": "革命老兵换上警备队制服",
+        "body": "他们拿到了灰色的制服和宽边帽，步枪还是自己带来的那一支。一位联邦军上校看着他们列队，没有还礼。"
+      }
+    },
+    {
+      "id": "army_rotation",
+      "name": "军官轮调与整肃",
+      "brief": [
+        "调换驻军、清退可疑军官",
+        "联邦军不满，密谋逐渐下降"
+      ],
+      "category": "order",
+      "description": "把驻军团长和军区司令定期对调，让与旧政权来往过密的军官提前退役，军费由文官查账。要动将军们的位置，得趁他们还没有互相串联好。",
+      "pcCost": 4,
+      "upfrontCost": 0.2,
+      "delay": 3,
+      "revocable": true,
+      "minDuration": 6,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "conspiracy": -9,
+        "violence": 1,
+        "influence.army": -6
+      },
+      "factionReactions": {
+        "army": -8,
+        "landowners": -3,
+        "veterans": 4,
+        "middle": 2
+      },
+      "sideEffects": [
+        "联邦军强烈不满",
+        "三个月后，旧势力密谋明显下降"
+      ],
+      "summary": {
+        "immediate": [
+          "联邦军支持下降"
+        ],
+        "ongoing": [
+          "三个月后旧势力密谋逐月下降",
+          "前线指挥略受影响"
+        ],
+        "longTerm": [
+          "让军队习惯服从文官，需要许多年"
+        ]
+      },
+      "news": {
+        "headline": "国防部宣布军官对调",
+        "body": "命令上有四十多个名字。有人连夜拜访国防部，有人称病不去上任；国民宫只回了一句话：命令照旧。"
+      }
+    },
+    {
+      "id": "suspend_guarantees",
+      "name": "叛乱地区中止宪法保障",
+      "brief": [
+        "军事法庭审判起义者",
+        "叛乱短期下降，农民更激进"
+      ],
+      "category": "order",
+      "description": "在莫雷洛斯、格雷罗等州中止部分宪法保障，抓到的起义者交军事法庭审判。将军们一直在要求这项权力。报纸提醒说，总统自己一年前也是一个起义者。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "violence": -5,
+        "norms": -0.3,
+        "radicalism.villagers": 8,
+        "radicalism.veterans": 2
+      },
+      "factionReactions": {
+        "army": 6,
+        "landowners": 6,
+        "villagers": -10,
+        "middle": -3
+      },
+      "sideEffects": [
+        "需要国会批准",
+        "叛乱短期下降",
+        "农民更激进，宪政秩序每月下降"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "各地叛乱目标下降",
+          "宪政秩序每月下降"
+        ],
+        "longTerm": [
+          "恐惧压住的火，常常在别处再烧起来"
+        ]
+      },
+      "news": {
+        "headline": "国会中止数州宪法保障",
+        "body": "法令贴在库埃纳瓦卡的广场上。识字的人念给不识字的人听，念到一半，广场上的人就散光了。"
+      },
+      "immediate": [
+        {
+          "target": "flag.guarantees_suspended",
+          "set": 1
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.guarantees_suspended",
+          "set": 0
+        }
+      ]
+    },
+    {
+      "id": "press_regulation",
+      "name": "管束报刊",
+      "brief": [
+        "起诉诽谤、停寄反对派报纸",
+        "密谋略降，中产反对"
+      ],
+      "category": "order",
+      "description": "对造谣和煽动兵变的报纸提起诉讼，邮局可以拒寄。旧政权的人出钱办了好几家报纸，每天嘲笑总统的身高、口音和他的家人。可是不得压制报刊，也是你竞选时说过的话。",
+      "pcCost": 1,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "conspiracy": -3,
+        "norms": -0.25,
+        "radicalism.middle": 5
+      },
+      "factionReactions": {
+        "army": 1,
+        "middle": -3,
+        "veterans": 1
+      },
+      "sideEffects": [
+        "旧势力密谋略降",
+        "中产反对，宪政秩序每月下降"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "密谋略降",
+          "宪政秩序每月下降"
+        ],
+        "longTerm": [
+          "被查封的报纸，往往卖得更贵"
+        ]
+      },
+      "news": {
+        "headline": "政府起诉三家报纸",
+        "body": "邮局退回了成捆的报纸。一位漫画家把自己画成戴着口罩的鹦鹉，第二天全城都在传看这张没有登出来的画。"
+      },
+      "immediate": [
+        {
+          "target": "flag.censorship",
+          "set": 1
+        }
+      ],
+      "onRevoke": [
+        {
+          "target": "flag.censorship",
+          "set": 0
+        }
+      ]
+    },
+    {
+      "id": "direct_elections",
+      "name": "直接选举",
+      "brief": [
+        "由选民直接选出议员",
+        "宪政秩序上升"
+      ],
+      "category": "politics",
+      "description": "取消层层推选的选举人，由选民直接投票选出议员，并要求各州公布选民名册和点票结果。历届国会都是在总统的办公桌上“选”出来的，这一次要不一样。",
+      "pcCost": 2,
+      "upfrontCost": 0.2,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": true,
+      "levers": {
+        "norms": 0.15,
+        "legitimacy": 2
+      },
+      "factionReactions": {
+        "middle": 7,
+        "veterans": 4,
+        "landowners": -3
+      },
+      "sideEffects": [
+        "需要国会批准",
+        "中产与老兵支持"
+      ],
+      "summary": {
+        "immediate": [
+          "需要国会批准"
+        ],
+        "ongoing": [
+          "宪政秩序逐月上升",
+          "合法性目标提高"
+        ],
+        "longTerm": [
+          "历史上，1912年4月的改革第一次规定直接选举议员"
+        ]
+      },
+      "news": {
+        "headline": "国会通过直接选举",
+        "body": "从此选民可以自己写下议员的名字。一位老议员在休息室里说，他当了二十年议员，还从来没有见过自己的选区。"
+      }
+    },
+    {
+      "id": "state_autonomy",
+      "name": "尊重各州自治",
+      "brief": [
+        "由各州自己选州长、管民团",
+        "州长与老兵支持"
+      ],
+      "category": "politics",
+      "description": "中央不再指派州长，各州自己选举，自己管理民团和地方税。北方的州长们早就这样做了；南方的一些州，选举之后是另一场争吵。",
+      "pcCost": 2,
+      "upfrontCost": 0,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "admin": -1,
+        "radicalism.veterans": -4,
+        "norms": 0.05,
+        "violence": -1
+      },
+      "factionReactions": {
+        "veterans": 7,
+        "middle": 2,
+        "army": -3
+      },
+      "sideEffects": [
+        "州长与老兵支持",
+        "首都的行政能力略降"
+      ],
+      "summary": {
+        "immediate": [
+          "立即生效"
+        ],
+        "ongoing": [
+          "革命老兵不再那么激进",
+          "行政能力目标略降"
+        ],
+        "longTerm": [
+          "州长们有了自己的队伍，也有了自己的主张"
+        ]
+      },
+      "news": {
+        "headline": "总统承诺不再指派州长",
+        "body": "科阿韦拉、索诺拉和奇瓦瓦的州长来电致谢。在另外几个州，两位候选人都宣布自己当选。"
+      }
+    },
+    {
+      "id": "claims_commission",
+      "name": "外国人损失赔偿委员会",
+      "brief": [
+        "审理外国侨民的索赔",
+        "对美关系逐月改善"
+      ],
+      "category": "politics",
+      "description": "设立委员会，审理革命以来外国侨民和公司的损失，按期赔付。索赔的清单里，有被烧毁的矿场，也有一匹走失的马。",
+      "pcCost": 1,
+      "upfrontCost": 0.3,
+      "delay": 0,
+      "revocable": true,
+      "minDuration": 4,
+      "revokePcCost": 1,
+      "requiresParliament": false,
+      "levers": {
+        "intl": 0.5,
+        "spending.diplomacy": 0.15
+      },
+      "factionReactions": {
+        "landowners": 4,
+        "middle": -1,
+        "villagers": -1
+      },
+      "sideEffects": [
+        "每月约15万比索，开始时另需30万",
+        "对美关系逐月改善"
+      ],
+      "summary": {
+        "immediate": [
+          "首批赔款30万比索"
+        ],
+        "ongoing": [
+          "每月约15万比索",
+          "对美关系逐月改善"
+        ],
+        "longTerm": [
+          "大使馆的照会会少一些理由"
+        ]
+      },
+      "news": {
+        "headline": "外国人损失赔偿委员会开始办公",
+        "body": "第一天就收到两百多份申请。委员会主席说，他们会逐件核实，包括那位要求赔偿“精神痛苦”的矿业经理。"
+      }
+    }
+  ]
+}

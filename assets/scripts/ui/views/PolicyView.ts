@@ -12,7 +12,7 @@ import { text, scroll, button, makeNode, drawRect, hotspot, stamp, paintOf, text
 import { pageHeader, sheet, sectionTitle, para, dataRow, PAD } from './ViewKit';
 import { fmtMoney, fmtIndicator, fmtIndicatorDelta, fmtSigned } from '../../core/Format';
 import { INDICATOR_MAP } from '../../core/Indicators';
-import { term } from '../../core/ScenarioTerms';
+import { moneyStep, term } from '../../core/ScenarioTerms';
 
 const FORECAST_KEYS = ['treasury', 'unemployment', 'inflation', 'industrialOutput', 'stability', 'legitimacy', 'parliamentSupport'];
 
@@ -359,7 +359,7 @@ export class PolicyView {
             const def = INDICATOR_MAP[k];
             const a = base.country[k], b = alt.country[k];
             const d = b - a;
-            const eps = def.kind === 'currency' ? 0.5 : 0.05;
+            const eps = def.kind === 'currency' ? moneyStep() : 0.05;
             let good: boolean | null = null;
             if (Math.abs(d) > eps) {
                 good = def.higherIsBetter === null ? null : (d > 0) === def.higherIsBetter;

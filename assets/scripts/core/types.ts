@@ -29,6 +29,8 @@ export interface ConditionExplain {
     text: string;
     pass: boolean;
     children?: ConditionExplain[];
+    /** 剧本为这组条件写了说明：显示说明即可，不必展开子条件 */
+    labeled?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -264,6 +266,10 @@ export interface EconomyParams {
     season?: number[];
     /** 金额尺度：本剧本一单位货币相当于魏玛剧本的多少（不填为 1）。用于经济模型里的固定金额常数 */
     moneyScale?: number;
+    /** 与支持度无关的罢工底数（新成立的工会接连罢工），默认 0 */
+    strikeBase?: number;
+    /** 界面上显示的最小金额变化，单位为百万，默认 0.5；国库规模很小的剧本（墨西哥）要设得更小，否则几十万的开支会显示成 0 */
+    moneyStep?: number;
     /** 每单位外国援助带来的粮食与产能利用率（不填为 0） */
     aidFoodFactor?: number;
     /** 外国援助每月的自然变化（负数为逐年缩减）与下限 */
@@ -325,8 +331,8 @@ export interface ScenarioMeta {
  * 构成项要么是常数（value），要么读取一个变量路径：weight ×（变量 − ref），可设上下限。
  */
 export interface DynamicComponent { label: string; value?: number; var?: string; weight?: number; ref?: number; min?: number; max?: number }
-/** 慢变量反过来影响稳定度、合法性或行政能力的目标值：weight ×（慢变量 − ref），可设上下限 */
-export interface DynamicFeed { into: 'stability' | 'legitimacy' | 'admin'; label: string; weight: number; ref?: number; min?: number; max?: number }
+/** 慢变量反过来影响稳定度、合法性、行政能力的目标值，或直接加到政变风险上：weight ×（慢变量 − ref），可设上下限 */
+export interface DynamicFeed { into: 'stability' | 'legitimacy' | 'admin' | 'coupRisk'; label: string; weight: number; ref?: number; min?: number; max?: number }
 export interface DynamicDef {
     /** 目标指标，如 state.challenger */
     target: string;
@@ -335,7 +341,7 @@ export interface DynamicDef {
     /** 启用条件（不满足时该指标不变） */
     when?: Condition;
     components: DynamicComponent[];
-    /** 反馈：进入社会稳定度、政府合法性或行政能力的目标构成 */
+    /** 反馈：进入社会稳定度、政府合法性或行政能力的目标构成，或加到政变风险上 */
     feeds?: DynamicFeed[];
 }
 

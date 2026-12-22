@@ -9,6 +9,7 @@ import { clearChildren, drawRect, text, hotspot, makeNode, scroll, meter, setRec
 import { lastDelta, lastFactionDelta, deltaGood, colorFor, arrow, valueText, supportLabel } from '../Present';
 import { INDICATOR_MAP } from '../../core/Indicators';
 import { isEnglish } from '../../core/Locale';
+import { moneyStep } from '../../core/ScenarioTerms';
 
 const KEYS = ['stability', 'adminCapacity', 'internationalRelations', 'parliamentSupport', 'industrialOutput', 'foodSupply', 'currencyCredibility', 'debt', 'strikeIntensity'];
 
@@ -68,7 +69,8 @@ export const StatusBlocks = {
         const allKeys = custom && custom.length ? custom.filter(k => INDICATOR_MAP[k])
             : INDICATOR_MAP['foreignAid'].visible ? KEYS.map(k => k === 'debt' ? 'foreignAid' : k) : KEYS;
         const focus = s.scenarioId === 'france1848' ? (s.flags.prince_return && s.turn <= 10 ? 'challenger' : 'parliamentSupport')
-            : s.scenarioId === 'colombia1948' ? 'violence' : '';
+            : s.scenarioId === 'colombia1948' ? 'violence'
+            : s.scenarioId === 'mexico1911' ? 'conspiracy' : '';
         const keys = allKeys.filter(k => k !== 'stability' && k !== focus);
         for (const k of keys) {
             const def = INDICATOR_MAP[k];
@@ -77,7 +79,7 @@ export const StatusBlocks = {
             const good = deltaGood(k, d);
             text(c, x + 14, y, def.name, { size: Theme.fs.small, color: Theme.textOnDark, width: nameW, wrap: false, shrink: true });
             text(c, x + 14 + nameW, y, valueText(k, v), { size: Theme.fs.small, color: Theme.paper, bold: true, width: valW, wrap: false, align: 'right', shrink: true });
-            const eps = def.kind === 'currency' ? 0.5 : 0.05;
+            const eps = def.kind === 'currency' ? moneyStep() : 0.05;
             text(c, x + 14 + nameW + valW, y, Math.abs(d) > eps ? arrow(d) : '—', { size: Theme.fs.small, color: colorFor(good, true), width: arrW, wrap: false, align: 'right' });
             const hs = hotspot(c, x + 8, y - 2, w - 16, rowH, () => {});
             ui.tooltip.bindIndicator(hs, 'state.' + k);

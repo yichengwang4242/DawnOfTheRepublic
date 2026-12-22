@@ -6,6 +6,7 @@ import type { GameManager } from '../core/GameManager';
 import { INDICATOR_MAP } from '../core/Indicators';
 import { fmtIndicator, fmtIndicatorDelta, fmtSigned, fmtMoney } from '../core/Format';
 import { Theme } from './Theme';
+import { moneyStep } from '../core/ScenarioTerms';
 
 /** 上一次月末结算带来的变化（与国情报告口径一致） */
 export function lastDelta(gm: GameManager, key: string): number {
@@ -38,7 +39,7 @@ export function arrow(d: number, eps = 1e-6): string {
 
 export function deltaText(key: string, d: number): string {
     const def = INDICATOR_MAP[key];
-    const eps = def && def.kind === 'currency' ? 0.5 : 0.05;
+    const eps = def && def.kind === 'currency' ? moneyStep() : 0.05;
     if (Math.abs(d) < eps) return '持平';
     return arrow(d) + ' ' + fmtIndicatorDelta(key, d).replace(/^[+-]/, '');
 }

@@ -427,8 +427,8 @@ test('旧存档没有模式字段时按完整五年处理', () => {
     assert.equal(gm.ctx.mode.id, 'full');
 });
 
-test('三剧本更换报纸配文不改变模拟随机数和结果', () => {
-    for (const id of ['weimar1919', 'korea1960', 'france1848', 'colombia1948']) {
+test('各剧本更换报纸配文不改变模拟随机数和结果', () => {
+    for (const id of ['weimar1919', 'korea1960', 'france1848', 'colombia1948', 'mexico1911']) {
         const a = loadScenario(id), b = loadScenario(id);
         b.news.fillers = [];
         const x = GameManager.newGame(a, 1042, 'full');

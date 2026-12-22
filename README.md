@@ -8,6 +8,7 @@
 | 韩国 · 1960 | 18 个月 | 48 个月 | 处理军中密谋、农村债务和经济发展 |
 | 法国 · 1848 | 10 个月 | 51 个月 | 应对六月危机，争取乡村选票，面对总统选举 |
 | 哥伦比亚 · 1948 | 20 个月 | 29 个月 | 在两党仇杀中压住乡间暴力，让自由党留在选举里 |
+| 墨西哥 · 1911 | 16 个月 | 61 个月 | 在起义的农民与密谋的将军之间，活过1913年2月的首都兵变 |
 
 ## English / 简体中文
 
@@ -19,7 +20,7 @@ The English catalog in `assets/scripts/core/English.ts` is translated by hand fr
 
 ## 手机与桌面
 
-四个剧本共用同一份 Web 构建。进入标题页，点选国名和年份，选择短局或完整模式，再点「新的执政」。横屏和竖屏的简介都可独立滚动。若载入失败，可改选其他剧本或重试。
+五个剧本共用同一份 Web 构建。进入标题页，点选国名和年份，选择短局或完整模式，再点「新的执政」。横屏和竖屏的简介都可独立滚动。若载入失败，可改选其他剧本或重试。
 
 每个剧本各有一个自动档和一个手动档。**同一剧本的短局与完整模式共用这两个存档位**。开始新局会更新该国自动档，保留旧进度请先手动存档。存档保存在当前浏览器的站点数据中，换设备、网址或浏览器不会自动同步。Mac 应用与网页使用不同的存档空间。
 
@@ -44,7 +45,7 @@ npm test
 /Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project "$PWD" --build "platform=web-mobile;debug=false;startScene=49a3f6f3-595e-4ba6-95e6-33b20ab1edb3"
 ```
 
-构建完成后，运行 `npm run verify:web` 核对剧本目录和全部 18 份 JSON。运行 `npm run serve` 仅在本机监听 8361 端口。如需在可信局域网内用手机试玩，可改用 `node tools/serve-web.cjs 8361 0.0.0.0`，在手机浏览器访问电脑局域网 IP 的 8361 端口。测试后用 Ctrl+C 停止。
+构建完成后，运行 `npm run verify:web` 核对剧本目录和全部剧本 JSON（五个剧本，共 31 份）。运行 `npm run serve` 仅在本机监听 8361 端口。如需在可信局域网内用手机试玩，可改用 `node tools/serve-web.cjs 8361 0.0.0.0`，在手机浏览器访问电脑局域网 IP 的 8361 端口。测试后用 Ctrl+C 停止。
 
 桌面版需先生成 Web 包，再在 `desktop/` 执行 `npm ci` 和 `npm run build:mac`。输出到 `desktop/out/`，按需另行签名和公证。可通过环境变量 `ELECTRON_ZIP_DIR` 指向已有的 Electron 运行时压缩包目录。
 

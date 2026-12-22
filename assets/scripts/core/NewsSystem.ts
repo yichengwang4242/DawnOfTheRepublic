@@ -7,6 +7,7 @@ import type { GameContext } from './GameContext';
 import type { MonthlyReport, NewsArticle, Newspaper, ReportLine } from './types';
 import { annualize, dateLabel, fillTemplate, fmtBig, fmtIndicator, fmtIndicatorDelta, fmtMoney, fmtPct, fmtSigned } from './Format';
 import { INDICATOR_MAP } from './Indicators';
+import { moneyStep } from './ScenarioTerms';
 
 const REPORT_KEYS = ['treasury', 'revenue', 'expenditure', 'industrialOutput', 'unemployment', 'inflation', 'foodSupply', 'stability', 'legitimacy', 'internationalRelations', 'parliamentSupport'];
 
@@ -49,6 +50,7 @@ export class NewsSystem {
             coupRisk: d.coupRisk.toFixed(0),
             challenger: (c.challenger || 0).toFixed(0) + '%',
             violence: (c.violence || 0).toFixed(0),
+            conspiracy: (c.conspiracy || 0).toFixed(0),
             runway: d.runwayMonths >= 99 ? '充裕' : d.runwayMonths.toFixed(1) + '个月',
             printed: fmtMoney((s.financing.printing || 0) + (s.financing.credit || 0)),
             bonds: fmtMoney(s.financing.bonds || 0),
@@ -133,7 +135,7 @@ export class NewsSystem {
             const def = INDICATOR_MAP[k];
             const v = c[k];
             const d = last && prev ? (last[k] || 0) - (prev[k] || 0) : 0;
-            const eps = def.kind === 'currency' ? 1 : 0.05;
+            const eps = def.kind === 'currency' ? 2 * moneyStep() : 0.05;
             const trend: 'up' | 'down' | 'flat' = d > eps ? 'up' : d < -eps ? 'down' : 'flat';
             let good: boolean | null = null;
             if (trend !== 'flat' && def.higherIsBetter !== null) good = (trend === 'up') === def.higherIsBetter;

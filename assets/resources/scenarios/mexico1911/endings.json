@@ -1,0 +1,495 @@
+{
+  "endings": [
+    {
+      "id": "constitutional_republic",
+      "name": "立宪的共和国",
+      "tone": "good",
+      "description": "首都的炮声停了，国会还在开会，报纸还在骂人。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.coup_defeated",
+            "gte": 1
+          },
+          {
+            "var": "flag.government_moved",
+            "lt": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 45
+          },
+          {
+            "var": "state.violence",
+            "lt": 50
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 35,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        },
+        {
+          "var": "state.conspiracy",
+          "weight": 1,
+          "min": 60,
+          "max": 15,
+          "label": "旧势力密谋瓦解"
+        },
+        {
+          "var": "state.violence",
+          "weight": 1,
+          "min": 60,
+          "max": 15,
+          "label": "各地叛乱平息"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 28,
+          "max": 65,
+          "label": "社会稳定"
+        }
+      ],
+      "epilogue": "{date}，国民宫的墙上还留着弹孔，国会仍在按时开会，报纸仍在每天批评总统。叛乱没有绝迹，将军们也没有变成民主派；但是首都的士兵服从了宪法，反对派在议席上而不是在兵营里等待下一次机会。历史上，事情没有这样发展：1913年2月18日，韦尔塔将军倒戈，总统与副总统被迫辞职，22日夜里遇害；此后的内战又打了许多年，1917年才有了新宪法。"
+    },
+    {
+      "id": "land_and_liberty",
+      "name": "土地与自由",
+      "tone": "good",
+      "description": "莫雷洛斯的步枪收了起来，村庄重新种上了自己的玉米。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.coup_defeated",
+            "gte": 1
+          },
+          {
+            "var": "flag.government_moved",
+            "lt": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          },
+          {
+            "var": "flag.morelos_peace",
+            "gte": 1
+          },
+          {
+            "var": "state.violence",
+            "lt": 45
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.villagers.support",
+          "weight": 3,
+          "min": 38,
+          "max": 72,
+          "label": "村社农民的支持"
+        },
+        {
+          "var": "state.violence",
+          "weight": 3,
+          "min": 60,
+          "max": 15,
+          "label": "各地叛乱平息"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 35,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        }
+      ],
+      "epilogue": "{date}，莫雷洛斯的村庄拿回了水源和公地，萨帕塔的士兵大多回家种地去了，只有少数人还把步枪挂在门后。糖厂主仍在打官司，将军们仍说总统太软弱，但南方已经很久没有烧过一座村子。历史上，总统与萨帕塔始终没有谈成；归还村社土地的法令要等到1915年1月，写进宪法是在1917年，而萨帕塔本人在1919年4月遇伏身亡。"
+    },
+    {
+      "id": "social_republic",
+      "name": "改革的共和国",
+      "tone": "good",
+      "description": "选票之外，共和国开始兑现土地和工资。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.coup_defeated",
+            "gte": 1
+          },
+          {
+            "var": "flag.government_moved",
+            "lt": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          },
+          {
+            "var": "faction.workers.support",
+            "gte": 46
+          },
+          {
+            "var": "faction.villagers.support",
+            "gte": 46
+          },
+          {
+            "var": "state.violence",
+            "lt": 58
+          },
+          {
+            "any": [
+              {
+                "var": "flag.ejido_law",
+                "gte": 1
+              },
+              {
+                "var": "flag.textile_pact",
+                "gte": 1
+              },
+              {
+                "var": "policy.ejido_restitution.active",
+                "eq": 1
+              },
+              {
+                "var": "policy.agrarian_commission.active",
+                "eq": 1
+              },
+              {
+                "var": "policy.ten_hour_day.active",
+                "eq": 1
+              }
+            ]
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "faction.workers.support",
+          "weight": 2,
+          "min": 40,
+          "max": 70,
+          "label": "工人的支持"
+        },
+        {
+          "var": "faction.villagers.support",
+          "weight": 2,
+          "min": 38,
+          "max": 70,
+          "label": "村社农民的支持"
+        },
+        {
+          "var": "state.violence",
+          "weight": 1,
+          "min": 60,
+          "max": 15,
+          "label": "各地叛乱平息"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 35,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.potentialOutput",
+          "weight": 1,
+          "min": 104,
+          "max": 125,
+          "label": "生产潜力"
+        }
+      ],
+      "epilogue": "{date}，工人有了统一的工资表，村庄有了递交地契的地方。实业家抱怨成本，庄园主抱怨法院，他们抱怨的场合是国会和报纸，而不是兵营。革命的宣言里写下的事，第一次有一部分不必用枪去要。历史上，这些要求在1917年2月5日写进了新宪法的第27条和第123条——在那之前，墨西哥人又打了四年内战。"
+    },
+    {
+      "id": "peaceful_handover",
+      "name": "第一次和平交接",
+      "tone": "good",
+      "description": "总统在任期届满的那一天，把绶带交给了下一个人。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.peaceful_transfer",
+            "gte": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          },
+          {
+            "var": "state.democraticNorms",
+            "gte": 45
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 3,
+          "min": 35,
+          "max": 75,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 2,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        },
+        {
+          "var": "state.violence",
+          "weight": 2,
+          "min": 60,
+          "max": 15,
+          "label": "各地叛乱平息"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 28,
+          "max": 65,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.conspiracy",
+          "weight": 1,
+          "min": 60,
+          "max": 15,
+          "label": "旧势力密谋瓦解"
+        }
+      ],
+      "epilogue": "1916年11月30日，总统在国会摘下绶带，交给了继任者，然后走路回家。三十多年里，墨西哥人只见过一位总统，再往前，是一个又一个自称总统的将军；这是许多人第一次看见一位民选总统按时离开。“真正的选举，不得连任”——写下这句口号的人，自己遵守了它。真实的历史里，1916年的墨西哥正在内战之中，美军还驻扎在奇瓦瓦；革命后的第一次任满交接，要到1920年代才出现。"
+    },
+    {
+      "id": "armed_peace",
+      "name": "枪口下的共和国",
+      "tone": "mixed",
+      "description": "兵变失败了，但总统从此离不开救了他的那些枪。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.government_moved",
+            "lt": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          }
+        ]
+      },
+      "scoreScale": 0.6,
+      "factors": [
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 28,
+          "max": 65,
+          "label": "社会稳定"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        },
+        {
+          "var": "state.conspiracy",
+          "weight": 1,
+          "min": 60,
+          "max": 15,
+          "label": "旧势力密谋瓦解"
+        }
+      ],
+      "epilogue": "{date}，总统仍住在查普尔特佩克城堡，国旗仍在国民宫上升起。只是会客室里等候的人变了：先是将军，再是州长，最后才轮到议员。共和国活了下来，可是谁也说不清，是总统在指挥军队，还是军队在允许总统留任。历史上，连这样的和平也没有出现：1913年2月，韦尔塔将军在十天的炮战之后倒戈，总统遇害。"
+    },
+    {
+      "id": "government_on_rails",
+      "name": "火车上的政府",
+      "tone": "mixed",
+      "description": "总统还活着，政府在一列火车上。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.government_moved",
+            "gte": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          }
+        ]
+      },
+      "scoreScale": 0.75,
+      "factors": [
+        {
+          "var": "faction.veterans.support",
+          "weight": 2,
+          "min": 38,
+          "max": 72,
+          "label": "革命老兵与州长的支持"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 1,
+          "min": 30,
+          "max": 70,
+          "label": "政府合法性"
+        },
+        {
+          "var": "faction.villagers.support",
+          "weight": 1,
+          "min": 35,
+          "max": 70,
+          "label": "村社农民的支持"
+        }
+      ],
+      "epilogue": "{date}，总统的办公室是一节普尔曼车厢，停在北方某个车站的侧线上。首都在叛军手里，外国使馆不知道该把照会寄给谁；但有几个州的州长仍然承认他，志愿兵每天都在到来。历史上，总统没有放弃首都。带着政府乘火车辗转各州的，是后来的护宪派首领贝努斯蒂亚诺·卡兰萨。"
+    },
+    {
+      "id": "iron_hand",
+      "name": "铁腕总统",
+      "tone": "bad",
+      "description": "推翻独裁者的人，学会了独裁者的办法。",
+      "requires": {
+        "all": [
+          {
+            "var": "flag.government_moved",
+            "lt": 1
+          },
+          {
+            "var": "flag.reelected",
+            "lt": 1
+          },
+          {
+            "var": "state.democraticNorms",
+            "lt": 32
+          }
+        ]
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 2,
+          "min": 45,
+          "max": 10,
+          "label": "宪政秩序丧失"
+        },
+        {
+          "var": "state.stability",
+          "weight": 1,
+          "min": 30,
+          "max": 65,
+          "label": "表面的秩序"
+        }
+      ],
+      "epilogue": "{date}，叛乱少了，报纸也少了。起义者由军事法庭审判，议员学会了看国民宫的脸色，州长重新由中央指派。有人说这个国家本来就只能这样治理——三十年前，人们也是这样谈论波菲里奥·迪亚斯的。历史上，墨西哥后来确实又走上了强人政治的老路，只是坐在那把椅子上的不是这位总统。"
+    },
+    {
+      "id": "reelected_president",
+      "name": "连任的总统",
+      "tone": "bad",
+      "description": "“真正的选举，不得连任”——口号的前半句和后半句都落空了。",
+      "requires": {
+        "var": "flag.reelected",
+        "gte": 1
+      },
+      "factors": [
+        {
+          "var": "state.democraticNorms",
+          "weight": 1,
+          "min": 50,
+          "max": 10,
+          "label": "宪政秩序丧失"
+        },
+        {
+          "var": "faction.veterans.radicalism",
+          "weight": 1,
+          "min": 30,
+          "max": 75,
+          "label": "革命老兵的愤怒"
+        }
+      ],
+      "epilogue": "1916年11月30日，总统再次宣誓就职。讲台下坐着几位当年一起起义的老人，没有鼓掌。当年，他写书反对一位不肯离开的总统；如今，北方的州长们翻出那本书，把其中的段落印成了传单。真实的历史里，“不得连任”写进了1917年宪法；1928年，前总统奥夫雷贡再度当选后，还没有就职就遇刺身亡。"
+    },
+    {
+      "id": "ten_tragic_days",
+      "name": "悲惨的十日",
+      "tone": "bad",
+      "description": "守卫首都的将军倒戈了。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "1913年2月18日，总统任命的指挥官派兵进入国民宫，扣押了总统与副总统。当晚，将军们在美国大使馆里谈妥了条件；第二天，总统签下辞呈，换来一个让家人平安离开的许诺。22日夜里，两个人在押往监狱的路上被枪杀，政府说是有人劫车。北方的一位州长宣布不承认新政府，革命重新开始。这就是真实的历史：此后的内战持续了数年，新宪法在1917年颁布。"
+    },
+    {
+      "id": "generals_government",
+      "name": "将军们的政府",
+      "tone": "bad",
+      "description": "军队没有等到二月。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，首都驻军占领了国民宫、电报局和火车站。将军们的公告说，军队不愿看着国家毁在梦想家手里，会尽快恢复秩序并举行选举。庄园主的俱乐部开了香槟，外国使馆谨慎地表示欢迎；北方的州长们没有回电报。历史上，这一幕发生在1913年2月，韦尔塔将军的政府只维持了十七个月，联邦军也随之解散。"
+    },
+    {
+      "id": "government_collapse",
+      "name": "总统辞职",
+      "tone": "bad",
+      "description": "国会接受了总统的辞呈。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，总统的辞呈在国会宣读，没有人提出异议。副总统也一同去职，外交部长依宪法继任。不到一个月，将军、天主教党和革新派就为下一次选举吵得不可开交；南方和北方的起义者都说，这场选举与他们无关。历史上，迫使总统辞职的不是国会的表决，而是1913年2月扣押他的士兵。"
+    },
+    {
+      "id": "revolution_again",
+      "name": "革命重来",
+      "tone": "bad",
+      "description": "铁路断了，州长们各自为政，革命重新开始。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，通往北方的铁路断了，莫雷洛斯的起义者看得见首都的灯火。各州的州长宣布各自为政，总统乘上了开往韦拉克鲁斯的火车——1911年，波菲里奥·迪亚斯离开时走的也是这条路。历史上，革命在1913年重新爆发，各派军队轮流进出首都，直到1910年代末才逐渐平息；战争、饥荒与疫病夺去了几十万人、甚至更多人的生命。"
+    },
+    {
+      "id": "peso_collapse",
+      "name": "比索崩溃",
+      "tone": "bad",
+      "description": "银行关上了兑换金银的窗口。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，银行宣布停止用纸币兑换金银。商店只收银币，矿山用代金券发工资，前线的士兵拒绝收下新印的钞票。没有钱，军队不肯打仗，州长不肯听命，总统在几个星期内就失去了一切。历史上，比索的崩溃来得稍晚：1913年以后，各派军队各印各的钞票，到1916年，纸币几乎一文不值。"
+    },
+    {
+      "id": "intervention",
+      "name": "美军越过边境",
+      "tone": "bad",
+      "description": "星条旗升起在韦拉克鲁斯的海关大楼上。",
+      "earlyOnly": true,
+      "factors": [],
+      "epilogue": "{date}，美国海军陆战队在韦拉克鲁斯登陆，占领了海关。华盛顿说，这是为了保护侨民；墨西哥城的街上，学生砸碎了美国商店的橱窗。国会要求抵抗，将军们要求全权，总统的命令已经没有人听。历史上，美军两次进入墨西哥：1914年4月占领韦拉克鲁斯七个月，1916年又越过北方边境追击比利亚。"
+    }
+  ]
+}

@@ -146,7 +146,7 @@ export class EventSystem {
 
     private flatten(e: ConditionExplain | null): ConditionExplain[] {
         if (!e) return [];
-        if (!e.children) return [e];
+        if (!e.children || e.labeled) return [e];
         const out: ConditionExplain[] = [];
         for (const c of e.children) out.push(...this.flatten(c));
         return out;

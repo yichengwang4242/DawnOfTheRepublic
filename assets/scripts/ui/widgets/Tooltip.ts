@@ -10,6 +10,7 @@ import { makeNode, clearChildren, drawRect, text, blocker, clickable, Rect, pain
 import { INDICATOR_MAP } from '../../core/Indicators';
 import { fmtIndicator, fmtSigned } from '../../core/Format';
 import { changeText } from '../Present';
+import { moneyStep } from '../../core/ScenarioTerms';
 
 export interface TipRow { label: string; value: string; color?: Color }
 export interface TipSection { title: string; rows: TipRow[] }
@@ -52,7 +53,7 @@ export class Tooltip {
         const fmtV = (v: number) => (isState ? fmtIndicator(p[1], v) : v.toFixed(0));
         const sections: TipSection[] = [];
         // 显示后为 0 的微小变动不列出（例如 -0.0 个百分点）
-        const eps = isState && INDICATOR_MAP[p[1]] && INDICATOR_MAP[p[1]].kind === 'currency' ? 0.5 : 0.05;
+        const eps = isState && INDICATOR_MAP[p[1]] && INDICATOR_MAP[p[1]].kind === 'currency' ? moneyStep() : 0.05;
         const mkRows = (list: { label: string; delta: number }[]) => list.filter(x => Math.abs(x.delta) >= eps).slice(0, 7).map(x => ({
             label: x.label,
             value: changeText(target, x.delta),

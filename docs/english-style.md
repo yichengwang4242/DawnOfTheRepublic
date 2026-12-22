@@ -117,11 +117,24 @@ Names: 国会 Congress · 众议院 House of Representatives · 参议院 Senate
 
 Indicator names: 乡间暴力 Rural violence (short: Violence) · 比索与外汇 Peso and reserves (short: Reserves) · 对美关系 Relations with the US (short: US ties) · 罢工与骚乱 Strikes and unrest (short: Unrest) · 宪政秩序 Constitutional order (short: Constitution) · 国会支持率 Congressional support · 波哥大重建与商业恢复 Rebuilding Bogotá and business recovery · 流入城市的逃难农民 Displaced peasants in the cities.
 
+## Mexico 1911 (`mexico1911`)
+
+Currency 比索 pesos, 分 centavos. Newspaper 墨西哥城日报 *The Mexico City Daily* (fictional). Player: the President (总统) of the Republic. Keep Spanish accents in names (Ángeles, Félix Díaz, Torreón, Juárez), but write “Mexico” and “Mexico City” without them.
+
+中止宪法保障 is *suspensión de garantías*: write “suspension of constitutional guarantees”, never “martial law”. 庄园 → hacienda, 庄园主 → hacendados (group: Hacendados and industrialists), 雇农 → peons or hacienda laborers, 村社土地 / 公地 → village lands (*ejidos*), 村社农民 → villagers. 州 → state, 州长 → governor. 革命军 → revolutionary troops, 联邦军 → Federal Army, 乡村警备队 → *rurales* (Rural Guard on first use), 非正规部队 → irregulars. 兵变 → army uprising or mutiny; 政变 → coup. Dates with a day are written day first (“9 February 1913”). 总统法令 → presidential decree. 国民宫 as the office header → National Palace.
+
+Groups: 工人 Workers · 村社农民 Villagers · 城市中产与报界 Urban middle class and press (short: Middle class) · 庄园主与实业家 Hacendados and industrialists (short: Hacendados) · 联邦军 Federal Army · 革命老兵与各州州长 Revolutionary veterans and state governors (short: Veterans).
+
+Names: 国会 Congress · 众议院 Chamber of Deputies · 参议院 Senate · 最高法院 Supreme Court · 国防部长 Minister of War · 内政部长 Minister of the Interior · 发展部 Ministry of Development (Fomento) · 劳工司 Department of Labor · 全国农业委员会 National Agrarian Commission · 马德罗 Madero · 波菲里奥·迪亚斯 Porfirio Díaz · 皮诺·苏亚雷斯 Pino Suárez · 德拉巴拉 De la Barra · 萨帕塔 Zapata · 奥罗斯科 Orozco · 韦尔塔 Huerta · 安赫莱斯 Ángeles · 比利亚 Villa · 雷耶斯 Reyes · 费利克斯·迪亚斯 Félix Díaz · 蒙德拉贡 Mondragón · 比利亚尔 Villar · 罗夫莱斯 Robles · 冈萨雷斯·萨拉斯 González Salas · 巴斯克斯·戈麦斯 Vázquez Gómez · 卡夫雷拉 Luis Cabrera · 卡兰萨 Venustiano Carranza · 亨利·莱恩·威尔逊 Henry Lane Wilson · 伍德罗·威尔逊 Woodrow Wilson · 塔夫脱 Taft · 潘兴 Pershing · 斯派尔公司 Speyer & Co. · 悲惨的十日 the Ten Tragic Days · 《阿亚拉计划》 Plan of Ayala · 《恩帕卡多拉协定》 Pact of the Empacadora · 《华雷斯城条约》 Treaty of Ciudad Juárez · 革新派 Renovators (*Renovadores*) · 天主教党 Catholic Party · 立宪进步党 Constitutional Progressive Party · 世界工人之家 House of the World Worker (Casa del Obrero Mundial) · 真正的选举，不得连任 “Effective suffrage, no reelection” · 城堡军械库 the Ciudadela arsenal · 查普尔特佩克城堡 Chapultepec Castle · 特拉特洛尔科军事监狱 Tlatelolco military prison · 华雷斯城 Ciudad Juárez · 库埃纳瓦卡 Cuernavaca · 奥里萨巴 Orizaba · 普埃布拉 Puebla · 韦拉克鲁斯 Veracruz · 坦皮科 Tampico · 雷利亚诺 Rellano · 巴奇姆巴 Bachimba · 利纳雷斯 Linares · 拉古纳 the Laguna.
+
+Indicator names: 各地叛乱 Rebellion (short: Rebellion) · 旧势力密谋 Old-regime plot (short: Plot) · 比索与金银储备 Peso and specie reserves (short: Reserves) · 对美关系 Relations with the US (short: US ties) · 罢工 Strikes · 宪政秩序 Constitutional order (short: Constitution) · 国会支持率 Congressional support · 革命后的恢复 Recovery from the revolution · 待遣散的革命军 Revolutionary troops awaiting discharge.
+
 ## Further names used in the translation
 
 - Germany: 全德工会联合会 General German Trade Union Federation · 德国工业联合会 Reich Association of German Industry · 协约国军事监督委员会 Inter-Allied Military Control Commission · 共和国保护法 Law for the Protection of the Republic · 比勒费尔德协议 Bielefeld Agreement · 地产抵押马克 Rentenmark · 拉帕洛条约 Treaty of Rapallo · 履约政策 policy of fulfillment · 十一月罪人 November criminals · 工厂代表会 works councils · 容克 Junkers.
 - South Korea: 釜山 Pusan · 大邱 Taegu · 光州 Kwangju · 仁川 Inchon · 光化门 Kwanghwamun · 社会大众党 Socialist Mass Party · 反谍部队 Counter Intelligence Corps · 军事革命委员会 Military Revolutionary Committee · 产业银行 Korea Reconstruction Bank · 内务部 Home Ministry · 财务部 Finance Ministry · 文教部 Ministry of Education.
 - France: 十二月十日会 Society of December 10 · 非洲军团 Army of Africa · 年金 rentes · 指券 assignats · 入市税 octroi · 保证金 caution money · 混合委员会 mixed commissions · 财务官 questors · 法兰西土地信贷银行 Crédit Foncier · 《致欧洲宣言》 Manifesto to Europe · 乌迪诺 Oudinot · 巴尔贝斯 Barbès · 布朗基 Blanqui · 拉斯拜尔 Raspail · 莫尔尼 Morny · 尚博尔伯爵 Count of Chambord · 尚加尼耶 Changarnier.
+- Mexico: 天主教民族党 National Catholic Party · 革新派 Renovators · 糖厂主协会 sugar mill owners’ association · 世界工人之家 House of the World Worker · 国营铁路 National Railways · 民团 state militias (Texas: local posses) · 起义者 insurgents (as a movement), rebels (as fighters) · 护宪军 Constitutionalist Army · 第一首领 “First Chief” · 修宪会议 constitutional convention · 制宪会议（1916—1917年） constituent congress · 国有荒地 national lands · 土地委员会 land commission · 龙舌兰纤维 henequen fiber · 县 district · 斯派尔公司 Speyer & Co. · 国防部 Ministry of War · 财政部 Ministry of Finance · 内政部 Ministry of the Interior · 外交部 Foreign Ministry.
 
 ## Checking
 

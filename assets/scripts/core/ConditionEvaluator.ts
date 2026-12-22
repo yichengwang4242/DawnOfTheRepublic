@@ -119,11 +119,11 @@ export class ConditionEvaluator {
         if (!cond) return null;
         if ('all' in cond) {
             const ch = cond.all.map(c => this.explain(c)!);
-            return { text: cond.label || '同时满足', pass: ch.every(c => c.pass), children: ch };
+            return { text: cond.label || '同时满足', pass: ch.every(c => c.pass), children: ch, labeled: !!cond.label };
         }
         if ('any' in cond) {
             const ch = cond.any.map(c => this.explain(c)!);
-            return { text: cond.label || '满足其一', pass: ch.some(c => c.pass), children: ch };
+            return { text: cond.label || '满足其一', pass: ch.some(c => c.pass), children: ch, labeled: !!cond.label };
         }
         if ('not' in cond) {
             const inner = this.explain(cond.not)!;
@@ -131,6 +131,8 @@ export class ConditionEvaluator {
         }
         const c = cond as CompareCondition;
         const v = this.resolve(c.var);
+        // 标记与“所选方案”的取值对玩家没有意义：写了说明就只显示说明
+        if (c.label && (/^flag\./.test(c.var) || /^event\..+\.choice$/.test(c.var))) return { text: c.label, pass: this.compare(c) };
         const name = c.label || this.varName(c.var);
         const ops: string[] = [];
         if (c.gt !== undefined) ops.push('> ' + this.fmt(c.gt));

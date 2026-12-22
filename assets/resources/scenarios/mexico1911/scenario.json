@@ -1,0 +1,828 @@
+{
+  "id": "mexico1911",
+  "name": "共和国的黎明",
+  "subtitle": "墨西哥共和国 · 1911—1916",
+  "country": "墨西哥共和国",
+  "description": "1911年11月6日，你在墨西哥城宣誓就任总统。半年前，你号召的革命推翻了统治三十多年的波菲里奥·迪亚斯；上个月，你以压倒性多数当选。可是按照停战协议，旧的联邦军留了下来，要遣散的是为你打仗的革命军。莫雷洛斯的农民在等土地，北方的老兵在等军饷，庄园主、将军和外国使节在等你出错。你有选票，却没有一支自己的军队。",
+  "startYear": 1911,
+  "startMonth": 11,
+  "maxTurns": 61,
+  "defaultMode": "short",
+  "modes": [
+    {
+      "id": "short",
+      "name": "短局",
+      "label": "短局 · 16 个月",
+      "maxTurns": 16,
+      "subtitle": "墨西哥共和国 · 1911—1913",
+      "goal": "你将以民选总统的身份，从1911年11月就职开始，直到1913年2月的首都兵变。",
+      "finale": "1913年2月，首都会爆发兵变。旧势力密谋太深，你任命的指挥官就会倒戈；密谋够浅，又有可靠的将军和驻军，共和国才能活下来。",
+      "endTitle": "1913年2月的首都"
+    },
+    {
+      "id": "full",
+      "name": "完整",
+      "label": "完整 · 61 个月",
+      "maxTurns": 61,
+      "subtitle": "墨西哥共和国 · 1911—1916",
+      "goal": "你将以民选总统的身份，从1911年11月就职开始，直到1916年11月30日任期届满、把总统职务交给继任者。",
+      "finale": "先要活过1913年2月的首都兵变；然后，革命的口号是“真正的选举，不得连任”——1916年11月，你要不要兑现它？",
+      "endTitle": "1916年总统交接"
+    }
+  ],
+  "newspaperName": "墨西哥城日报",
+  "currencyName": "比索",
+  "newspaperPrice": {
+    "base": 2,
+    "unit": "分"
+  },
+  "sidePanel": [
+    "stability",
+    "violence",
+    "conspiracy",
+    "parliamentSupport",
+    "adminCapacity",
+    "industrialOutput",
+    "currencyCredibility",
+    "internationalRelations",
+    "foodSupply",
+    "strikeIntensity"
+  ],
+  "terms": {
+    "office": "国民宫",
+    "memoHeader": "机密 · 呈总统阅",
+    "guideTitle": "总统施政须知",
+    "decree": "总统法令",
+    "parliament": "国会",
+    "rev.incomeTax": "印花税",
+    "rev.corporateTax": "矿业、工厂与烟酒税",
+    "rev.consumptionTax": "关税",
+    "rev.stateEnterprises": "邮电与其他收入",
+    "rev.foreignAid": "",
+    "exp.administration": "行政、司法与教育",
+    "exp.military": "联邦军与乡村警备队",
+    "exp.pensions": "抚恤金与退休金",
+    "exp.social": "公共卫生与救济",
+    "exp.foodSubsidy": "玉米平价补贴",
+    "exp.programs": "政策项目",
+    "exp.interest": "公债利息",
+    "exp.reparations": "",
+    "pi.money": "货币增发（银行垫款）",
+    "pi.demand": "货币需求变化",
+    "pi.reparations": "",
+    "util.recovery": "革命后的恢复",
+    "util.exportFx": "",
+    "util.reparations": "",
+    "util.hyperinflation": "物价飞涨的混乱",
+    "util.aid": "",
+    "util.export": "矿产与农产品出口（对美关系）",
+    "food.blockade": "",
+    "food.import": "从美国进口玉米（对美关系）",
+    "food.aid": "",
+    "food.paperMoney": "农民惜售",
+    "food.season": "季节（秋冬收玉米）",
+    "u.structural": "结构性失业（手工业与农村剩余劳动力）",
+    "u.demob": "待遣散的革命军",
+    "behavior.middle": "城市中产对政府失望",
+    "behavior.military": "军官们议论总统",
+    "behavior.bureaucracy": "各州阳奉阴违",
+    "economy.unitNote": "金额单位：比索（当年价格）",
+    "economy.indexNote": "通货膨胀以月率表示（括号内为年化）。物价、货币与工资指数以 1911 年 10 月为 100。",
+    "guide.factions": "工人、村社农民、城市中产与报界、庄园主与实业家、联邦军、革命老兵与各州州长各有诉求。把你送上总统府的是农民、老兵和中产；掌握枪和钱的是联邦军和庄园主。农民和老兵越失望，各地叛乱越高；联邦军和庄园主越不满，旧势力密谋越深。",
+    "guide.economy": "比索与金子挂钩，国库的积蓄是迪亚斯时代留下的。财政收入大半来自关税和印花税，平叛的军费却一月比一月多。钱不够时先发内债，再不够就要银行垫款——那会动摇金本位。"
+  },
+  "guide": {
+    "mission": "你是一位靠革命上台的民选总统，手里却只有旧政权的军队。带领共和国走完 {months} 个月，到 {endYear}年{endMonth}月。",
+    "pressures": [
+      [
+        "土地",
+        "莫雷洛斯的村庄要回被庄园吞并的土地，北方的老兵觉得自己被抛弃。他们越失望，“各地叛乱”越高，稳定与合法性就越低。"
+      ],
+      [
+        "将军",
+        "用联邦军平叛最快，但叛乱越多，将军越有分量。联邦军、庄园主和美国大使馆的不满会推高“旧势力密谋”。"
+      ],
+      [
+        "二月",
+        "1913年2月首都会发生兵变。交给韦尔塔将军，密谋须低于35；召回安赫莱斯将军，须低于50。可靠的首都驻军每多一级，门槛提高8。"
+      ]
+    ],
+    "redLinesTitle": "六条红线",
+    "redLines": "总统辞职、国会造反、比索崩溃、革命重来、将军政变、美军越境——任何一条持续越线数月，共和国就会提前覆灭。"
+  },
+  "indicatorOverrides": {
+    "treasury": {
+      "description": "国库可动用的现金与金银储备。财政赤字先消耗国库，低于安全线时发行内债；内债卖不出去的部分由银行垫款，也就是增发纸币。"
+    },
+    "debt": {
+      "description": "国家的内外债存量，大半是迪亚斯时代在欧洲和纽约借的。新增借款与银行垫款会增加债务。"
+    },
+    "revenue": {
+      "description": "上月财政收入：印花税、矿业与工厂税、关税，以及邮电等收入。征税效率取决于行政能力与各州的配合。"
+    },
+    "expenditure": {
+      "description": "上月财政支出：行政、司法与教育，联邦军与乡村警备队，抚恤金，公共卫生，政策项目与公债利息。"
+    },
+    "industrialOutput": {
+      "unit": "1910年=100",
+      "max": 200,
+      "description": "工厂、矿山、铁路与城市经济的产出相对于1910年的水平。受需求、生产潜力、罢工、叛乱与投资信心影响。"
+    },
+    "potentialOutput": {
+      "unit": "1910年=100",
+      "max": 200,
+      "description": "需求充足时工业可以达到的产出水平。随铁路、灌溉、电力与石油逐步提高。"
+    },
+    "unemployment": {
+      "description": "城市与矿区劳动力中失业者的比例。被遣散的革命军会推高它；公共工程可以直接吸收失业者。"
+    },
+    "inflation": {
+      "description": "物价月度上涨率（界面同时显示年化值）。比索与黄金挂钩，物价本来平稳；银行垫款和歉收会推高它。"
+    },
+    "priceLevel": {
+      "unit": "1911年10月=100",
+      "description": "首都生活费用与批发物价指数。"
+    },
+    "wageIndex": {
+      "unit": "1911年10月=100"
+    },
+    "moneySupply": {
+      "unit": "1911年10月=100",
+      "description": "流通中的金银币、银行纸币与存款。银行垫款使其增长。"
+    },
+    "currencyCredibility": {
+      "name": "比索与金银储备",
+      "short": "储备",
+      "description": "国库与银行的金银储备，以及市场对金本位的信心。财政赤字、叛乱、资本外流与银行垫款都会侵蚀它。跌得太低，比索就要崩溃。"
+    },
+    "foodSupply": {
+      "description": "城市粮食与日用品供应（100=充足），以玉米为主。庄园荒废、铁路中断或农民惜售时，供应会下降。"
+    },
+    "reparations": {
+      "visible": false
+    },
+    "foreignAid": {
+      "visible": false
+    },
+    "challenger": {
+      "visible": false
+    },
+    "violence": {
+      "name": "各地叛乱",
+      "short": "叛乱",
+      "visible": true,
+      "description": "莫雷洛斯的起义、北方的反叛与各地的土匪和占地合在一起的烈度（0-100）。农民与革命老兵的失望、地方行政的瘫痪和秩序的崩坏会推高它；土地改革、安置老兵与可靠的地方部队会压低它。它会压低社会稳定与政府合法性，也会抬高将军们的身价。"
+    },
+    "conspiracy": {
+      "name": "旧势力密谋",
+      "short": "密谋",
+      "visible": true,
+      "description": "将军、庄园主、旧政权的人与美国大使馆之间串联的紧密程度（0-100）。联邦军与庄园主的不满、叛乱的蔓延、对美关系恶化、政府威信低落，以及关在首都的反叛将军都会推高它。它会推高政变风险。1913年2月首都兵变时，密谋太深，你任命的指挥官就会倒戈。"
+    },
+    "strikeIntensity": {
+      "name": "罢工",
+      "short": "罢工",
+      "description": "纺织厂、矿山、码头与铁路罢工的激烈程度。取决于工人的支持度、组织与激进程度。"
+    },
+    "demobilization": {
+      "description": "还没有领到遣散费、也没有找到工作的革命军士兵对失业率的额外压力。"
+    },
+    "recovery": {
+      "name": "革命后的恢复",
+      "description": "1910—1911年革命中被打断的铁路、矿山与信贷的恢复程度（0-1）。社会稳定时恢复得快。"
+    },
+    "legitimacy": {
+      "description": "民众对总统与政府的认可。受各派支持、宪政秩序、经济表现、社会秩序与各地叛乱影响。决定政治资本收入。"
+    },
+    "internationalRelations": {
+      "name": "对美关系",
+      "short": "对美",
+      "description": "与美国政府、侨民和投资者的关系。影响出口、进口、借款、军火来源与资本流动；恶化时，美国大使馆会站到密谋者一边。"
+    },
+    "politicalCapital": {
+      "description": "推行政策和处理公文所需的政治筹码。每月按合法性、国会支持和稳定度获得，有上限，不能无限积累。"
+    },
+    "parliamentSupport": {
+      "name": "国会支持率",
+      "description": "国会中支持政府的议员比例。旧国会是迪亚斯时代选出来的，1912年6月选出新国会。低于50%时，需要国会批准的政策只能以总统法令推行。选举时按各派支持度重新计算。"
+    },
+    "democraticNorms": {
+      "name": "宪政秩序",
+      "short": "宪政",
+      "description": "选举、国会、法院与新闻自由的运转程度。中止宪法保障、管束报刊、操纵选举与谋求连任会削弱它；自由选举与服从法院会巩固它。"
+    }
+  },
+  "initialState": {
+    "treasury": 40,
+    "debt": 440,
+    "revenue": 8.8,
+    "expenditure": 9.3,
+    "industrialOutput": 94,
+    "potentialOutput": 105,
+    "unemployment": 6.5,
+    "inflation": 0.2,
+    "expectedInflation": 0.2,
+    "priceLevel": 100,
+    "wageIndex": 100,
+    "realMoney": 190,
+    "moneySupply": 100,
+    "currencyCredibility": 62,
+    "foodSupply": 94,
+    "reparations": 0,
+    "foreignAid": 0,
+    "challenger": 0,
+    "violence": 32,
+    "conspiracy": 22,
+    "strikeIntensity": 26,
+    "demobilization": 2,
+    "recovery": 0.85,
+    "stability": 38,
+    "legitimacy": 54,
+    "adminCapacity": 43,
+    "internationalRelations": 20,
+    "politicalCapital": 6,
+    "parliamentSupport": 54,
+    "democraticNorms": 50
+  },
+  "initialFlags": {
+    "army_choice": 0,
+    "cabinet": 0,
+    "zapatistas": 0,
+    "morelos_peace": 0,
+    "orozco": 0,
+    "huerta": 0,
+    "angeles": 0,
+    "irregulars": 0,
+    "generals_jailed": 0,
+    "ejido_law": 0,
+    "censorship": 0,
+    "guarantees_suspended": 0,
+    "loyal_garrison": 0,
+    "coup_defeated": 0,
+    "government_moved": 0,
+    "reelected": 0
+  },
+  "dynamics": [
+    {
+      "target": "state.violence",
+      "label": "各地叛乱的变化",
+      "speed": 0.25,
+      "components": [
+        {
+          "label": "革命留下的枪支",
+          "value": 16
+        },
+        {
+          "label": "农民的土地要求",
+          "var": "faction.villagers.radicalism",
+          "weight": 0.35,
+          "ref": 35,
+          "min": -2,
+          "max": 16
+        },
+        {
+          "label": "革命老兵的失望",
+          "var": "faction.veterans.radicalism",
+          "weight": 0.35,
+          "ref": 32,
+          "min": -1,
+          "max": 15
+        },
+        {
+          "label": "地方行政瘫痪",
+          "var": "state.adminCapacity",
+          "weight": -0.3,
+          "ref": 50,
+          "min": -1,
+          "max": 9
+        },
+        {
+          "label": "秩序崩坏",
+          "var": "state.stability",
+          "weight": -0.2,
+          "ref": 50,
+          "min": -1,
+          "max": 8
+        },
+        {
+          "label": "政策与事件",
+          "var": "lever.violence",
+          "weight": 1,
+          "ref": 0,
+          "min": -10,
+          "max": 40
+        }
+      ],
+      "feeds": [
+        {
+          "into": "stability",
+          "label": "各地叛乱",
+          "weight": -0.3,
+          "ref": 20,
+          "max": 0
+        },
+        {
+          "into": "legitimacy",
+          "label": "各地叛乱",
+          "weight": -0.15,
+          "ref": 25,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "target": "state.conspiracy",
+      "label": "旧势力密谋的变化",
+      "speed": 0.2,
+      "components": [
+        {
+          "label": "旧政权的人脉",
+          "value": 18
+        },
+        {
+          "label": "联邦军的不满",
+          "var": "faction.army.support",
+          "weight": -0.45,
+          "ref": 52,
+          "min": -8,
+          "max": 18
+        },
+        {
+          "label": "庄园主与外国资本的敌意",
+          "var": "faction.landowners.support",
+          "weight": -0.3,
+          "ref": 48,
+          "min": -5,
+          "max": 10
+        },
+        {
+          "label": "叛乱抬高将军们的身价",
+          "var": "state.violence",
+          "weight": 0.2,
+          "ref": 30,
+          "min": -4,
+          "max": 9
+        },
+        {
+          "label": "美国大使馆的敌意",
+          "var": "state.internationalRelations",
+          "weight": -0.2,
+          "ref": 10,
+          "min": -4,
+          "max": 10
+        },
+        {
+          "label": "关在首都的反叛将军",
+          "var": "flag.generals_jailed",
+          "weight": 5,
+          "ref": 0,
+          "min": 0,
+          "max": 10
+        },
+        {
+          "label": "政府威信低落",
+          "var": "state.legitimacy",
+          "weight": -0.2,
+          "ref": 45,
+          "min": -4,
+          "max": 7
+        },
+        {
+          "label": "政策与事件",
+          "var": "lever.conspiracy",
+          "weight": 1
+        }
+      ],
+      "feeds": [
+        {
+          "into": "coupRisk",
+          "label": "旧势力密谋",
+          "weight": 0.35,
+          "ref": 30,
+          "min": 0
+        }
+      ]
+    }
+  ],
+  "economy": {
+    "refOutput": 100,
+    "wageBase": 45,
+    "profitBase": 19,
+    "consumptionBase": 47,
+    "incomeTaxRate": 0.09,
+    "corporateTaxRate": 0.095,
+    "consumptionTaxRate": 0.145,
+    "stateEnterpriseBase": 0.8,
+    "taxLagMonths": 2,
+    "adminSpending": 4.3,
+    "militarySpending": 2.4,
+    "pensionSpending": 0.25,
+    "socialBaseSpending": 0.25,
+    "foodSubsidy": 0.02,
+    "interestRateAnnual": 0.05,
+    "treasuryFloor": 3,
+    "bondCapacityBase": 1.1,
+    "baseMoneyGrowth": 0.003,
+    "moneyDemandElasticity": 4,
+    "moneyAdjustSpeed": 0.35,
+    "potentialMax": 150,
+    "potentialRecovery": 0.004,
+    "naturalUnemployment": 4,
+    "okunCoefficient": 25,
+    "foodBase": 95,
+    "intlEquilibrium": 18,
+    "laborForceMillions": 5.3,
+    "moneyScale": 0.011,
+    "season": [
+      1,
+      1,
+      0,
+      0,
+      -1,
+      -2,
+      -2,
+      -2,
+      -1,
+      1,
+      2,
+      2
+    ],
+    "moneyStep": 0.05,
+    "strikeBase": 16
+  },
+  "politics": {
+    "pcBase": 1,
+    "pcCap": 10,
+    "decreePcSurcharge": 2,
+    "baseReformsPerTurn": 1,
+    "revokeCooldown": 4,
+    "maxEventsPerTurn": 3
+  },
+  "scheduledEvents": [
+    {
+      "event": "two_armies",
+      "turn": 1,
+      "force": true
+    },
+    {
+      "event": "cabinet_1911",
+      "turn": 1
+    },
+    {
+      "event": "zapata_talks",
+      "turn": 1
+    },
+    {
+      "event": "plan_de_ayala",
+      "turn": 2
+    },
+    {
+      "event": "reyes_surrender",
+      "turn": 2
+    },
+    {
+      "event": "labor_department_1911",
+      "turn": 2
+    },
+    {
+      "event": "textile_strike",
+      "turn": 3
+    },
+    {
+      "event": "torreon_indemnity",
+      "turn": 3
+    },
+    {
+      "event": "juarez_mutiny",
+      "turn": 4
+    },
+    {
+      "event": "morelos_burning",
+      "turn": 4
+    },
+    {
+      "event": "orozco_rebellion",
+      "turn": 5,
+      "force": true
+    },
+    {
+      "event": "us_embargo",
+      "turn": 5
+    },
+    {
+      "event": "rellano_defeat",
+      "turn": 6,
+      "force": true
+    },
+    {
+      "event": "railway_spanish",
+      "turn": 6
+    },
+    {
+      "event": "speyer_loan",
+      "turn": 7
+    },
+    {
+      "event": "oil_tax_1912",
+      "turn": 8
+    },
+    {
+      "event": "congress_election_1912",
+      "turn": 8,
+      "force": true
+    },
+    {
+      "event": "villa_prison",
+      "turn": 8
+    },
+    {
+      "event": "textile_convention",
+      "turn": 9
+    },
+    {
+      "event": "huerta_accounts",
+      "turn": 9
+    },
+    {
+      "event": "angeles_morelos",
+      "turn": 10
+    },
+    {
+      "event": "legislature_26",
+      "turn": 11
+    },
+    {
+      "event": "ambassador_note",
+      "turn": 11
+    },
+    {
+      "event": "casa_obrero",
+      "turn": 11
+    },
+    {
+      "event": "veracruz_revolt",
+      "turn": 12,
+      "force": true
+    },
+    {
+      "event": "felix_diaz_sentence",
+      "turn": 13,
+      "force": true
+    },
+    {
+      "event": "budget_1913",
+      "turn": 13
+    },
+    {
+      "event": "cabrera_ejidos",
+      "turn": 14
+    },
+    {
+      "event": "renovadores_memorial",
+      "turn": 15
+    },
+    {
+      "event": "conspiracy_warning",
+      "turn": 15,
+      "force": true
+    },
+    {
+      "event": "ten_days",
+      "turn": 16,
+      "force": true
+    },
+    {
+      "event": "wilson_president",
+      "turn": 17
+    },
+    {
+      "event": "after_ten_days",
+      "turn": 18,
+      "force": true
+    },
+    {
+      "event": "agrarian_debate",
+      "turn": 21
+    },
+    {
+      "event": "governors_conference",
+      "turn": 24
+    },
+    {
+      "event": "constitution_question",
+      "turn": 28
+    },
+    {
+      "event": "tampico_incident",
+      "turn": 30
+    },
+    {
+      "event": "congress_election_1914",
+      "turn": 32,
+      "force": true
+    },
+    {
+      "event": "great_war_1914",
+      "turn": 34
+    },
+    {
+      "event": "morelos_settlement",
+      "turn": 37
+    },
+    {
+      "event": "oil_subsoil",
+      "turn": 40
+    },
+    {
+      "event": "export_boom",
+      "turn": 42
+    },
+    {
+      "event": "hunger_1915",
+      "turn": 45
+    },
+    {
+      "event": "border_raids",
+      "turn": 48
+    },
+    {
+      "event": "reelection_question",
+      "turn": 50,
+      "force": true
+    },
+    {
+      "event": "candidates_1916",
+      "turn": 54
+    },
+    {
+      "event": "presidential_election_1916",
+      "turn": 57,
+      "force": true
+    },
+    {
+      "event": "handover_1916",
+      "turn": 61,
+      "force": true
+    }
+  ],
+  "crisisRules": [
+    {
+      "id": "legitimacy_collapse",
+      "name": "总统辞职危机",
+      "condition": {
+        "var": "state.legitimacy",
+        "lt": 12
+      },
+      "warnCondition": {
+        "var": "state.legitimacy",
+        "lt": 25
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "街头和国会里都在问总统什么时候辞职。若持续{remaining}个月，总统将被迫离开。",
+      "advice": "兑现对农民、老兵和中产的承诺，压低各地叛乱；避免绕过国会施政。"
+    },
+    {
+      "id": "congress_revolt",
+      "name": "国会造反",
+      "condition": {
+        "var": "state.parliamentSupport",
+        "lt": 20
+      },
+      "warnCondition": {
+        "var": "state.parliamentSupport",
+        "lt": 30
+      },
+      "turnsToTrigger": 3,
+      "ending": "government_collapse",
+      "warning": "国会多数已经与总统决裂，正在要求他辞职。若持续{remaining}个月，总统将失去职位。",
+      "advice": "争取革新派和天主教党的议员，少用总统法令。"
+    },
+    {
+      "id": "peso_crisis",
+      "name": "比索崩溃",
+      "condition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 12
+          },
+          {
+            "var": "state.inflation",
+            "gt": 5
+          }
+        ]
+      },
+      "warnCondition": {
+        "any": [
+          {
+            "var": "state.currencyCredibility",
+            "lt": 24
+          },
+          {
+            "var": "state.inflation",
+            "gt": 2.5
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "peso_collapse",
+      "warning": "银行门口排起了兑换金银的长队。若持续{remaining}个月，比索将脱离金本位。",
+      "advice": "压缩赤字，停止银行垫款，修复对美关系；必要时借外债。"
+    },
+    {
+      "id": "revolution",
+      "name": "革命重来",
+      "condition": {
+        "any": [
+          {
+            "var": "state.stability",
+            "lt": 12
+          },
+          {
+            "var": "state.violence",
+            "gt": 78
+          }
+        ]
+      },
+      "warnCondition": {
+        "any": [
+          {
+            "var": "state.stability",
+            "lt": 20
+          },
+          {
+            "var": "state.violence",
+            "gt": 64
+          }
+        ]
+      },
+      "turnsToTrigger": 3,
+      "ending": "revolution_again",
+      "warning": "起义从一个州传到另一个州，政府的命令出不了铁路沿线。若持续{remaining}个月，国家将再次陷入革命。",
+      "advice": "拿出土地方案，安置革命老兵，与能谈的起义者停火；让州长们参与平叛。"
+    },
+    {
+      "id": "military_takeover",
+      "name": "将军政变",
+      "condition": {
+        "var": "derived.coupRisk",
+        "gt": 80
+      },
+      "warnCondition": {
+        "var": "derived.coupRisk",
+        "gt": 60
+      },
+      "turnsToTrigger": 2,
+      "ending": "generals_government",
+      "warning": "将军们不再掩饰对总统的轻蔑，首都驻军的调动没有报告国民宫。若持续{remaining}个月，军队将接管政权。",
+      "advice": "压低旧势力密谋：轮调军官、安抚联邦军、改善对美关系，并把可靠的部队调进首都。"
+    },
+    {
+      "id": "us_intervention",
+      "name": "美军越境",
+      "condition": {
+        "var": "state.internationalRelations",
+        "lt": -70
+      },
+      "warnCondition": {
+        "var": "state.internationalRelations",
+        "lt": -50
+      },
+      "turnsToTrigger": 3,
+      "ending": "intervention",
+      "warning": "美国军舰停在坦皮科与韦拉克鲁斯外海，边境上的部队已经动员。若持续{remaining}个月，美军将越过边境。",
+      "advice": "答复照会、赔偿外国人的损失，避免新的冲突。"
+    }
+  ],
+  "policyCategories": [
+    {
+      "id": "economy",
+      "name": "经济"
+    },
+    {
+      "id": "fiscal",
+      "name": "财政"
+    },
+    {
+      "id": "monetary",
+      "name": "储备与信贷"
+    },
+    {
+      "id": "agriculture",
+      "name": "土地与农业"
+    },
+    {
+      "id": "social",
+      "name": "社会与劳工"
+    },
+    {
+      "id": "order",
+      "name": "军队与治安"
+    },
+    {
+      "id": "politics",
+      "name": "政治与选举"
+    }
+  ]
+}

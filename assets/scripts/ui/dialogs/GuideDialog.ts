@@ -4,11 +4,12 @@
  */
 import type { UIManager } from '../UIManager';
 import { Theme } from '../Theme';
-import { text, button } from '../UIKit';
+import { text, button, textWidth } from '../UIKit';
 import { sectionTitle } from '../views/ViewKit';
 import { openModal, footerY, footerBtnW } from './Modal';
 import { LAYOUT } from '../ViewIds';
 import { term } from '../../core/ScenarioTerms';
+import { localize } from '../../core/Locale';
 
 const STEPS: [string, string][] = [
     ['① 批阅公文', '每个方案都有代价，月底前必须作出决定。'],
@@ -75,12 +76,14 @@ export class GuideDialog {
             y += 8;
 
             y = sectionTitle(c, x, y, iw, '三种相互牵制的压力');
-            const pW = 52;
-            for (const [k, v] of gd.pressures || PRESSURES) {
+            const pressures = gd.pressures || PRESSURES;
+            // 标签栏至少放得下最长的单词，英文标签（如 February）才不会从中间断开
+            const pW = Math.max(52, ...pressures.map(([k]) => Math.max(...localize(k).split(' ').map(t => Math.ceil(textWidth(t, Theme.fs.body) * 1.1) + 10))));
+            for (const [k, v] of pressures) {
                 const top = y;
-                text(c, x, top, k, { size: Theme.fs.body, color: Theme.textInk, bold: true, width: pW, lineHeight: 24 });
+                const lab = text(c, x, top, k, { size: Theme.fs.body, color: Theme.textInk, bold: true, width: pW, lineHeight: 24 });
                 body(v, { x: x + pW, w: iw - pW });
-                y = Math.max(y, top + 24) + 6;
+                y = Math.max(y, top + lab.h) + 6;
             }
             y += 8;
 

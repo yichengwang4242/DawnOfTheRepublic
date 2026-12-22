@@ -37,6 +37,8 @@ test('English interface lines the code assembles from parts', () => {
     setEnglish(true);
     setLocaleScenario('france1848');
     assert.equal(localize('□ 批示公文：尚余 1 份'), '□ Review briefs: 1 left');
+    assert.equal(localize('1 份'), '1 brief');
+    assert.equal(localize('3 份'), '3 briefs');
     assert.equal(localize('收起完整报告 ▴'), 'Hide full report ▴');
     assert.equal(localize('农民支持度'), 'Farmers support');
     assert.equal(localize('各阶层支持度：工人53 · 农民42'), 'Support by group: Workers 53 · Farmers 42');

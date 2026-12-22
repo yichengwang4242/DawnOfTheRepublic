@@ -68,6 +68,18 @@ export class OfficeView {
                     else note('乡间暴力', (s.flags.election_postponed ? '总统选举改在1950年5月举行。' : '') + level +
                         '总统选举时暴力达到 ' + limit + '，或自由党人支持度低于 25，自由党就会撤回候选人。' + cabinet,
                         (c.violence || 0) >= limit - 8);
+                } else if (s.scenarioId === 'mexico1911') {
+                    // 指挥官倒戈的门槛与首都兵变事件（ten_days）中的判定一致（见 docs/scenario-mexico1911.md §3）。
+                    const plot = c.conspiracy || 0;
+                    const guard = 8 * Math.min(2, s.flags.loyal_garrison || 0);
+                    const levels = '旧势力密谋 ' + plot.toFixed(0) + '，各地叛乱 ' + (c.violence || 0).toFixed(0) + '。';
+                    if (s.flags.government_moved) note('首都之外', '首都在叛军手里，政府正在外地召集军队。' + levels, true);
+                    else if (s.turn > 16) note('兵变之后', '首都守住了，任期到1916年11月30日为止。' + levels);
+                    else note('将军与二月', levels + '1913年2月首都会发生兵变。' +
+                        (s.flags.huerta === 2 ? '' : '密谋低于 ' + (35 + guard) + ' 时，韦尔塔将军守得住首都。') +
+                        '密谋低于 ' + (50 + guard) + ' 时，安赫莱斯将军守得住首都。' +
+                        (s.flags.angeles ? '他手里有可以调回首都的部队。' : '他手里还没有可以调回首都的部队。'),
+                        plot >= (s.flags.angeles ? 50 : 35) + guard - 4);
                 } else if (s.scenarioId === 'korea1960') {
                     const plot = s.flags.coup_plot || 0;
                     const situation = plot >= 3 ? '军中密谋已迫在眉睫。' : plot >= 2 ? '军中已有具体密谋。' :

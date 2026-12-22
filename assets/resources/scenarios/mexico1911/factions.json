@@ -1,0 +1,420 @@
+{
+  "factions": [
+    {
+      "id": "workers",
+      "role": "labor",
+      "name": "工人",
+      "shortName": "工人",
+      "description": "普埃布拉、奥里萨巴和首都的纺织工，铁路工，矿工，码头工和印刷工人。迪亚斯时代，罢工常常以枪声结束；如今他们终于可以组织工会，也想看看这个政府和过去有什么不同。",
+      "populationShare": 12,
+      "initial": {
+        "support": 52,
+        "influence": 30,
+        "organization": 34,
+        "radicalism": 40
+      },
+      "baseSupport": 46,
+      "baseRadicalism": 32,
+      "baseOrganization": 38,
+      "baseInfluence": 30,
+      "interests": [
+        "工资与十小时工作日",
+        "组织工会的权利",
+        "不再用军队对付罢工",
+        "便宜的玉米和房租"
+      ],
+      "note": "工人的不满会变成罢工，停下工厂、矿山与铁路。",
+      "noteRadical": "工会里有人说：总统换了，厂主和工头还是原来的。",
+      "sensitivities": [
+        {
+          "var": "state.inflation",
+          "weight": -3,
+          "ref": 0.4,
+          "min": -7,
+          "max": 1,
+          "label": "生活费用"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": -0.7,
+          "ref": 6,
+          "min": -6,
+          "max": 2,
+          "label": "失业"
+        },
+        {
+          "var": "flag.labor_department",
+          "weight": 4,
+          "ref": 0,
+          "min": 0,
+          "max": 4,
+          "label": "劳工司"
+        },
+        {
+          "var": "flag.textile_pact",
+          "weight": 5,
+          "ref": 0,
+          "min": 0,
+          "max": 5,
+          "label": "统一工资协议"
+        },
+        {
+          "var": "flag.guarantees_suspended",
+          "weight": -3,
+          "ref": 0,
+          "min": -3,
+          "max": 0,
+          "label": "中止宪法保障"
+        }
+      ]
+    },
+    {
+      "id": "villagers",
+      "role": "agrarian",
+      "name": "村社农民",
+      "shortName": "农民",
+      "description": "莫雷洛斯、普埃布拉和格雷罗的村民，以及各地庄园里的雇农。几十年里，甘蔗园一块一块吞掉了村庄的田地、水源和山林。1910年他们拿起枪，是因为革命的宣言里有一句话答应归还土地。",
+      "populationShare": 47,
+      "initial": {
+        "support": 42,
+        "influence": 34,
+        "organization": 28,
+        "radicalism": 52
+      },
+      "baseSupport": 42,
+      "baseRadicalism": 36,
+      "baseOrganization": 30,
+      "baseInfluence": 34,
+      "interests": [
+        "归还村庄的土地、水和山林",
+        "撤走联邦军",
+        "减轻欠庄园的债",
+        "平价的玉米"
+      ],
+      "note": "他们占人口的将近一半，粮食也靠他们。他们越激进，各地叛乱越高。",
+      "noteRadical": "从莫雷洛斯到普埃布拉，村民把旧地契和步枪放在同一个箱子里。",
+      "sensitivities": [
+        {
+          "var": "flag.ejido_law",
+          "weight": 8,
+          "ref": 0,
+          "min": 0,
+          "max": 8,
+          "label": "村社土地法"
+        },
+        {
+          "var": "flag.morelos_peace",
+          "weight": 5,
+          "ref": 0,
+          "min": 0,
+          "max": 5,
+          "label": "莫雷洛斯的和平"
+        },
+        {
+          "var": "flag.guarantees_suspended",
+          "weight": -6,
+          "ref": 0,
+          "min": -6,
+          "max": 0,
+          "label": "中止宪法保障"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.12,
+          "ref": 30,
+          "min": -7,
+          "max": 2,
+          "label": "村庄夹在战火中间"
+        },
+        {
+          "var": "state.foodSupply",
+          "weight": 0.2,
+          "ref": 92,
+          "min": -6,
+          "max": 2,
+          "label": "粮食"
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "role": "middle",
+      "name": "城市中产与报界",
+      "shortName": "中产",
+      "description": "律师、教师、职员、店主、学生与报人，也包括天主教党的选民。他们投票给你，是因为“真正的选举，不得连任”。如今报纸什么都敢写，写得最多的就是你。",
+      "populationShare": 16,
+      "initial": {
+        "support": 56,
+        "influence": 50,
+        "organization": 38,
+        "radicalism": 32
+      },
+      "baseSupport": 48,
+      "baseRadicalism": 29,
+      "baseOrganization": 38,
+      "baseInfluence": 50,
+      "interests": [
+        "真正的选举与新闻自由",
+        "体面的秩序",
+        "清廉的官员",
+        "稳定的比索"
+      ],
+      "note": "城市中产与报界在乎选举和体面的秩序。他们激进化时，政府的合法性会被持续侵蚀。",
+      "noteRadical": "报纸的漫画一天比一天刻薄，咖啡馆里有人怀念“有秩序的年代”。",
+      "sensitivities": [
+        {
+          "var": "flag.censorship",
+          "weight": -8,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "新闻管制"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.2,
+          "ref": 50,
+          "min": -7,
+          "max": 5,
+          "label": "宪政秩序"
+        },
+        {
+          "var": "state.stability",
+          "weight": 0.2,
+          "ref": 42,
+          "min": -7,
+          "max": 4,
+          "label": "秩序"
+        },
+        {
+          "var": "state.inflation",
+          "weight": -2.5,
+          "ref": 0.4,
+          "min": -6,
+          "max": 1,
+          "label": "物价"
+        },
+        {
+          "var": "flag.reelected",
+          "weight": -10,
+          "ref": 0,
+          "min": -10,
+          "max": 0,
+          "label": "违背不得连任"
+        }
+      ]
+    },
+    {
+      "id": "landowners",
+      "role": "capital",
+      "name": "庄园主与实业家",
+      "shortName": "庄园主",
+      "description": "大庄园主、银行家、纺织厂主，以及外国的铁路、矿业与石油公司。迪亚斯时代，他们办事只要认识对的部长。他们还没有决定，这位总统是可以合作的庄园主之子，还是引狼入室的梦想家。",
+      "populationShare": 3,
+      "initial": {
+        "support": 44,
+        "influence": 62,
+        "organization": 56,
+        "radicalism": 28
+      },
+      "baseSupport": 46,
+      "baseRadicalism": 24,
+      "baseOrganization": 56,
+      "baseInfluence": 62,
+      "interests": [
+        "保护庄园与外国财产",
+        "剿灭萨帕塔",
+        "低税",
+        "旧日的门路"
+      ],
+      "note": "庄园主与外国公司的信心决定投资。他们的敌意会流进旧势力的密谋。",
+      "noteRadical": "俱乐部里有人公开说：这个国家需要的是一只铁手。",
+      "sensitivities": [
+        {
+          "var": "state.stability",
+          "weight": 0.25,
+          "ref": 42,
+          "min": -8,
+          "max": 5,
+          "label": "秩序"
+        },
+        {
+          "var": "state.violence",
+          "weight": -0.15,
+          "ref": 30,
+          "min": -7,
+          "max": 2,
+          "label": "庄园被占被烧"
+        },
+        {
+          "var": "flag.ejido_law",
+          "weight": -10,
+          "ref": 0,
+          "min": -10,
+          "max": 0,
+          "label": "村社土地法"
+        },
+        {
+          "var": "flag.oil_tax",
+          "weight": -3,
+          "ref": 0,
+          "min": -3,
+          "max": 0,
+          "label": "石油税"
+        },
+        {
+          "var": "state.currencyCredibility",
+          "weight": 0.12,
+          "ref": 60,
+          "min": -5,
+          "max": 3,
+          "label": "比索与储备"
+        },
+        {
+          "var": "state.strikeIntensity",
+          "weight": -0.12,
+          "ref": 22,
+          "min": -5,
+          "max": 1,
+          "label": "罢工"
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "role": "military",
+      "name": "联邦军",
+      "shortName": "联邦军",
+      "description": "迪亚斯时代留下的军官团，和多半是强征来的士兵。一年前他们还在和革命者打仗，如今要向革命者的总统敬礼。将军们觉得自己没有被打败，只是被政客出卖了。",
+      "populationShare": 2,
+      "initial": {
+        "support": 46,
+        "influence": 46,
+        "organization": 70,
+        "radicalism": 38
+      },
+      "baseSupport": 48,
+      "baseRadicalism": 30,
+      "baseOrganization": 70,
+      "baseInfluence": 46,
+      "interests": [
+        "军官团的体面与晋升",
+        "遣散革命军",
+        "军费与装备",
+        "放手平叛"
+      ],
+      "note": "联邦军是政府唯一成建制的部队，也是旧势力密谋的核心。政变风险目前 {coupRisk}。",
+      "noteRadical": "军官俱乐部里，人们用“那个小个子”称呼总统。",
+      "sensitivities": [
+        {
+          "var": "state.violence",
+          "weight": -0.08,
+          "ref": 32,
+          "min": -5,
+          "max": 2,
+          "label": "打不完的仗"
+        },
+        {
+          "var": "state.legitimacy",
+          "weight": 0.12,
+          "ref": 45,
+          "min": -5,
+          "max": 3,
+          "label": "总统的威信"
+        },
+        {
+          "var": "flag.army_reform",
+          "weight": -5,
+          "ref": 0,
+          "min": -5,
+          "max": 0,
+          "label": "改组军队"
+        },
+        {
+          "var": "flag.irregulars",
+          "weight": -4,
+          "ref": 0,
+          "min": -4,
+          "max": 0,
+          "label": "重用非正规部队"
+        },
+        {
+          "var": "state.internationalRelations",
+          "weight": 0.05,
+          "ref": 10,
+          "min": -3,
+          "max": 2,
+          "label": "美国的态度"
+        }
+      ]
+    },
+    {
+      "id": "veterans",
+      "role": "bureaucracy",
+      "name": "革命老兵与各州州长",
+      "shortName": "老兵",
+      "description": "北方的牧场主、骡夫、小镇居民，和革命后上任的州长们。是他们打下了华雷斯城。遣散令下来时，许多人只领到几十个比索和一张车票；州长们则各自留着自己的队伍。",
+      "populationShare": 20,
+      "initial": {
+        "support": 50,
+        "influence": 42,
+        "organization": 42,
+        "radicalism": 46
+      },
+      "baseSupport": 48,
+      "baseRadicalism": 33,
+      "baseOrganization": 42,
+      "baseInfluence": 42,
+      "interests": [
+        "兑现革命的承诺",
+        "给老兵军饷、土地和职位",
+        "清除旧政权的人",
+        "各州自治"
+      ],
+      "note": "各州的征税与行政要靠他们。他们越失望，各地叛乱越高。",
+      "noteRadical": "北方的老兵又开始擦枪，有人说革命要重新打一遍。",
+      "sensitivities": [
+        {
+          "var": "flag.irregulars",
+          "weight": 4,
+          "ref": 0,
+          "min": 0,
+          "max": 4,
+          "label": "与我们并肩作战"
+        },
+        {
+          "var": "flag.army_reform",
+          "weight": 6,
+          "ref": 0,
+          "min": 0,
+          "max": 6,
+          "label": "改组联邦军"
+        },
+        {
+          "var": "state.unemployment",
+          "weight": -0.6,
+          "ref": 6,
+          "min": -5,
+          "max": 2,
+          "label": "遣散后的生计"
+        },
+        {
+          "var": "state.democraticNorms",
+          "weight": 0.1,
+          "ref": 50,
+          "min": -4,
+          "max": 3,
+          "label": "选举的承诺"
+        },
+        {
+          "var": "flag.reelected",
+          "weight": -8,
+          "ref": 0,
+          "min": -8,
+          "max": 0,
+          "label": "违背不得连任"
+        }
+      ]
+    }
+  ]
+}

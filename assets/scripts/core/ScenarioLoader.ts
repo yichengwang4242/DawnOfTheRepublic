@@ -208,7 +208,7 @@ export class ScenarioLoader {
                 else if (typeof k.value !== 'number') errs.push(`${w}: 构成项「${k.label}」既没有 var 也没有 value`);
             }
             for (const f of d.feeds || []) {
-                if (['stability', 'legitimacy', 'admin'].indexOf(f.into) < 0) errs.push(`${w}: 反馈目标只能是 stability / legitimacy / admin（当前 ${f.into}）`);
+                if (['stability', 'legitimacy', 'admin', 'coupRisk'].indexOf(f.into) < 0) errs.push(`${w}: 反馈目标只能是 stability / legitimacy / admin / coupRisk（当前 ${f.into}）`);
                 if (typeof f.weight !== 'number' || !f.label) errs.push(`${w}: 反馈缺少 weight 或 label`);
             }
         }

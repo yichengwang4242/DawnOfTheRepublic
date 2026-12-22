@@ -15,6 +15,7 @@ const PLANS: { [scenario: string]: string[] } = {
     korea1960: (process.env.PLAN || 'army_purge,national_construction,farm_debt_relief,tax_administration,five_year_plan,police_reform,export_promotion').split(','),
     france1848: (process.env.PLAN || 'discount_banks,salt_tax_cut,labor_commission,land_credit,railway_works,army_republicanization,drink_tax_abolition').split(','),
     colombia1948: (process.env.PLAN || 'peace_committees,parity_appointments,police_reform,bogota_reconstruction,caja_agraria,land_titles,refugee_relief').split(','),
+    mexico1911: (process.env.PLAN || 'veterans_settlement,agrarian_commission,rurales_veterans,labor_office,army_rotation,claims_commission,land_tax_survey').split(','),
 };
 function planned(gm: GameManager): void {
     for (const id of PLANS[gm.scenario.meta.id] || []) {
@@ -39,7 +40,7 @@ for (let i = 0; i < n; i++) {
             const c = gm.state.country;
             const d = gm.ctx.country.derived();
             const f = gm.state.factions;
-            console.log(`T${String(gm.state.turn).padStart(2)} 国库${c.treasury.toFixed(0).padStart(6)} 收${c.revenue.toFixed(0)} 支${c.expenditure.toFixed(0)} 债${c.debt.toFixed(0)} Y${c.industrialOutput.toFixed(1)}/${c.potentialOutput.toFixed(1)} u${c.unemployment.toFixed(1)} π${c.inflation.toFixed(2)} πe${c.expectedInflation.toFixed(2)} m${c.realMoney.toFixed(0)} cred${c.currencyCredibility.toFixed(0)} rw${d.realWage.toFixed(0)} food${c.foodSupply.toFixed(0)} strk${c.strikeIntensity.toFixed(0)} stab${c.stability.toFixed(0)} leg${c.legitimacy.toFixed(0)} adm${c.adminCapacity.toFixed(0)} intl${c.internationalRelations.toFixed(0)} parl${c.parliamentSupport.toFixed(0)} dem${c.democraticNorms.toFixed(0)} pc${c.politicalCapital} coup${d.coupRisk.toFixed(0)}${c.challenger ? ' ch' + c.challenger.toFixed(0) : ''}${c.violence ? ' vio' + c.violence.toFixed(0) : ''} | ` +
+            console.log(`T${String(gm.state.turn).padStart(2)} 国库${c.treasury.toFixed(0).padStart(6)} 收${c.revenue.toFixed(0)} 支${c.expenditure.toFixed(0)} 债${c.debt.toFixed(0)} Y${c.industrialOutput.toFixed(1)}/${c.potentialOutput.toFixed(1)} u${c.unemployment.toFixed(1)} π${c.inflation.toFixed(2)} πe${c.expectedInflation.toFixed(2)} m${c.realMoney.toFixed(0)} cred${c.currencyCredibility.toFixed(0)} rw${d.realWage.toFixed(0)} food${c.foodSupply.toFixed(0)} strk${c.strikeIntensity.toFixed(0)} stab${c.stability.toFixed(0)} leg${c.legitimacy.toFixed(0)} adm${c.adminCapacity.toFixed(0)} intl${c.internationalRelations.toFixed(0)} parl${c.parliamentSupport.toFixed(0)} dem${c.democraticNorms.toFixed(0)} pc${c.politicalCapital} coup${d.coupRisk.toFixed(0)}${c.challenger ? ' ch' + c.challenger.toFixed(0) : ''}${c.violence ? ' vio' + c.violence.toFixed(0) : ''}${c.conspiracy ? ' plot' + c.conspiracy.toFixed(0) : ''} | ` +
                 Object.keys(f).map(k => k.slice(0, 3) + f[k].support.toFixed(0) + '/' + f[k].radicalism.toFixed(0)).join(' ') +
                 ' | ev:' + gm.state.history[gm.state.history.length - 1].decisions.map(x => x.eventId + ':' + x.optionId).join(','));
         }

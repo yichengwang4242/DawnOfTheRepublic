@@ -59,6 +59,11 @@ function buildTemplates() {
     // Longer templates are more specific.
     for (const list of [templates.wild, ...Object.keys(templates.byFirst).map(c => templates!.byFirst[c])]) list.sort((a, b) => fixed(b.key) - fixed(a.key));
 }
+// A count of 1 takes the singular: "1 more months" → "1 more month".
+function singular(s: string): string {
+    return s.replace(/(^|[^\d.,])1 (more )?(month|turn|year|item|brief|reform|day|week|point|time|seat)s\b/g, '$11 $2$3');
+}
+
 function template(s: string): string | undefined {
     if (!templates) buildTemplates();
     for (const list of [templates!.byFirst[s[0]], templates!.wild]) {
@@ -72,9 +77,7 @@ function template(s: string): string | undefined {
             t.names.forEach((n, i) => { vals[n] = t.monthNames.indexOf(n) >= 0 ? months[+m[i + 1] - 1] : localize(m[i + 1]); });
             // A value that does not translate cleanly means this template was the wrong match.
             if (t.names.some(n => /[一-龥]/.test(vals[n]))) continue;
-            // A count of 1 takes the singular: "1 more months" → "1 more month".
-            return out.replace(/\{([\w.]+)\}/g, (all, n) => vals[n] ?? all)
-                .replace(/(^|[^\d.,])1 (more )?(month|turn|year|item|brief|reform|day|week|point|time|seat)s\b/g, '$11 $2$3');
+            return singular(out.replace(/\{([\w.]+)\}/g, (all, n) => vals[n] ?? all));
         }
     }
     return undefined;
@@ -185,8 +188,8 @@ function stitch(source: string): string {
             i++;
         }
     }
-    return out.replace(/[，、]/g, ', ').replace(/。/g, '. ').replace(/：/g, ': ')
+    return singular(out.replace(/[，、]/g, ', ').replace(/。/g, '. ').replace(/：/g, ': ')
         .replace(/[「《【（]/g, ' (').replace(/[」》】）]/g, ') ')
         .replace(/[ \t　]+/g, ' ').replace(/ +([),.:!?%])/g, '$1').replace(/\( +/g, '(')
-        .replace(/ *\n */g, '\n').trim();
+        .replace(/ *\n */g, '\n').trim());
 }

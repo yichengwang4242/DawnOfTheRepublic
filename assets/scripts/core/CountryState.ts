@@ -37,6 +37,7 @@ const DEFAULT_COUNTRY: CountryStateData = {
     democraticNorms: 45,
     challenger: 0,
     violence: 0,
+    conspiracy: 0,
 };
 
 /** 旧存档缺少后来新增的指标时，用默认值补齐 */
@@ -77,6 +78,18 @@ export class CountryState {
         return this.ctx.state.country;
     }
 
+    /** 剧本慢变量的反馈之和（见 DynamicFeed）；稳定度等的逐项构成在 PoliticsSystem.feeds */
+    private dynamicFeed(into: string): number {
+        let t = 0;
+        for (const d of this.ctx.scenario.meta.dynamics || []) {
+            for (const f of d.feeds || []) {
+                if (f.into !== into) continue;
+                t += clamp(f.weight * ((this.data[d.target.split('.')[1]] || 0) - (f.ref ?? 0)), f.min ?? -100, f.max ?? 100);
+            }
+        }
+        return t;
+    }
+
     /** 派生指标 */
     derived(): Derived {
         const s = this.ctx.state;
@@ -108,6 +121,7 @@ export class CountryState {
         }
         this.ctx.effects.modifierLevers(extra);
         if (extra['coupRisk']) coupRisk = clamp(coupRisk + extra['coupRisk'], 0, 100);
+        coupRisk = clamp(coupRisk + this.dynamicFeed('coupRisk'), 0, 100);
         const bureaucrats = this.ctx.role('bureaucracy');
         const efficiency = clamp(0.45 + 0.35 * c.adminCapacity / 100 + 0.2 * (bureaucrats ? bureaucrats.support : 50) / 100, 0.3, 1.0);
         const maxReforms = this.ctx.scenario.meta.politics.baseReformsPerTurn + (c.adminCapacity >= 40 ? 1 : 0) + (c.adminCapacity >= 75 ? 1 : 0);
