@@ -73,6 +73,9 @@ function template(s: string): string | undefined {
             const m = t.re.exec(s);
             if (!m) continue;
             const out = exact(t.key)!;
+            // A value that runs past a line break or a " · " belongs to several parts. Only the last word of the
+            // English line may hold it; anywhere else the parts would be woven together, so they are split instead.
+            if (t.names.some((n, i) => /\n|[ 　]·[ 　]|　/.test(m[i + 1]) && !out.endsWith('{' + n + '}'))) continue;
             const vals: Record<string, string> = {};
             t.names.forEach((n, i) => { vals[n] = t.monthNames.indexOf(n) >= 0 ? months[+m[i + 1] - 1] : localize(m[i + 1]); });
             // A value that does not translate cleanly means this template was the wrong match.
@@ -146,6 +149,10 @@ function translate(source: string): string {
         const body = whole(rest);
         if (body !== undefined) return stitch(head) + ': ' + body;
     }
+    // A list of changes, "政治资本 -3，农民支持度 +2.0": translate each name on its own, then its amount.
+    const changes = source.split(/[，　]/);
+    if (changes.every(c => /^\S+ [+-]/.test(c)))
+        return changes.map(c => { const at = c.indexOf(' '); return localize(c.slice(0, at)) + ' ' + localize(c.slice(at + 1)); }).join(', ');
     const sentences = source.match(/[^。！？]+[。！？]+|[^。！？]+$/g);
     if (sentences && sentences.length > 1) return sentences.map(p => localize(p.trim())).filter(Boolean).join(' ');
     return stitch(source);

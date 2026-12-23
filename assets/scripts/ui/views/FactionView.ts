@@ -89,7 +89,7 @@ export class FactionView {
         const comps = gm.ctx.factions.supportComponents(f.id).filter(x => x.label !== '基本政治倾向' && Math.abs(x.value) >= 0.5);
         const neg = comps.filter(x => x.value < 0).sort((a, b) => a.value - b.value)[0];
         const pos = comps.filter(x => x.value > 0).sort((a, b) => b.value - a.value)[0];
-        if (f.interests.length) y = para(n, 14, y, iw, '诉求　' + f.interests.slice(0, 2).join('、'), { size: Theme.fs.small }) + 6;
+        if (f.interests.length) y = para(n, 14, y, iw, '诉求　' + f.interests.slice(0, 2).join('　'), { size: Theme.fs.small }) + 6;
         if (neg) y = para(n, 14, y, iw, '不满　' + neg.label, { size: Theme.fs.small, color: Theme.bad }) + 5;
         if (pos) y = para(n, 14, y, iw, '认可　' + pos.label, { size: Theme.fs.small, color: Theme.good }) + 5;
 

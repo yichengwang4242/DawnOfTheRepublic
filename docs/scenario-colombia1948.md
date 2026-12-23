@@ -190,7 +190,7 @@
 | 16（7月） | `currie_mission` | 国际复兴开发银行的考察团 | 欢迎并承诺采纳建议 / 欢迎但不作承诺 / 婉拒 |
 | 16 | `peace_talks` | 两党和平谈判 | 签署和平协议（`peace_pact`，政治资本多、保守党人不满）/ 只发表共同声明 / 拒绝 |
 | 17（8月） | `conservative_candidate` | 保守党推举总统候选人 | 劳雷亚诺·戈麦斯（史实，`conservative_candidate`=1）/ 温和派（=2）/ 两党都能接受的人（=3，需 `peace_pact` 或 `liberal_coalition`） |
-| 18（9月） | `election_date_law` | 自由党国会把总统选举从 1950 年 5 月提前到 1949 年 11 月 | 签署 / 提出异议，但接受国会的最终表决 / 拒绝签署并诉诸法院（保守党人支持、自由党人愤怒）。都设 `election_advanced`=1 |
+| 18（9月） | `election_date_law` | 自由党国会把总统选举从 1950 年 6 月 4 日提前到 1949 年 11 月 | 签署 / 提出异议，但接受国会的最终表决 / 拒绝签署并诉诸法院（保守党人支持、自由党人愤怒）。都设 `election_advanced`=1 |
 | 18 | `chamber_shooting` | 众议院枪击（9 月上旬） | 不论党派追究开枪者 / 呼吁双方克制 / 为保守党议员辩护 |
 | 19（10月） | `casa_liberal_cali` | 卡利自由党总部遇袭（10 月 22 日） | 彻查，包括警察 / 派军队进驻卡利 / 归咎自由党人的挑衅 |
 | 19 | `impeachment_crisis` | 自由党议员准备在参议院弹劾总统（强制；只在国会开着、且自由党人已不在内阁或支持低于 45 时出现） | 宣布全国戒严、关闭国会（史实：`congress_closed`=1、`state_of_siege`=1、`censorship`=1，并很可能引发 `liberal_uprising`）/ 接受审判（议会支持低时有被罢免的风险，`gameOver` → `government_collapse`）/ 谈判：以选举保障换取撤回弹劾（`guarantees`+1） |
@@ -226,7 +226,7 @@
 | 22（1950.1） | `coffee_windfall` | 咖啡涨价带来的意外之财：存入稳定基金 / 修路 / 减税 |
 | 23（2月） | `congress_question` | 是否重开国会（需 `congress_closed`=1） |
 | 24（3月） | `president_elect` | 与当选总统的关系（按当选人不同写法不同） |
-| 26（5月） | `postponed_election_1950` | 补办总统选举（需 `election_postponed`=1；判定同第 3 节） |
+| 26（5月） | `postponed_election_1950` | 补办总统选举（需 `election_postponed`=1；判定同第 3 节）。原定日期是 6 月 4 日，游戏放在 5 月这一回合处理，好给交接留出三个月 |
 | 27（6月） | `korea_request` | 联合国请求出兵朝鲜：派一个营 / 只派护卫舰 / 婉拒 |
 | 28（7月） | `amnesty_debate` | 交接前的政治犯大赦 |
 | 29（8月） | `inauguration_1950` | 总统交接（完整局终局，强制）：在国会大厦公开交接（`peaceful_transfer`=1）/ 在总统府低调交接 |

@@ -173,9 +173,9 @@ export class PolicyView {
             if (risk) y = para(n, 16, y, iw, '风险　' + risk, { size: Theme.fs.small, color: Theme.bad }) + 8;
             const ids = Object.keys(def.factionReactions).sort((a,b) => def.factionReactions[b] - def.factionReactions[a]);
             const positions: string[] = [];
-            if (ids.length && def.factionReactions[ids[0]] > 0) positions.push(gm.scenario.factionMap[ids[0]].shortName + '支持');
+            if (ids.length && def.factionReactions[ids[0]] > 0) positions.push('赞成：' + gm.scenario.factionMap[ids[0]].shortName);
             const last = ids[ids.length - 1];
-            if (last && def.factionReactions[last] < 0) positions.push(gm.scenario.factionMap[last].shortName + '反对');
+            if (last && def.factionReactions[last] < 0) positions.push('反对：' + gm.scenario.factionMap[last].shortName);
             if (positions.length) y = para(n, 16, y, iw, positions.join('　'), { size: Theme.fs.small, color: Theme.textInkDim }) + 8;
         }
         button(n, 16, y, iw, 34, expanded ? '收起详情 ▴' : '查看全部影响与财政推演 ▾', () => {

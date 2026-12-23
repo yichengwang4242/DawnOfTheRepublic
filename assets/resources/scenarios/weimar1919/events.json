@@ -392,7 +392,7 @@
         {
           "id": "print",
           "text": "请求中央银行贴现国库券（印钞）",
-          "hint": "下月国库获得2亿金马克新货币，立即缓解困难，但推高通胀、损害货币信用。",
+          "hint": "下月国库获得2亿金马克新货币，缓解困难，但推高通胀、损害货币信用。",
           "effects": [
             { "type": "modifier", "id": "emergency_printing", "target": "lever.moneyCredit", "add": 200, "duration": 1, "label": "紧急贴现国库券" },
             { "target": "state.currencyCredibility", "add": -4 },
@@ -569,7 +569,7 @@
           "id": "general_strike",
           "text": "号召全国总罢工",
           "conditions": { "var": "faction.workers.support", "gte": 40, "label": "工人支持度不低于40" },
-          "hint": "约八成把握挫败政变（取决于工人的响应）。失败则军人掌权。",
+          "hint": "约八成把握挫败政变。失败则军人掌权。",
           "effects": [
             {
               "type": "chance",
@@ -892,7 +892,7 @@
                 { "target": "faction.middle.support", "add": 8 },
                 { "target": "faction.bureaucrats.support", "add": 6 },
                 { "target": "state.legitimacy", "add": 6 },
-                { "type": "news", "headline": "新货币发行，物价奇迹般稳定", "body": "一万亿纸马克兑换一新马克。商店重新以稳定的价格标价，人们排队把旧钞换成新钞。", "priority": 95 }
+                { "type": "news", "headline": "新货币发行，物价奇迹般稳定", "body": "旧纸马克按固定比率兑换新马克。商店重新以稳定的价格标价，人们排队把旧钞换成新钞。", "priority": 95 }
               ],
               "otherwise": [
                 { "target": "state.currencyCredibility", "add": 8 },

@@ -40,13 +40,43 @@ test('English interface lines the code assembles from parts', () => {
     assert.equal(localize('1 份'), '1 brief');
     assert.equal(localize('3 份'), '3 briefs');
     assert.equal(localize('收起完整报告 ▴'), 'Hide full report ▴');
-    assert.equal(localize('农民支持度'), 'Farmers support');
+    assert.equal(localize('农民支持度'), 'Farmers: support');
     assert.equal(localize('各阶层支持度：工人53 · 农民42'), 'Support by group: Workers 53 · Farmers 42');
-    assert.equal(localize('不满　政策：国家工场'), 'Grievance: Policy: National Workshops');
+    assert.equal(localize('不满　政策：国家工场'), 'Grievance: National Workshops (policy)');
     assert.equal(localize('• 以政府法令绕过国民议会 1 次'), '• Bypassed the National Assembly by government decree 1 time');
     setLocaleScenario('weimar1919');
+    assert.equal(localize('总理府 · 1919年1月'), 'Chancellery · Jan 1919');
+    assert.equal(localize('总理就职须知'), 'Notes for the New Chancellor');
     assert.equal(localize('1919年7月　协约国最后通牒 · 号召全民武装抵抗'), 'Jul 1919 · Allied Ultimatum · Call the nation to armed resistance');
     assert.equal(localize('第 12 期　·　1919年3月　·　首都　·　每份 3.5 万马克'), 'No. 12  ·  Mar 1919  ·  The Capital  ·  35K marks per copy');
+    setLocaleScenario('');
+});
+
+test('English messages after enacting or refusing each policy', () => {
+    setEnglish(true);
+    for (const {id} of index.scenarios) {
+        const scenario = loadScenario(id);
+        for (const policy of scenario.policies) {
+            const game = GameManager.newGame(scenario, 1, 'full');
+            checkDisplay(game.ctx.policies.status(policy.id).reasons.join('；'));
+            game.ctx.state.country.politicalCapital = 50;
+            game.ctx.state.turn = 20;
+            const result = game.enactPolicy(policy.id);
+            checkDisplay(result.message + '：' + result.changes.filter(c => !c.target.startsWith('flag.')).map(c => c.label + ' ' + c.text).join('，'));
+        }
+        for (const group of scenario.factions) checkDisplay([group.shortName + '支持 · 显示全部 ×', '赞成：' + group.shortName + '　反对：' + group.shortName]);
+    }
+    setLocaleScenario('weimar1919');
+    assert.equal(localize('政治资本 -3，工人支持度 +2.8'), 'Political capital -3, Workers: support +2.8');
+    assert.equal(localize('工人支持 · 显示全部 ×'), 'Supported by Workers · Show all ×');
+    assert.equal(localize('赞成：工人　反对：军官'), 'In favor: Workers · Against: Officers');
+    assert.equal(localize('不满'), 'Discontented');
+    assert.equal(localize('每月支出 4500万金马克 · 2 个月后生效 · 至少实施 4 个月'), 'Costs 45M gold marks a month · Takes effect in 2 mo. · Minimum term: 4 mo.');
+    assert.equal(localize('诉求　就业与工资　八小时工作制与工厂代表会'), 'Demands: Jobs and wages · The eight-hour day and works councils');
+    assert.equal(localize('认可　政策：公共工程建设'), 'Approval: Public works (policy)');
+    assert.equal(localize('每月支出 6000万金马克\n2 个月后生效'), 'Costs 60M gold marks a month\nTakes effect in 2 mo.');
+    assert.equal(localize('每月节省 6000万金马克\n立即生效'), 'Saves 60M gold marks a month\nImmediate effect');
+    assert.equal(localize('采纳方案：观望\n代价：政治资本 -2'), 'Decision: Undecided\nCost: Political capital -2');
     setLocaleScenario('');
 });
 
