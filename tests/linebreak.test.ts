@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { breakLatinLines } from '../assets/scripts/core/LineBreak';
-import { english, englishScoped } from '../assets/scripts/core/English';
+import { english } from '../assets/scripts/core/English';
+import { loadEnglish } from '../tools/nodeScenario';
+import index from '../assets/resources/scenarios/index.json';
 
 // A rough proportional font: narrow punctuation and i/l, wide m/w and dashes, 10 for the rest.
 const narrow = 'il.,:;’‘\'!|() ', wide = 'mwMW—';
@@ -74,7 +76,7 @@ test('CJK text and a missing width keep the engine wrapping', () => {
 
 test('every English catalog string breaks cleanly at phone widths', () => {
     const values = new Set<string>(Object.values(english));
-    for (const scoped of Object.values(englishScoped)) for (const v of Object.values(scoped)) values.add(v);
+    for (const { id } of index.scenarios) for (const v of Object.values(loadEnglish(id))) values.add(v);
     let checked = 0;
     for (const s of values) {
         if (/[一-龥]/.test(s)) continue;
@@ -91,5 +93,5 @@ test('every English catalog string breaks cleanly at phone widths', () => {
             checked++;
         }
     }
-    assert.ok(checked > 1000, String(checked));
+    assert.ok(checked > 20000, String(checked));
 });

@@ -1,4 +1,4 @@
-import { isEnglish, setEnglish, setLocaleScenario, LANGUAGE_KEY } from '../core/Locale';
+import { hasEnglish, isEnglish, setEnglish, setLocaleScenario, LANGUAGE_KEY } from '../core/Locale';
 /**
  * UIManager：界面总调度。
  *  - 持有 GameManager，只调用它的公开接口（读状态 / 发操作），不做任何经济或政治计算；
@@ -90,6 +90,7 @@ export class UIManager {
     private onTitle = true;
     private scenarioRequest = 0;
     loadingScenario = false;
+    private switchingLanguage = false;
     private modalStack: { name: string; node: Node; rebuild?: () => void; esc?: () => void }[] = [];
     private refreshQueued = false;
 
@@ -127,7 +128,24 @@ export class UIManager {
         for (const r of modals) r();
     }
 
-    toggleLanguage(): void {
+    async toggleLanguage(): Promise<void> {
+        if (this.switchingLanguage) return;
+        if (!isEnglish()) {
+            // 当前剧本的英文第一次用到时才下载；下载途中可能换了剧本，所以要重新核对
+            // 此时界面还是中文，但点按钮的人要看英文，所以这两条提示直接写英文
+            this.switchingLanguage = true;
+            this.scheduleLater(() => { if (this.switchingLanguage) this.toast('Loading the English text…'); }, 0.4);
+            try {
+                while (this.scenario && !hasEnglish(this.scenario.meta.id)) await CocosScenarioSource.loadEnglish(this.scenario.meta.id);
+            } catch (e) {
+                console.error(e);
+                this.toast('The English text could not be loaded. Please try again.', true);
+                return;
+            } finally {
+                this.switchingLanguage = false;
+            }
+        }
+        clearChildren(this.layerToast);
         setEnglish(!isEnglish());
         new CocosStorage().setItem(LANGUAGE_KEY, isEnglish() ? 'en' : 'zh');
         if (this.onTitle || !this.gm) this.showTitle();

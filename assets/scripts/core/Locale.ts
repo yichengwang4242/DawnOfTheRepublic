@@ -1,20 +1,30 @@
 // The simulation and saves always use canonical scenario text. Localize only at display time.
-import { english, englishScoped } from './English';
+import { english } from './English';
 
 export const LANGUAGE_KEY = 'dotr.language';
 let active = false;
 let scope = '';
 const cache = new Map<string, string>();
+/** Each scenario's own English (resources/scenarios/<id>/english.json), registered when that scenario is loaded. */
+const catalogs: Record<string, Record<string, string>> = Object.create(null);
 export function setEnglish(value: boolean): void { active = value; cache.clear(); }
 export function isEnglish(): boolean { return active; }
 export function languageButton(): string { return active ? '简体中文' : 'English'; }
 /** The same Chinese word can need different English in different scenarios (国会: Reichstag / National Assembly). */
-export function setLocaleScenario(id: string): void { if (scope !== id) { scope = id; cache.clear(); } }
+export function setLocaleScenario(id: string): void { if (scope !== id) { scope = id; reset(); } }
+export function hasEnglish(id: string): boolean { return !!catalogs[id]; }
+/** Add a scenario's English. Its entries take precedence over the shared table while that scenario is open. */
+export function registerEnglish(id: string, entries: Record<string, string>): void {
+    catalogs[id] = entries;
+    if (id === scope) reset();
+}
+/** The lookup tables cover the shared entries and the open scenario's, so both changes rebuild them. */
+function reset(): void { cache.clear(); templates = null; starts = null; }
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const has = (o: Record<string, string> | undefined, k: string) => !!o && Object.prototype.hasOwnProperty.call(o, k);
 function exact(s: string): string | undefined {
-    const sc = englishScoped[scope];
+    const sc = catalogs[scope];
     if (has(sc, s)) return sc[s];
     if (has(english, s)) return english[s];
     return undefined;
@@ -45,11 +55,11 @@ function compile(key: string): Template | null {
 // Templates with more fixed text are tried first, so the most specific one wins.
 function fixed(key: string): number { return key.replace(/\{[\w.]+\}/g, '').length; }
 
+function allKeys(): string[] { return Array.from(new Set([...Object.keys(english), ...Object.keys(catalogs[scope] || {})])); }
+
 function buildTemplates() {
     templates = { byFirst: Object.create(null), wild: [] };
-    const keys = new Set(Object.keys(english));
-    for (const id of Object.keys(englishScoped)) for (const k of Object.keys(englishScoped[id])) keys.add(k);
-    for (const key of keys) {
+    for (const key of allKeys()) {
         if (key.indexOf('{') < 0) continue;
         const t = compile(key);
         if (!t) continue;
@@ -90,7 +100,7 @@ let starts: Record<string, string[]> | null = null;
 function fragmentKeys(c: string): string[] | undefined {
     if (!starts) {
         starts = Object.create(null);
-        for (const key of Object.keys(english).sort((a, b) => b.length - a.length)) {
+        for (const key of allKeys().sort((a, b) => b.length - a.length)) {
             (starts![key[0]] || (starts![key[0]] = [])).push(key);
         }
     }
@@ -185,7 +195,7 @@ function stitch(source: string): string {
                 continue;
             }
         }
-        const sc = englishScoped[scope];
+        const sc = catalogs[scope];
         const key = fragmentKeys(c)?.find(k => source.startsWith(k, i));
         if (key) {
             out += ' ' + (has(sc, key) ? sc[key] : english[key]) + ' ';

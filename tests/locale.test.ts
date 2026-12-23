@@ -1,10 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadScenario } from '../tools/nodeScenario';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadEnglish, loadScenario, SCENARIO_ROOT } from '../tools/nodeScenario';
 import { GameManager } from '../assets/scripts/core/GameManager';
 import { SaveSystem } from '../assets/scripts/core/SaveSystem';
-import { localize, languageButton, setEnglish, setLocaleScenario } from '../assets/scripts/core/Locale';
+import { hasEnglish, localize, languageButton, setEnglish, setLocaleScenario } from '../assets/scripts/core/Locale';
+import { english } from '../assets/scripts/core/English';
 import index from '../assets/resources/scenarios/index.json';
+
+/** Open a scenario the way the game does in English: its own catalog is loaded, then it becomes the current one. */
+function openInEnglish(id: string) {
+    if (!hasEnglish(id)) loadEnglish(id);
+    setLocaleScenario(id);
+}
 
 function checkDisplay(data: unknown) {
     JSON.stringify(data, (_, value) => {
@@ -27,7 +36,9 @@ test('English switch, date, currency and turn labels', () => {
     assert.equal(localize('共和国的黎明'), 'Dawn of the Republic');
     assert.equal(localize('短局 · 1919年1月 · 第 2 回合'), 'Short · Jan 1919 · Turn 2');
     assert.equal(localize('1.5亿金马克'), '150M gold marks');
+    openInEnglish('france1848');
     assert.equal(localize('-240万法郎'), '-2.4M francs');
+    setLocaleScenario('');
     assert.equal(localize('1.02万亿美元'), '$1.02T');
     assert.equal(localize('-35万美元'), '-$350K');
     checkDisplay(index);
@@ -35,7 +46,7 @@ test('English switch, date, currency and turn labels', () => {
 
 test('English interface lines the code assembles from parts', () => {
     setEnglish(true);
-    setLocaleScenario('france1848');
+    openInEnglish('france1848');
     assert.equal(localize('□ 批示公文：尚余 1 份'), '□ Review briefs: 1 left');
     assert.equal(localize('1 份'), '1 brief');
     assert.equal(localize('3 份'), '3 briefs');
@@ -44,7 +55,7 @@ test('English interface lines the code assembles from parts', () => {
     assert.equal(localize('各阶层支持度：工人53 · 农民42'), 'Support by group: Workers 53 · Farmers 42');
     assert.equal(localize('不满　政策：国家工场'), 'Grievance: National Workshops (policy)');
     assert.equal(localize('• 以政府法令绕过国民议会 1 次'), '• Bypassed the National Assembly by government decree 1 time');
-    setLocaleScenario('weimar1919');
+    openInEnglish('weimar1919');
     assert.equal(localize('总理府 · 1919年1月'), 'Chancellery · Jan 1919');
     assert.equal(localize('总理就职须知'), 'Notes for the New Chancellor');
     assert.equal(localize('1919年7月　协约国最后通牒 · 号召全民武装抵抗'), 'Jul 1919 · Allied Ultimatum · Call the nation to armed resistance');
@@ -56,6 +67,7 @@ test('English messages after enacting or refusing each policy', () => {
     setEnglish(true);
     for (const {id} of index.scenarios) {
         const scenario = loadScenario(id);
+        openInEnglish(id);
         for (const policy of scenario.policies) {
             const game = GameManager.newGame(scenario, 1, 'full');
             checkDisplay(game.ctx.policies.status(policy.id).reasons.join('；'));
@@ -66,7 +78,7 @@ test('English messages after enacting or refusing each policy', () => {
         }
         for (const group of scenario.factions) checkDisplay([group.shortName + '支持 · 显示全部 ×', '赞成：' + group.shortName + '　反对：' + group.shortName]);
     }
-    setLocaleScenario('weimar1919');
+    openInEnglish('weimar1919');
     assert.equal(localize('政治资本 -3，工人支持度 +2.8'), 'Political capital -3, Workers: support +2.8');
     assert.equal(localize('工人支持 · 显示全部 ×'), 'Supported by Workers · Show all ×');
     assert.equal(localize('赞成：工人　反对：军官'), 'In favor: Workers · Against: Officers');
@@ -80,10 +92,36 @@ test('English messages after enacting or refusing each policy', () => {
     setLocaleScenario('');
 });
 
+test('each scenario keeps its own English, apart from the shared table', () => {
+    setEnglish(true);
+    for (const {id} of index.scenarios) {
+        const file = readFileSync(join(SCENARIO_ROOT, id, 'english.json'), 'utf8');
+        const entries = loadEnglish(id);
+        // One entry a line, so a repeated key would show up as a missing one.
+        assert.equal(Object.keys(entries).length, file.trim().split('\n').length - 2, id + ' has a repeated key');
+        for (const key of Object.keys(entries)) {
+            assert.equal(typeof entries[key], 'string', key);
+            assert.notEqual(entries[key], english[key], id + ' repeats the shared entry ' + key);
+        }
+    }
+    // The title page names every country before any scenario's English is loaded.
+    setLocaleScenario('');
+    checkDisplay(index);
+    // The open scenario's wording wins, and changes with the scenario.
+    openInEnglish('korea1960');
+    assert.equal(localize('国会'), 'National Assembly');
+    openInEnglish('mexico1911');
+    assert.equal(localize('国会'), 'Congress');
+    openInEnglish('korea1960');
+    assert.equal(localize('国会'), 'National Assembly');
+    setLocaleScenario('');
+});
+
 for (const {id} of index.scenarios) {
     test(id + ' English scenario, event variables and both campaign lengths', () => {
         const scenario = loadScenario(id);
         setEnglish(true);
+        openInEnglish(id);
         checkDisplay(scenario);
         for (const mode of ['short','full']) {
             const game = GameManager.newGame(scenario, 1, mode);

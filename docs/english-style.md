@@ -1,12 +1,19 @@
 # English text: style guide and glossary
 
-The English version is a display layer. The simulation, saves and scenario JSON stay in Chinese; `assets/scripts/core/English.ts` maps each Chinese string to English, and `Locale.ts` looks strings up when they are drawn. Translate by hand from the Chinese. Do not run text through machine translation.
+The English version is a display layer. The simulation, saves and the six scenario files stay in Chinese; two kinds of table map each Chinese string to English, and `assets/scripts/core/Locale.ts` looks strings up when they are drawn:
+
+- **Shared:** `assets/scripts/core/English.ts`, for the interface and for text that several scenarios use.
+- **Per scenario:** `assets/resources/scenarios/<id>/english.json`, for everything only that scenario shows. The game downloads it only when that scenario is opened in English.
+
+A new scenario needs its own `english.json`; put an entry in `English.ts` only if the code or a second scenario uses the same Chinese.
+
+Translate by hand from the Chinese. Do not run text through machine translation.
 
 ## How lookup works
 
 1. **Whole string.** Most strings (event descriptions, options, news, history notes) are looked up whole.
 2. **Templates.** Entries may contain placeholders such as `{date}`, `{unemployment}`, `{policy}`, `{remaining}`. When the game fills them in, the filled text is still matched to the whole entry, and the values are inserted into the English in whatever position the translation puts them. So write natural English word order, and keep every placeholder exactly once per occurrence in the Chinese (same spelling, same count).
-3. **Per scenario.** `englishScoped[scenarioId]` overrides the shared table when the same Chinese needs different English in different scenarios (国会: “Reichstag” in Germany, “National Assembly” in Korea).
+3. **Per scenario.** An entry in the scenario’s `english.json` takes precedence over the shared table, so the same Chinese can have different English in different scenarios (国会: “National Assembly” in Korea, “Congress” in Mexico).
 4. **Fallback.** Anything else is taken apart and each part looked up again, in this order:
    - leading marks the code adds (“□ ”, “! ”, “• ”) and trailing arrows (“ ▾”) are kept and the text between them is translated;
    - text inside “ ”, 「 」, 《 》 or （ ） is translated and rewrapped;

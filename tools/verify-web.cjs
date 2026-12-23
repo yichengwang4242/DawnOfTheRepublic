@@ -11,7 +11,7 @@ const config = read(path.join(pack, 'config.json'));
 const names = new Set(Object.values(config.paths).map(v => v[0]));
 const files = ['index'];
 for (const {id} of read(path.join(src,'index.json')).scenarios) {
-    for (const key of ['scenario','policies','factions','events','endings','news']) files.push(id + '/' + key);
+    for (const key of ['scenario','policies','factions','events','endings','news','english']) files.push(id + '/' + key);
 }
 for (const file of files) {
     assert.ok(names.has('scenarios/'+file), file);

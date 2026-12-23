@@ -242,7 +242,8 @@ DawnOfTheRepublic/
 │  │        ├─ policies.json         14 项政策
 │  │        ├─ events.json           30 个事件
 │  │        ├─ news.json             报纸模板、补白、顾问意见
-│  │        └─ endings.json          结局
+│  │        ├─ endings.json          结局
+│  │        └─ english.json          本剧本的英文，只有用英文打开这个剧本时才下载
 │  └─ scripts/
 │     ├─ core/                       游戏逻辑：纯 TypeScript，不依赖引擎
 │     ├─ platform/                   Cocos 适配：本地存储、剧本加载
@@ -304,7 +305,7 @@ DawnOfTheRepublic/
 
 剧本完全由数据驱动，新增剧本不需要改代码。
 
-1. **新建目录** `assets/resources/scenarios/<剧本id>/`，复制 `weimar1919/` 的 6 个 JSON 文件作为起点。
+1. **新建目录** `assets/resources/scenarios/<剧本id>/`，复制 `weimar1919/` 的 6 个 JSON 文件作为起点。英文写在同目录的 `english.json`（中文原文 → 英文），写法见 [english-style.md](english-style.md)。
 2. **登记剧本**：在 `assets/resources/scenarios/index.json` 中添加 `{ "id", "name", "subtitle", "description" }`。有多个剧本时，标题界面会出现剧本选择按钮；读档时会自动加载存档所属的剧本。
 3. **按下面的格式修改各文件。**
 4. **校验与平衡**：运行 `npx tsx tools/validate.ts <剧本id>` 检查数据，`SCENARIO=<剧本id> npm run simulate -- 300 random` 做批量模拟，再为新剧本写测试（参照 `tests/korea.test.ts`）。`ScenarioLoader.validate` 会检查重复 id、未知变量、未知修改目标、事件选项数量（2–4 个，且至少有一个无成本、无条件的选项）、后续事件、政策和结局的引用、历史日程和危机规则等。剧本有错误时，游戏会在加载时直接显示错误列表。
